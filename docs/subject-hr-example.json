@@ -1,0 +1,26 @@
+{
+  "kind": "subject",
+  "verify": {
+    "allowExistingPlaceholders": true
+  },
+  "subject": "HR",
+  "templateId": "c2d24bb5d735",
+  "toc": {
+    "periodEnd": "2026/12/31"
+  },
+  "source": {
+    "sheet": "序时账"
+  },
+  "entries": [
+    {
+      "sheet": "研发费用审定表",
+      "row": 6,
+      "journal": {
+        "codes": [
+          "660401"
+        ],
+        "direction": "借"
+      }
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+#!/usr/bin/env node
+/*
+ * Thin adapter: read template/current/prior workbooks with the caller's
+ * SheetJS build and the existing expense-core.js UMD module, then write a
+ * plan JSON for the Python CLI. This script never writes an Excel workbook.
+ *
+ * Usage: node expense_adapter.cjs --request request.json --plan plan.json
+ */
+
+'use strict';
+
+const fs = require('fs');
+const { layouts, buildProfitPlan } = require('./profit_plan.cjs');
+
+function parseArgs(argv) {
+  const out = {};
+  for (let i = 2; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--request' || arg === '--plan') {
+      out[arg.slice(2)] = argv[++i];
+    } else {
+      throw new Error('未知参数');
+    }
+  }
+  if (!out.request || !out.plan) throw new Error('缺少 --request 或 --plan');
+  return out;
+}
+
+function readJson(path) {
+  return JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
+}
+
+function requireFile(path, label) {
+  if (typeof path !== 'string' || !path) throw new Error(label + ' 路径为空');
+  if (!fs.existsSync(path)) throw new Error(label + ' 不存在');
+  return path;
+}
+
+// HD's adjustment formulas refer to fixed audit rows. Accept only the blank
+// standard layout and check the actual planned writes, including reversals.
+function checkSalesPlan(wb, plan, mapped, prior) {
+  const audit = wb.Sheets['审定表'];
+  const monthly = wb.Sheets['月度明细表'];
+  if (!audit || !monthly || audit.B31?.v !== '合计' || monthly.B15?.v !== '合计' ||
+      !String(monthly.B17?.v).includes('上年')) {
+    throw new Error('HD 需要标准审定表和月度明细表，请检查合计行和上年行');
+  }
+  function requireBlank(sheet, columns, first, last) {
+    for (let row = first; row <= last; row++) {
+      for (const col of columns) {
+        const cell = sheet[col + row];
+        if (cell && (cell.f || (cell.v != null && cell.v !== ''))) {
+          throw new Error('HD 仅支持金额及调整区空白的标准模板，请核对 ' + col + row);
+        }
+      }
+    }
+  }
+  requireBlank(audit, 'CDEI', 7, 30);
+  requireBlank(monthly, 'CDEFGHIJKLMN', 5, 14);
+  requireBlank(monthly, 'CDEFGHIJKLMN', 17, 17);
+
+  const amounts = new Map();
+  for (const job of plan.jobs) {
+    if (job.sheet !== '审定表' && job.sheet !== '月度明细表') continue;
+    const isAudit = job.sheet === '审定表';
+    for (const row of job.plan) {
+      const label = row.cells.find(c => c.col === 1)?.value ||
+        wb.Sheets[job.sheet]['B' + (row.row + 1)]?.v;
+      for (const cell of row.cells) {
+        if (cell.text) continue;
+        const key = isAudit ? '审定:' + label : row.row === 16 ? '上年' : '月份:' + label;
+        amounts.set(key + ':' + cell.col, Math.round(cell.value * 100));
+      }
+    }
+  }
+  function match(key, col, cents) {
+    const id = key + ':' + col;
+    if ((amounts.get(id) || 0) !== cents) {
+      throw new Error('HD 实际计划与归集金额不符，请检查项目行容量、月份、跨月冲回和上年栏');
+    }
+    amounts.delete(id);
+  }
+  for (const label of mapped.labels) {
+    const item = mapped.byLabel[label];
+    match('审定:' + label, 2, item.curTotal);
+    match('审定:' + label, 8, item.priorTotal);
+    for (let m = 1; m <= 12; m++) match('月份:' + label, m + 1, item.curMonths[m]);
+  }
+  if (prior) {
+    for (let m = 1; m <= 12; m++) match('上年', m + 1, prior.months[m]);
+  }
+  if (amounts.size) throw new Error('HD 计划中存在未核对的金额格');
+  if (!plan.jobs.some(job => job.sheet === '审定表')) throw new Error('HD 无可写入的销售费用金额');
+  plan.warnings.push('HD 月度明细表的调整列按固定行引用，后续录入调整前请逐项核对对应行。');
+}
+
+function run() {
+  const args = parseArgs(process.argv);
+  const result = {
+    ok: false,
+    error: null,
+    subjectCode: null,
+    subjectName: null,
+    auditSheet: null,
+    monthlySheet: null,
+    jobs: [],
+    show: [],
+    hide: [],
+    previewCount: 0,
+    cellCount: 0,
+    warnings: [],
+    checks: [],
+    uncertainMappings: 0,
+    current: null,
+    prior: null
+  };
+
+  try {
+    const request = readJson(args.request);
+    const templatePath = requireFile(request.templatePath, '模板');
+    const currentPath = requireFile(request.currentPath, '本期序时账');
+    requireFile(request.expenseCorePath, 'expense-core.js');
+    requireFile(request.xlsxPath, 'SheetJS (xlsx.full.min.js)');
+
+    const XLSX = require(request.xlsxPath);
+    const Exp = require(request.expenseCorePath);
+    if (!XLSX || !XLSX.readFile || !XLSX.utils) {
+      throw new Error('无法加载 SheetJS 模块');
+    }
+    if (!Exp || typeof Exp.identifyExpenseTemplate !== 'function') {
+      throw new Error('无法加载 expense-core.js 模块');
+    }
+
+    const readOptions = { cellFormula: true, cellStyles: false, cellNF: false };
+    const readWorkbook = function (filePath) {
+      // The UMD SheetJS build's readFile needs set_fs in some Node setups;
+      // reading bytes explicitly works across both its fs and web builds.
+      return XLSX.read(fs.readFileSync(filePath), { ...readOptions, type: 'buffer', sheetStubs: !!layouts[subjectCode] });
+    };
+    // Keep formulas without cached results visible during preflight.
+    const templateWb = XLSX.read(fs.readFileSync(templatePath), {
+      ...readOptions, type: 'buffer', sheetStubs: true
+    });
+
+    const identified = Exp.identifyExpenseTemplate(templateWb, XLSX);
+    if (!identified) {
+      throw new Error('未能识别为 HC/HD/HE/HF/HI/HJ/HK 等损益类底稿模板（按工作表名和标题判断）');
+    }
+    const expectedSubject = request.expectedSubject ? String(request.expectedSubject) : '';
+    if (expectedSubject && identified !== expectedSubject) {
+      throw new Error('模板识别科目 ' + identified + ' 与 profile.subject ' + expectedSubject + ' 不一致');
+    }
+    const subjectCode = identified;
+    const subject = Exp.SUBJECTS[subjectCode];
+    if (!subject) throw new Error('expense-core 不支持该损益科目');
+
+    function readJournal(path, period) {
+      const wb = readWorkbook(path);
+      const picked = Exp.pickJournalSheet(wb, XLSX);
+      if (!picked?.parsed) throw new Error(period + '序时账中未识别到序时账表头');
+      picked.sheet = wb.Sheets[picked.name];
+      picked.colLetter = XLSX.utils.encode_col;
+      return picked;
+    }
+    const pickedCurrent = readJournal(currentPath, '本期');
+    const curRecords = pickedCurrent.parsed.records || [];
+
+    let pickedPrior = null;
+    let curAgg, priorAgg = null, plan;
+    if (request.priorPath) {
+      const priorPath = requireFile(request.priorPath, '上期序时账');
+      pickedPrior = readJournal(priorPath, '上期');
+    }
+
+    const toc = request.toc && typeof request.toc === 'object' ? request.toc : {};
+    const overrides = request.overrides && typeof request.overrides === 'object' ? request.overrides : {};
+    if (layouts[subjectCode]) {
+      plan = buildProfitPlan(templateWb, subject, pickedCurrent, pickedPrior, toc, overrides);
+      curAgg = plan.cur;
+      priorAgg = plan.prev;
+      result.totals = plan.totals;
+    } else {
+      curAgg = Exp.aggregateByItem(curRecords, subjectCode);
+      if (pickedPrior) priorAgg = Exp.aggregateByItem(pickedPrior.parsed.records, subjectCode);
+      plan = Exp.buildExpenseWritePlan(templateWb, XLSX, subjectCode, curAgg, priorAgg, { toc, overrides });
+    }
+    if (!plan) throw new Error('expense-core 未返回写入计划');
+    if (plan.error) throw new Error(String(plan.error));
+    const jobs = Array.isArray(plan.jobs) ? plan.jobs : [];
+    if (subjectCode === '6601' && !jobs.some(job => job.insertCount)) {
+      const mapped = Exp.mapAggregatedItems(curAgg, priorAgg, subjectCode, overrides);
+      checkSalesPlan(templateWb, plan, mapped, priorAgg);
+    }
+    if (!jobs.length) {
+      result.error = '没有可写入的变更（本期/上期无该科目发生额，或与底稿现有值一致）';
+      result.subjectCode = subjectCode;
+      result.subjectName = plan.subjectName || subject.name;
+      result.checks = (plan.checks || []).map(function (chk) {
+        return { label: String(chk.label || ''), ok: !!chk.ok };
+      });
+      result.warnings = (plan.warnings || []).map(String);
+      result.uncertainMappings = (plan.mapping || []).filter(function (row) {
+        return row && row.confidence === 'low';
+      }).length;
+      fs.writeFileSync(args.plan, JSON.stringify(result), 'utf8');
+      return 1;
+    }
+
+    let cellCount = 0;
+    for (const job of jobs) {
+      for (const row of (job.plan || [])) {
+        cellCount += Array.isArray(row.cells) ? row.cells.length : 0;
+      }
+    }
+    result.ok = true;
+    result.subjectCode = subjectCode;
+    result.subjectName = plan.subjectName || subject.name;
+    result.auditSheet = plan.auditSheet || null;
+    result.monthlySheet = plan.monthlySheet || null;
+    result.jobs = jobs;
+    result.show = Array.isArray(plan.show) ? plan.show : [];
+    result.hide = Array.isArray(plan.hide) ? plan.hide : [];
+    result.previewCount = Array.isArray(plan.preview) ? plan.preview.length : cellCount;
+    result.cellCount = cellCount;
+    result.warnings = (plan.warnings || []).map(String);
+    result.checks = (plan.checks || []).map(function (chk) {
+      return { label: String(chk.label || ''), ok: !!chk.ok };
+    });
+    result.uncertainMappings = (plan.mapping || []).filter(function (row) {
+      return row && row.confidence === 'low';
+    }).length;
+    result.current = {
+      sheet: pickedCurrent.name,
+      records: curRecords.length,
+      closingSkipped: curAgg && curAgg.closingSkipped ? curAgg.closingSkipped : 0
+    };
+    result.prior = pickedPrior ? {
+      sheet: pickedPrior.name,
+      records: (pickedPrior.parsed.records || []).length,
+      closingSkipped: priorAgg && priorAgg.closingSkipped ? priorAgg.closingSkipped : 0
+    } : null;
+    fs.writeFileSync(args.plan, JSON.stringify(result), 'utf8');
+    return 0;
+  } catch (err) {
+    result.ok = false;
+    result.error = err && err.message ? String(err.message) : '适配器执行失败';
+    try {
+      fs.writeFileSync(args.plan, JSON.stringify(result), 'utf8');
+    } catch (ignored) {}
+    return 1;
+  }
+}
+
+let code = 1;
+try {
+  code = run();
+} catch (err) {
+  try {
+    process.stderr.write(
+      'expense_adapter: ' +
+        (err && err.message ? String(err.message) : '适配器启动失败') +
+        '\n'
+    );
+  } catch (ignored) {}
+  code = 1;
+}
+process.exit(code);

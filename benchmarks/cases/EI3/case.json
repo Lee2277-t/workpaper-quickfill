@@ -1,0 +1,74 @@
+{
+  "id": "EI3",
+  "title": "EI3 生产成本",
+  "layers": [
+    "plan",
+    "excel",
+    "oracle",
+    "selftest"
+  ],
+  "source": {
+    "kind": "balance",
+    "input": "ei3",
+    "sha256": "1f4a9bacd086abb0623414a2cefe523b91f50b461ef7f95f1f32a186a5de8242"
+  },
+  "expected": {
+    "values": {
+      "生产成本明细表!C7": 0,
+      "生产成本明细表!D7": 800.77,
+      "生产成本明细表!E7": 153.02,
+      "目录!C2": "合成测试单位",
+      "目录!F3": "2025/12/31"
+    },
+    "totals": {
+      "生产成本明细表!F7": 647.75
+    },
+    "block": {
+      "excel": "excel_error"
+    }
+  },
+  "provenance": {
+    "upstream": "2024 本地登记模板 + v0 合成来源",
+    "license": "仅本机，模板不可再分发"
+  },
+  "template": {
+    "file": "E-K 实质性底稿/EI3 生产成本.xlsx",
+    "sha256": "7ff5d838416f8900b102c1ba554783b5add7299f77a7387cb76e653959b38b6b"
+  },
+  "profile": {
+    "version": 2,
+    "kind": "subject",
+    "subject": "EI3",
+    "templateId": "7ff5d838416f",
+    "confirm": {
+      "confirmed": true,
+      "mode": "balance",
+      "year": 2025,
+      "periodEnd": "2025-12-31",
+      "currency": "CNY",
+      "unit": "yuan",
+      "balanceLayout": "split",
+      "blankZero": true
+    },
+    "source": {
+      "sheet": "来源"
+    },
+    "toc": {
+      "company": "合成测试单位",
+      "periodEnd": "2025/12/31"
+    },
+    "entries": [
+      {
+        "sheet": "生产成本明细表",
+        "row": 7,
+        "balance": {
+          "code": "5001",
+          "name": "生产成本"
+        }
+      }
+    ],
+    "verify": {
+      "allowExistingPlaceholders": true
+    }
+  }
+}

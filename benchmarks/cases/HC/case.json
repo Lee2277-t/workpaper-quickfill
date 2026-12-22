@@ -1,0 +1,76 @@
+{
+  "id": "HC",
+  "title": "HC 税金及附加",
+  "layers": [
+    "plan",
+    "excel",
+    "oracle",
+    "selftest"
+  ],
+  "source": {
+    "kind": "journal",
+    "input": "hc",
+    "sha256": "33bd048a645a488d8d8570b8fe4fdcb058d421b819f3a8eaecc0a821e6dc586e"
+  },
+  "expected": {
+    "values": {
+      "审定表!C6": 216.27,
+      "目录!C2": "合成测试单位",
+      "目录!F3": "2025/12/31"
+    },
+    "totals": {
+      "审定表!F6": 216.27
+    },
+    "stats": {
+      "records": 2,
+      "closingSkipped": 1,
+      "periodChecked": 3
+    }
+  },
+  "provenance": {
+    "upstream": "2024 本地登记模板 + v0 合成来源",
+    "license": "仅本机，模板不可再分发"
+  },
+  "template": {
+    "file": "E-K 实质性底稿/HC 税金及附加.xlsx",
+    "sha256": "63c79695eac64ef28dc5b733c8def9c8ca061d57236570c58eed8821405d78e6"
+  },
+  "profile": {
+    "version": 2,
+    "kind": "subject",
+    "subject": "HC",
+    "templateId": "63c79695eac6",
+    "confirm": {
+      "confirmed": true,
+      "mode": "journal",
+      "year": 2025,
+      "periodEnd": "2025-12-31",
+      "currency": "CNY",
+      "unit": "yuan",
+      "balanceLayout": "split",
+      "blankZero": true
+    },
+    "source": {
+      "sheet": "来源"
+    },
+    "toc": {
+      "company": "合成测试单位",
+      "periodEnd": "2025/12/31"
+    },
+    "entries": [
+      {
+        "sheet": "审定表",
+        "row": 6,
+        "journal": {
+          "codes": [
+            "640301"
+          ],
+          "direction": "借"
+        }
+      }
+    ],
+    "verify": {
+      "allowExistingPlaceholders": true
+    }
+  }
+}

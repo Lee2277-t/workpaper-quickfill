@@ -1,0 +1,61 @@
+{
+  "id": "JA",
+  "title": "JA 舞弊风险评估及应对",
+  "layers": [
+    "plan",
+    "excel",
+    "oracle",
+    "selftest"
+  ],
+  "source": {
+    "kind": "fields",
+    "input": "ja",
+    "sha256": "a8c45637ccef847699da589ec8c6a8c6ee916aafdae81b9bfa429dc2f30b5d4a"
+  },
+  "expected": {
+    "values": {
+      "JA1询问被审计单位人员!B7": "合成访谈岗位甲"
+    },
+    "totals": {}
+  },
+  "provenance": {
+    "upstream": "2024 本地登记模板 + v0 合成来源",
+    "license": "仅本机，模板不可再分发"
+  },
+  "template": {
+    "file": "J 其他项目/JA 舞弊风险评估及应对.xlsx",
+    "sha256": "4288042a762605ef56b1649590082bf59174da139e3567ed1e0b1717201c748d"
+  },
+  "profile": {
+    "version": 2,
+    "kind": "subject",
+    "subject": "JA",
+    "templateId": "4288042a7626",
+    "confirm": {
+      "confirmed": true,
+      "mode": "fields",
+      "year": 2025,
+      "periodEnd": "2025-12-31",
+      "currency": "CNY",
+      "unit": "yuan",
+      "balanceLayout": "split",
+      "blankZero": true
+    },
+    "source": {
+      "sheet": "来源"
+    },
+    "toc": {},
+    "entries": [
+      {
+        "sheet": "JA1询问被审计单位人员",
+        "row": 7,
+        "fields": {
+          "B": "A2"
+        }
+      }
+    ],
+    "verify": {
+      "allowExistingPlaceholders": true
+    }
+  }
+}

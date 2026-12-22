@@ -1,0 +1,71 @@
+{
+  "id": "ET",
+  "title": "ET 固定资产清理",
+  "layers": [
+    "plan",
+    "excel",
+    "oracle",
+    "selftest"
+  ],
+  "source": {
+    "kind": "balance",
+    "input": "et",
+    "sha256": "329b8e03e8c5d6ad6c0f85ab694b846fb3158440664f05f52b9efe5c374aa771"
+  },
+  "expected": {
+    "values": {
+      "审定表!C6": 125.31,
+      "审定表!D6": 340.2,
+      "审定表!E6": 62.18,
+      "目录!C2": "合成测试单位",
+      "目录!F3": "2025/12/31"
+    },
+    "totals": {
+      "审定表!F6": 403.33
+    }
+  },
+  "provenance": {
+    "upstream": "2024 本地登记模板 + v0 合成来源",
+    "license": "仅本机，模板不可再分发"
+  },
+  "template": {
+    "file": "E-K 实质性底稿/ET 固定资产清理.xlsx",
+    "sha256": "99a7f37e3352cd5ee3c1989c530871dd2a528c93e8bbc5acbd1bade35f36daca"
+  },
+  "profile": {
+    "version": 2,
+    "kind": "subject",
+    "subject": "ET",
+    "templateId": "99a7f37e3352",
+    "confirm": {
+      "confirmed": true,
+      "mode": "balance",
+      "year": 2025,
+      "periodEnd": "2025-12-31",
+      "currency": "CNY",
+      "unit": "yuan",
+      "balanceLayout": "split",
+      "blankZero": true
+    },
+    "source": {
+      "sheet": "来源"
+    },
+    "toc": {
+      "company": "合成测试单位",
+      "periodEnd": "2025/12/31"
+    },
+    "entries": [
+      {
+        "sheet": "审定表",
+        "row": 6,
+        "balance": {
+          "code": "1606",
+          "name": "固定资产清理"
+        }
+      }
+    ],
+    "verify": {
+      "allowExistingPlaceholders": true
+    }
+  }
+}

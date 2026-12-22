@@ -1,0 +1,29 @@
+{
+  "id": "E1",
+  "title": "FinancialAuditBench AP row_value",
+  "layers": [
+    "oracle",
+    "selftest"
+  ],
+  "source": {
+    "kind": "fab",
+    "input": "fab-aging",
+    "sha256": "bcedb51a4beed6a86c290b9b56af82db951058edc79b4ff6e3070750bcadf1b6"
+  },
+  "expected": {
+    "values": {
+      "<.2> AP Reconciliation!B8": 61174.68
+    },
+    "tolerance": 0.01
+  },
+  "provenance": {
+    "upstream": "modusaudit/FinancialAuditBench",
+    "version": "main (AP snapshot 2026-12-20)",
+    "license": "MIT",
+    "files": {
+      "FinancialAuditBench-sample/tasks/manufacturing_v1_01_accounts_payable/tests/rubric.json": "d7fcd5d40aca9dc842b14bd14f544ce54ee17cae58ba2dc8e27a5c053f4a065f",
+      "FinancialAuditBench-sample/tasks/manufacturing_v1_01_accounts_payable/environment/workspace/accounts_payable_workpaper.xlsx": "81148efa456c180df8b43c2c72ba83317affedb2a143b2e54881b3915203b9a6",
+      "FinancialAuditBench-sample/inputs/manufacturing_v1_01/pbc_package/ap_and_accruals/AP Aging (2025-12-31).xlsx": "bab89a6620fac41617e302170f1d1bb20220a194989d8c0b1d5e9649cfc04a54"
+    }
+  }
+}

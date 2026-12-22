@@ -1,0 +1,25 @@
+{
+  "kind": "subject",
+  "verify": {
+    "allowExistingPlaceholders": true
+  },
+  "subject": "EX",
+  "templateId": "6d2e6e3ea4c3",
+  "source": {
+    "sheet": "开发支出明细"
+  },
+  "entries": [
+    {
+      "sheet": "开发支出审定表",
+      "row": 7,
+      "fields": {
+        "B": "A2",
+        "C": "B2",
+        "D": "C2",
+        "E": "D2",
+        "F": "E2",
+        "G": "F2"
+      }
+    }
+  ]
+}

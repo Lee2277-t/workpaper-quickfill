@@ -1,0 +1,25 @@
+{
+  "kind": "subject",
+  "verify": {
+    "allowExistingPlaceholders": true
+  },
+  "subject": "ED",
+  "templateId": "79cb972762db",
+  "source": {
+    "sheet": "余额表"
+  },
+  "entries": [
+    {
+      "sheet": "应收账款明细表",
+      "row": 8,
+      "balance": {
+        "code": "112201",
+        "name": "应收账款",
+        "aux": "模拟客户甲"
+      },
+      "fields": {
+        "D": "C9"
+      }
+    }
+  ]
+}

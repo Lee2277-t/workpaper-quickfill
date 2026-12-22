@@ -1,0 +1,3273 @@
+{
+  "schemaVersion": 1,
+  "evidenceDate": "2026-12-20",
+  "description": "2024 底稿模板分级验收状态，按最高验收层归类；0 个重算错误不等于完整通过。",
+  "statusOrder": [
+    "full-passed",
+    "blocked",
+    "sample-written",
+    "registered"
+  ],
+  "statusDefinitions": {
+    "full-passed": "已走完整交付流程（后台 Excel 完整重算、独立审核、逐格回读与公式保真检查）并全部通过。",
+    "blocked": "合成样本重算错误数大于 0，或完整交付流程被拦截；0 个重算错误不等于可交付，需逐份调查。",
+    "sample-written": "已完成一条合成样本的实写、回读、公式文本比对与重算，重算错误为 0，但未运行完整交付流程；不得据此交付。",
+    "registered": "只在模板目录与版本指纹中登记，尚无实写样本或验收证据；保留给未来缺口。"
+  },
+  "sources": {
+    "templates": "workpaper_quickfill/subject_layouts.json",
+    "sampleEvidence": "docs/subject-coverage.md",
+    "fullDeliveryEvidence": "README.md 全科目复验（2026-12-20）",
+    "batchEvidence": "docs/delivery-batch.json",
+    "humanList": "docs/subject-acceptance.md"
+  },
+  "summary": {
+    "total": 130,
+    "statusCounts": {
+      "full-passed": 23,
+      "blocked": 107,
+      "sample-written": 0,
+      "registered": 0
+    },
+    "sampleWritten": 130,
+    "sampleReadbackCells": 316,
+    "sampleFormulas": 123963,
+    "sampleRecalcErrors": {
+      "filesWithErrors": 105,
+      "filesWithoutErrors": 25
+    },
+    "fullDelivery": {
+      "attempted": 26,
+      "passed": 23,
+      "failed": 3
+    }
+  },
+  "templates": {
+    "40514c3e6e3bd018022c176e7a11d09a9a1426738592cc50ba8d9f1411c730cc": {
+      "templateId": "40514c3e6e3b",
+      "code": "EA",
+      "name": "EA 货币资金（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 2860,
+        "recalcErrors": 3
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 3 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 3 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "9516606c7898a577eb4f85b217309b9b46636336a602c0c037731b981b9c549a": {
+      "templateId": "9516606c7898",
+      "code": "EA",
+      "name": "EA 货币资金（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 2663,
+        "recalcErrors": 4
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 4 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 4 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "82e8600d7f71c32542708d4753b71470c25944c1fe2b90e00218407557c5175e": {
+      "templateId": "82e8600d7f71",
+      "code": "EA5",
+      "name": "EA5 银行询证函回函完整性核对表.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 158,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 3,
+        "unchangedPlaceholders": 0
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "31ad68ad21143bf4908b8d2de37a5fc824591f4d2ca5b3b8b0d5b0a5e020e1a7": {
+      "templateId": "31ad68ad2114",
+      "code": "EB",
+      "name": "EB 交易性金融资产（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 1975,
+        "recalcErrors": 2
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 2 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 2 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "8d89a0fc3bd396fd7e40a9c5c584acbd619b5396dfde824d19d209af7b5a37e1": {
+      "templateId": "8d89a0fc3bd3",
+      "code": "EB",
+      "name": "EB 交易性金融资产（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 1916,
+        "recalcErrors": 2
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 2 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 2 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "a5b0685100870240603db44c4135567575dcb0958ddc7d4df7db95959a6d3f76": {
+      "templateId": "a5b068510087",
+      "code": "EC",
+      "name": "EC 应收票据（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 3,
+        "readbackCells": 3,
+        "formulas": 1581,
+        "recalcErrors": 3
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 3 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 3 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "f5cb57a472b7a5cd106377a1ebd11db1d2a7d9b844ffb2bc7c49ee50c99c8203": {
+      "templateId": "f5cb57a472b7",
+      "code": "EC",
+      "name": "EC 应收票据（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 3,
+        "readbackCells": 3,
+        "formulas": 1411,
+        "recalcErrors": 20
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 20 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 20 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "79cb972762db3e5df3a3d647c716159914defd34d57715649a4a8148c12e40e2": {
+      "templateId": "79cb972762db",
+      "code": "ED",
+      "name": "ED 应收账款（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 2717,
+        "recalcErrors": 80
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 80 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 80 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "1e650f5be5cef206afc6b88576ff2c2302e687511d52fe46a9a74bf939c166c1": {
+      "templateId": "1e650f5be5ce",
+      "code": "ED",
+      "name": "ED 应收账款（旧准则).xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 2353,
+        "recalcErrors": 73
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 73 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 73 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "03304666fdf14c902971263a1bce9a4b9f5fb949a8f726c546bf18c9f9f585cc": {
+      "templateId": "03304666fdf1",
+      "code": "EE",
+      "name": "EE 预付款项.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1009,
+        "recalcErrors": 37
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 37 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 37 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "696d6dd06754e963d44de60083a2c4e24306568d5e079008b13b25fdf5fee25a": {
+      "templateId": "696d6dd06754",
+      "code": "EF",
+      "name": "EF 应收利息（新准则）.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 7,
+        "formulas": 813,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 7,
+        "unchangedPlaceholders": 20
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "3c5a12fc29636e9eea231b47fae0bf33a6691a8af62d5a6ed2404fe2dbc44051": {
+      "templateId": "3c5a12fc2963",
+      "code": "EF",
+      "name": "EF 应收利息（旧准则）.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 7,
+        "formulas": 650,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 7,
+        "unchangedPlaceholders": 19
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "8f1a3e8df54e3b2d141b4e36b075ab24fc57d7b6a0d22048d6dba7b6ca7df285": {
+      "templateId": "8f1a3e8df54e",
+      "code": "EG",
+      "name": "EG-应收股利（新准则）.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 7,
+        "formulas": 641,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 7,
+        "unchangedPlaceholders": 20
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "2abb3ae3587a3db57e5e1cc057ae51dd478c2a92731d8c7f617893147e7208d7": {
+      "templateId": "2abb3ae3587a",
+      "code": "EG",
+      "name": "EG. 应收股利（旧准则）.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 7,
+        "formulas": 471,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 7,
+        "unchangedPlaceholders": 19
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "8c30a69e9434dd65f7e67bfd6a09ce060c9c84d7da123eaa75a77aed7fde9cf8": {
+      "templateId": "8c30a69e9434",
+      "code": "EH",
+      "name": "EH 其他应收款（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 2829,
+        "recalcErrors": 31
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 31 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 31 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "c3cc681eba0038a478405f2eb6931ce88435a19612dc1a36c371a14ff985094a": {
+      "templateId": "c3cc681eba00",
+      "code": "EH",
+      "name": "EH 其他应收款（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 2109,
+        "recalcErrors": 25
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 25 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 25 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "8e61ef601b56badb8e75b0baf39887b57749806614b336131af97fe0f90a773c": {
+      "templateId": "8e61ef601b56",
+      "code": "EI1",
+      "name": "EI1 存货审定、跌价准备、监盘（新准则)（2024年修订）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 1616,
+        "recalcErrors": 54
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 54 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 54 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "59d367bca8989ae08151c2578c47a855b85a97a193da7e6b3bd9d51818f0315a": {
+      "templateId": "59d367bca898",
+      "code": "EI1",
+      "name": "EI1 存货审定、跌价准备、监盘（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 1234,
+        "recalcErrors": 53
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 53 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 53 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "4792c8830f3fb51bdabe755b47a6c08ad866a80e7ae158d7af0ec1d5b7843560": {
+      "templateId": "4792c8830f3f",
+      "code": "EI2",
+      "name": "EI2 原材料.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 1769,
+        "recalcErrors": 6
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 6 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 6 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "7ff5d838416f8900b102c1ba554783b5add7299f77a7387cb76e653959b38b6b": {
+      "templateId": "7ff5d838416f",
+      "code": "EI3",
+      "name": "EI3 生产成本.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 2292,
+        "recalcErrors": 13
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": false,
+        "evidence": "README.md 全科目复验（2026-12-20）",
+        "note": "求和范围及 Excel 错误"
+      },
+      "knownIssues": [
+        "合成样本重算错误 13 格（证据源未登记逐格位置，需逐份调查）。",
+        "完整交付被拦截：求和范围及 Excel 错误。"
+      ],
+      "blockedReason": "合成样本重算错误 13 格，且完整交付被拦截（求和范围及 Excel 错误）。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "README.md",
+        "date": "2026-12-20"
+      }
+    },
+    "0dcd438dda1ded9de773bdd1c63ece4aa46b0c6e1202e08745b00a76430d148c": {
+      "templateId": "0dcd438dda1d",
+      "code": "EI4",
+      "name": "EI4 库存商品.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 1241,
+        "recalcErrors": 6
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 6 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 6 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "cc48a98be49d0bdc63b8d57558631b03f1b9c3ce0ffc2dd751f838689f2ec03e": {
+      "templateId": "cc48a98be49d",
+      "code": "EI5",
+      "name": "EI5 周转材料.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 427,
+        "recalcErrors": 15
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 15 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 15 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "d0b135cf288a83f7bdc7d023677e24b8dcf80f2a60d4cf12512eaf7259b1ea8a": {
+      "templateId": "d0b135cf288a",
+      "code": "EI6",
+      "name": "EI6 发出商品.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 565,
+        "recalcErrors": 3
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 3 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 3 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "8d3382e486c89d717f2379f9b2bcfd70001210ddf784f5e8a393b0b7d5071f30": {
+      "templateId": "8d3382e486c8",
+      "code": "EI7",
+      "name": "EI7 委托加工物资.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 610,
+        "recalcErrors": 2
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 2 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 2 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "02e64c3f01aa7f8692e960aa52d50cb9c0d9b9fe057ca308a77ccc95c572f98d": {
+      "templateId": "02e64c3f01aa",
+      "code": "EI8",
+      "name": "EI8 合同履约成本（2024年修订）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 632,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "b4955cb4b204fdc70773ed0609943657895dae0dee7c2c2f5bf130837960b170": {
+      "templateId": "b4955cb4b204",
+      "code": "EJ",
+      "name": "EJ 一年内到期的非流动资产.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 79,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 2,
+        "unchangedPlaceholders": 6
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "7c87ddd45a23664974a6e448637fbdc2e717669ada8c0797af660f72c7ccfe36": {
+      "templateId": "7c87ddd45a23",
+      "code": "EK",
+      "name": "EK 其他流动资产（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 195,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "4ae61aa87b4f8b41f3a4895b253b6fdb46b56b8de037cd45b9dcad95d0af939d": {
+      "templateId": "4ae61aa87b4f",
+      "code": "EK",
+      "name": "EK 其他流动资产（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 171,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "51ba6094e4e521c4e48e8ea3028bea571b754e919467c1fd62f1f6cded3c3757": {
+      "templateId": "51ba6094e4e5",
+      "code": "EL",
+      "name": "EL 可供出售金融资产（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 2229,
+        "recalcErrors": 16
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 16 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 16 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "27af15ed77c870c16173f6456ef9b1bdf4591d86086b945b6b9e9a63fb450a86": {
+      "templateId": "27af15ed77c8",
+      "code": "ELA",
+      "name": "ELA 其他权益工具投资（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 752,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "1808e71cb86405f4d76f3540603b2489ffb76b2856d09c870b19c169b9f7aaa7": {
+      "templateId": "1808e71cb864",
+      "code": "EM",
+      "name": "EM 持有至到期投资（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1881,
+        "recalcErrors": 2
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 2 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 2 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "9b07779c8e7aaf5fbc41d4ee2a0565ee0271983dc729273ae8e29a12d80e0852": {
+      "templateId": "9b07779c8e7a",
+      "code": "EMA",
+      "name": "EMA 债权投资（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1950,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "3dab0182778d1d79641c53d5e8205a5b695d76034985e37c9c1f42bc6239f0dd": {
+      "templateId": "3dab0182778d",
+      "code": "EN",
+      "name": "EN 长期应收款（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 3,
+        "readbackCells": 3,
+        "formulas": 3152,
+        "recalcErrors": 17
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 17 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 17 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "f5cb5222aff998b2335923ac1e092bbca2520237fab8f55ce82d4d45461aa20c": {
+      "templateId": "f5cb5222aff9",
+      "code": "EN",
+      "name": "EN. 长期应收款（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 3,
+        "readbackCells": 3,
+        "formulas": 2557,
+        "recalcErrors": 12
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 12 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 12 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "339eed64b927da0d8c33c0ffcbef104916d523b5317be9c042db8ad80b807725": {
+      "templateId": "339eed64b927",
+      "code": "EO",
+      "name": "EO 长期股权投资.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 2428,
+        "recalcErrors": 2
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 2 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 2 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "276dde1e8e927f401d874e42c5169463c5909e33c4b138037a34b9ca38e523ac": {
+      "templateId": "276dde1e8e92",
+      "code": "EP",
+      "name": "EP 投资性房地产.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 1616,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "139c45f0ee7ab0f1be022b871ddde1fc36fdd6b23ce1794314c4cd499fa28964": {
+      "templateId": "139c45f0ee7a",
+      "code": "EQ",
+      "name": "EQ 固定资产.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 3043,
+        "recalcErrors": 8
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 8 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 8 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "1c9dcf197ad563aa615b885ffa331255449ca9b53cb30a6b3cfca963aa1ede9f": {
+      "templateId": "1c9dcf197ad5",
+      "code": "ER",
+      "name": "ER 在建工程（2024修订）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 512,
+        "recalcErrors": 2
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 2 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 2 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "070cdf3a37663fd87e03ac55eb976a5ef06b217c7ba0619bd25538771248473a": {
+      "templateId": "070cdf3a3766",
+      "code": "ES",
+      "name": "ES 工程物资.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 520,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "99a7f37e3352cd5ee3c1989c530871dd2a528c93e8bbc5acbd1bade35f36daca": {
+      "templateId": "99a7f37e3352",
+      "code": "ET",
+      "name": "ET 固定资产清理.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 175,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "README.md 全科目复验（2026-12-20）"
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "README.md",
+        "date": "2026-12-20"
+      }
+    },
+    "e3d5a1b9146bf5f7263a469af3575456ebfb26bb6ff43cf6d4611ab845ee75c1": {
+      "templateId": "e3d5a1b9146b",
+      "code": "EU",
+      "name": "EU 生产性生物资产.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 3010,
+        "recalcErrors": 2
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 2 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 2 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "883f849759a7080e76f309014a8950b47d729f2cb17b6109486fc559f09a68c6": {
+      "templateId": "883f849759a7",
+      "code": "EV",
+      "name": "EV 油气资产.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1165,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "a0e2cba6cc28617ec67d1ca58ce9cf14e7d01fcc6650b7d60f651c985452f0d8": {
+      "templateId": "a0e2cba6cc28",
+      "code": "EW",
+      "name": "EW 无形资产.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 2293,
+        "recalcErrors": 56
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 56 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 56 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "6d2e6e3ea4c3b49e245f1922bd0b3bb9394797c7dd191b188b522fd00dfec40c": {
+      "templateId": "6d2e6e3ea4c3",
+      "code": "EX",
+      "name": "EX 开发支出.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 2,
+        "readbackCells": 1,
+        "formulas": 225,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "2e52fbddba8861d566329eec4d1aad093cb428c02f0f0923d36cf6939fd0adad": {
+      "templateId": "2e52fbddba88",
+      "code": "EY",
+      "name": "EY 商誉.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 351,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 3,
+        "unchangedPlaceholders": 9
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "96ae048c8286868f5024b00fb4feaa4ec2e470599d8ef173db07963ec1e40ba3": {
+      "templateId": "96ae048c8286",
+      "code": "EZ",
+      "name": "EZ 长期待摊费用.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 298,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "49e66968872f0af2981f734c39dbdd877573d31918b396bcdc476dd8cc4a8634": {
+      "templateId": "49e66968872f",
+      "code": "FA",
+      "name": "FA 短期借款.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1330,
+        "recalcErrors": 3
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 3 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 3 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "c98f356055503f954ff8820fecb76ceda3bbf069ad15215b9a4d83fd6ad1fee4": {
+      "templateId": "c98f35605550",
+      "code": "FB",
+      "name": "FB 交易性金融负债（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1351,
+        "recalcErrors": 2
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 2 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 2 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "2d9449e12ad88eb0a0ff945900c36f0fdc3ee2643b6c94ffc033de647960e1f1": {
+      "templateId": "2d9449e12ad8",
+      "code": "FB",
+      "name": "FB 以公允价值计量且其变动计入当期损益的金融负债（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 1373,
+        "recalcErrors": 2
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 2 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 2 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "43f4d386b27adfc0d2912014c435f36c4910db1ef63586625b5251b5d0ce561f": {
+      "templateId": "43f4d386b27a",
+      "code": "FC",
+      "name": "FC 应付票据.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 3,
+        "readbackCells": 3,
+        "formulas": 706,
+        "recalcErrors": 3
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 3 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 3 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "a96b63bb81882818bb5dc55f72dd7303a54a95e13930d50d0ec7bc8a4aa404fe": {
+      "templateId": "a96b63bb8188",
+      "code": "FD",
+      "name": "FD 应付账款.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1148,
+        "recalcErrors": 11
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 11 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 11 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "fa46c128600f275cb9e7e762bee0f2ae17188609222661436960bf2a558b18d7": {
+      "templateId": "fa46c128600f",
+      "code": "FE",
+      "name": "FE 预收款项（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 884,
+        "recalcErrors": 6
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 6 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 6 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "5798edc011324e9d48ee0f8fcd9df4954653add150fab93e22d2598bc61f3f6f": {
+      "templateId": "5798edc01132",
+      "code": "FE",
+      "name": "FE. 预收款项（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1073,
+        "recalcErrors": 6
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 6 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 6 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "7403ec2c815d3c8ed48339dbce8c47f3420fdb543c1d05178bfcfe38b43fbcc8": {
+      "templateId": "7403ec2c815d",
+      "code": "FF",
+      "name": "FF 应付职工薪酬.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1331,
+        "recalcErrors": 32
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 32 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 32 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "fa1abc6e5805c60c18a4ea1ba130b9f6c06735973ef09f6bed1fcade606ca5d8": {
+      "templateId": "fa1abc6e5805",
+      "code": "FG",
+      "name": "FG 应交税费.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1219,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "a850c642b3c18ff7b10243d9d7101144ee3b0cd3f8f207c45bf46456b81f3560": {
+      "templateId": "a850c642b3c1",
+      "code": "FH",
+      "name": "FH 应付利息.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 376,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "47a6558187e56c29a0e0a1cbe1747397b6b90a33409d171eb24b343d1253bc8c": {
+      "templateId": "47a6558187e5",
+      "code": "FI",
+      "name": "FI 应付股利.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 214,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 3,
+        "unchangedPlaceholders": 6
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "63fe77812b55206de0f262430fdc5813b0ae41ebfac924dcfb7b0133a3d3a77a": {
+      "templateId": "63fe77812b55",
+      "code": "FJ",
+      "name": "FJ 其他应付款.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1032,
+        "recalcErrors": 19
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 19 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 19 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "cee0e8b195d2e1d7590e76678477b9cef56c6e55349563e922579e4f9025e0e8": {
+      "templateId": "cee0e8b195d2",
+      "code": "FK",
+      "name": "FK 一年内到期的非流动负债.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 2,
+        "formulas": 107,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 2,
+        "unchangedPlaceholders": 4
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "39d3dd60d943f16d4f9568b6204c10ad54bf42e8a5966bbafe34d4f2cd19ecac": {
+      "templateId": "39d3dd60d943",
+      "code": "FL",
+      "name": "FL 其他流动负债.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 169,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "3f22e31b408ba572ef9c0f6a6f312677a7c907c08b7bba1b373437eed5125be1": {
+      "templateId": "3f22e31b408b",
+      "code": "FM",
+      "name": "FM 长期借款.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1407,
+        "recalcErrors": 29
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 29 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 29 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "5272710a8d188984302d205e3673a84654a0f2345753af142acc679a0418e305": {
+      "templateId": "5272710a8d18",
+      "code": "FN",
+      "name": "FN 应付债券.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 944,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "a9ae77db0246610feea4096df9c6a8955688b750b5f77f5c3d986ea5f0161e8e": {
+      "templateId": "a9ae77db0246",
+      "code": "FO",
+      "name": "FO 长期应付款.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 1263,
+        "recalcErrors": 3
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 3 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 3 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "1f06dc8a3a1c666cc3b4830b71040d772beee220a906bdbcc68f57cc8633a332": {
+      "templateId": "1f06dc8a3a1c",
+      "code": "FP",
+      "name": "FP 专项应付款.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 518,
+        "recalcErrors": 3
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 3 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 3 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "e2245e6a82398218c9fa58e93008d6e64847871f2041718c04d5e42fe8cc091e": {
+      "templateId": "e2245e6a8239",
+      "code": "FQ",
+      "name": "FQ 预计负债.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 454,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "815a2638de859bd3445208da5927eb0ae2e8a77454b03e87227562e7465f295e": {
+      "templateId": "815a2638de85",
+      "code": "FR",
+      "name": "FR 递延所得税负债.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 168,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 3,
+        "unchangedPlaceholders": 6
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "abb67dc9732950d924f1048569996a3b5db579ca609ed2bf9c8fd3c7b1d6b7a3": {
+      "templateId": "abb67dc97329",
+      "code": "FS",
+      "name": "FS 其他非流动负债.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 159,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "c5d147cf7e99e35e5c60d00da211f3bd4b8d1b451c518c5c711700e9d6f613af": {
+      "templateId": "c5d147cf7e99",
+      "code": "FT",
+      "name": "FT 递延收益（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 489,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "e7818a49c3e96ee9a541c6fe781fc2f0832c6beabe0a3690db75baf7cbe61319": {
+      "templateId": "e7818a49c3e9",
+      "code": "FT",
+      "name": "FT 递延收益（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 505,
+        "recalcErrors": 3
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 3 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 3 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "27e72dd6dbdd3fab4e2190f0bf1eeea853e9afbc1d3bf04eb8d69db46f239adc": {
+      "templateId": "27e72dd6dbdd",
+      "code": "FU",
+      "name": "FU 持有待售负债.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 127,
+        "recalcErrors": 5
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 5 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 5 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "916b1949e8573ad1798803b147f54e8d2ab95d7d8697fcd1591c87bd554fe463": {
+      "templateId": "916b1949e857",
+      "code": "FV",
+      "name": "FV 长期应付职工薪酬.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 287,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "3f5f9676729f854f7e77f69914b24ad24123efb0bd68a025335725921504b7e5": {
+      "templateId": "3f5f9676729f",
+      "code": "FW",
+      "name": "FW 衍生金融负债（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 243,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "548eca9746b6e3cd27ac5856da5d1a36c5bae2bd58dd2ad10894d9b878598fcd": {
+      "templateId": "548eca9746b6",
+      "code": "FW",
+      "name": "FW 衍生金融负债（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 233,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "2c4ce1df20b2d35eab78076bc56ae38f7a2126442f48bf9b964c1439fa80ef75": {
+      "templateId": "2c4ce1df20b2",
+      "code": "FX",
+      "name": "FX 合同负债（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 3,
+        "readbackCells": 3,
+        "formulas": 1474,
+        "recalcErrors": 6
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 6 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 6 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "50c5db04f11d05727671cb64860f727f046087d8316c47071536bbf6923f5d2c": {
+      "templateId": "50c5db04f11d",
+      "code": "FY",
+      "name": "FY 租赁负债.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 878,
+        "recalcErrors": 4
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 4 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 4 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "995ad4bed006f6a9f4f8c04e9585ae2403d1074aa4ec2118bc79d8a152db802c": {
+      "templateId": "995ad4bed006",
+      "code": "GA",
+      "name": "GA 实收资本.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 3,
+        "readbackCells": 3,
+        "formulas": 360,
+        "recalcErrors": 25
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 25 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 25 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "d8b57847ee8a94d418dc7c10978e64650a24b008c94a6828f1fb143a0db98d9d": {
+      "templateId": "d8b57847ee8a",
+      "code": "GB",
+      "name": "GB 资本公积.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 188,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "8fdc4563c1a3ae8f034698b0374c454792282accdb659d3271c3063dbf1e4fac": {
+      "templateId": "8fdc4563c1a3",
+      "code": "GC",
+      "name": "GC 库存股.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 165,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "e6296d7e3757b02fb4a57b5811f2ade27b861a24bcf16c5560b8fbfa4af7b2ed": {
+      "templateId": "e6296d7e3757",
+      "code": "GD",
+      "name": "GD 盈余公积.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 226,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "4b4700b510d319fef3c66a742081f27152eb42e15d5fa53049f1a10d252103f0": {
+      "templateId": "4b4700b510d3",
+      "code": "GE",
+      "name": "GE 专项储备.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 213,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "94429f2a89746ac324737a73a47047d3278fbac3e4316cbb0769c8593e1abdf6": {
+      "templateId": "94429f2a8974",
+      "code": "GF",
+      "name": "GF 未分配利润.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 161,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "03469374790911fad899a821e9f3da36142061dab57f4b88a61fc27e0a42a7a9": {
+      "templateId": "034693747909",
+      "code": "GG",
+      "name": "GG 其他综合收益（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 1146,
+        "recalcErrors": 16
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 16 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 16 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "66e8abb26979e6d3f80a1be3d3cd5ee71f24efc255747096ba7ded33b6d14e9a": {
+      "templateId": "66e8abb26979",
+      "code": "GG",
+      "name": "GG 其他综合收益（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 1145,
+        "recalcErrors": 9
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 9 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 9 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "777d713e63bb916f13f3e3147ed0f560396df9d2943b755501d3b3062a5cb952": {
+      "templateId": "777d713e63bb",
+      "code": "GH",
+      "name": "GH 其他权益工具.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 253,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "28a03239fb1a049f51e7ebbb633c84e64dad068b4ff74b0cc5b97afdb5a6ed36": {
+      "templateId": "28a03239fb1a",
+      "code": "HA",
+      "name": "HA 营业收入-一般企业（新准则）（2024修订）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 3,
+        "readbackCells": 1,
+        "formulas": 3695,
+        "recalcErrors": 104
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 104 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 104 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "a1638bbc39e3d2cc102012f58afc6b8af69e150f8890c6d9ae30422200520626": {
+      "templateId": "a1638bbc39e3",
+      "code": "HA",
+      "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 3,
+        "readbackCells": 1,
+        "formulas": 3484,
+        "recalcErrors": 105
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 105 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 105 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "3dbb84d623acc4a524671c82666f7fa5b88e3bc4210ef2ea2890cdac2b9649ae": {
+      "templateId": "3dbb84d623ac",
+      "code": "HB",
+      "name": "HB 营业成本.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 3,
+        "readbackCells": 1,
+        "formulas": 459,
+        "recalcErrors": 2
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 2 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 2 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "63c79695eac64ef28dc5b733c8def9c8ca061d57236570c58eed8821405d78e6": {
+      "templateId": "63c79695eac6",
+      "code": "HC",
+      "name": "HC 税金及附加.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 180,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "README.md 全科目复验（2026-12-20）"
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "README.md",
+        "date": "2026-12-20"
+      }
+    },
+    "aa4475b510fcd85f9d7370e92c1a045013e03de3fb16108de4e732ebc0f2e759": {
+      "templateId": "aa4475b510fc",
+      "code": "HD",
+      "name": "HD 销售费用.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 487,
+        "recalcErrors": 9
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 9 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 9 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "aeaf6a00380c2174959722bc589ea94db406f23679a311fcfb080af0078a381c": {
+      "templateId": "aeaf6a00380c",
+      "code": "HE",
+      "name": "HE 管理费用.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 1548,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "da9a026b2b015405294be693c346a28b7873405675d47618f9acac8ddab9358c": {
+      "templateId": "da9a026b2b01",
+      "code": "HF",
+      "name": "HF 财务费用.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 268,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "440d1ebfb55f02d790fecc4639917ef9faa53f64e0c921d6e7a1ce7f8bdb739c": {
+      "templateId": "440d1ebfb55f",
+      "code": "HG",
+      "name": "HG 资产减值损失（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 225,
+        "recalcErrors": 7
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 7 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 7 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "6fe1d19b476b0732c75b892beece5a31442fc24799db3e8274adf0dd6bd9dab8": {
+      "templateId": "6fe1d19b476b",
+      "code": "HG",
+      "name": "HG 资产减值损失（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 219,
+        "recalcErrors": 7
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 7 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 7 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "3fd5e3418f86c540ee71514331c1094412e2eef6c7d143670e35c723b9a6cb57": {
+      "templateId": "3fd5e3418f86",
+      "code": "HH",
+      "name": "HH 公允价值变动收益（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 197,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "c5f1900ede4e2d8167228d3cb436d93ce0e17561e928b71edaa57c1a0885321b": {
+      "templateId": "c5f1900ede4e",
+      "code": "HH",
+      "name": "HH 公允价值变动收益（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 197,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "4db541d4af856fce8ea916a21ecd5964a976488edf4f8d46236d87f266b0e18b": {
+      "templateId": "4db541d4af85",
+      "code": "HI",
+      "name": "HI 投资收益（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 404,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "3144463c8faa6e63f17bf67e26c3d052a55a5bb0851123bff25e41ede4a7100c": {
+      "templateId": "3144463c8faa",
+      "code": "HI",
+      "name": "HI 投资收益（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 384,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "9769a3f7c95abdc91e3548efbab235b2e0c3a093bbcd1630aa1f2568d6274e92": {
+      "templateId": "9769a3f7c95a",
+      "code": "HJ",
+      "name": "HJ 营业外收入.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 299,
+        "recalcErrors": 32
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 32 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 32 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "f9eb8342c4f8ad480b6aaf801a0dc9971d1a85f0d27c2bb48bf33efc00d53fe5": {
+      "templateId": "f9eb8342c4f8",
+      "code": "HK",
+      "name": "HK 营业外支出.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 237,
+        "recalcErrors": 10
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 10 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 10 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "70f598c364d3a4bedc84bb8b11446a00a75bc11461e662de4ee03c3480f34171": {
+      "templateId": "70f598c364d3",
+      "code": "HL",
+      "name": "HL 所得税费用.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 443,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "17879f56fc00f1dd40f1f6b6f35a059d06b38373970ed7bdeb51780fa177e746": {
+      "templateId": "17879f56fc00",
+      "code": "HM",
+      "name": "HM 其他收益.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 165,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "329e28f920da161712e538353ad9c55942a05b52724413b65e3b1af19291f721": {
+      "templateId": "329e28f920da",
+      "code": "HN",
+      "name": "HN 非经常性损益、每股收益.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 3,
+        "readbackCells": 1,
+        "formulas": 190,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": false,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 0,
+        "unchangedPlaceholders": 0,
+        "note": "求和范围"
+      },
+      "knownIssues": [
+        "完整交付被拦截：求和范围。"
+      ],
+      "blockedReason": "完整交付被拦截（求和范围）。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "78ead2cab1d610c209674b628bbb87b212d8f9ac368b699eea2e949242d5b441": {
+      "templateId": "78ead2cab1d6",
+      "code": "HO",
+      "name": "HO 资产处置收益.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 153,
+        "recalcErrors": 8
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 8 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 8 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "2631d9225e9bba1963f35503b867fa58bbfcd5505f3503c722900a24efc98b00": {
+      "templateId": "2631d9225e9b",
+      "code": "HP",
+      "name": "HP 信用减值损失（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 187,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "3d7fb6eebbe87d0fdfde63c6f05ca266e0c2ad9de53759404bd59bf86c71056f": {
+      "templateId": "3d7fb6eebbe8",
+      "code": "HQ",
+      "name": "HQ 净敞口套期损益（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 173,
+        "recalcErrors": 22
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 22 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 22 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "c2d24bb5d735af5673158876aaec220f153165783db449faa46f491a1cf105d7": {
+      "templateId": "c2d24bb5d735",
+      "code": "HR",
+      "name": "HR 研发费用.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "序时账",
+        "registeredTables": 3,
+        "readbackCells": 1,
+        "formulas": 418,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "bd6b2577243a98ab7c82823fabc8f5573b4731f76088cb13ab48d78ea821c10d": {
+      "templateId": "bd6b2577243a",
+      "code": "KA",
+      "name": "KA 递延所得税资产.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 522,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 3,
+        "unchangedPlaceholders": 12
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "22794e3975878de847a312d45888a633c66183f3c997d4d0348315bdf48fa58b": {
+      "templateId": "22794e397587",
+      "code": "KB",
+      "name": "KB 其他非流动资产（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 811,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "2286af193685153d2dcd0da0386a592f21cf18c3dc3b3903051e5abcf515577d": {
+      "templateId": "2286af193685",
+      "code": "KB",
+      "name": "KB 其他非流动资产（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 720,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "eee9287ff98b5a52831b3d16fccd246a8f26ca9498b1b446dcdb2651b21ef4c9": {
+      "templateId": "eee9287ff98b",
+      "code": "KC",
+      "name": "KC 持有待售资产.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 149,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "927e9e225605dbf8a6016c23a5c3d97be20b92e15d3b109c60d0e73bbeb0ac1b": {
+      "templateId": "927e9e225605",
+      "code": "KD",
+      "name": "KD 衍生金融资产（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 242,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "6691931e1937317a18efdb2477d6dca256f4850cb22bc10958e67e1a9b6a780b": {
+      "templateId": "6691931e1937",
+      "code": "KD",
+      "name": "KD 衍生金融资产（旧准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 234,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "9d65aa34cd63938760b6befc70a7af44940080b680d3525158cd54046b5cee3c": {
+      "templateId": "9d65aa34cd63",
+      "code": "KE",
+      "name": "KE 合同资产（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 3,
+        "readbackCells": 3,
+        "formulas": 1860,
+        "recalcErrors": 47
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 47 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 47 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "4d331f1f9b83eee8c69c3062f7905f97193bff663fabd356a532d55c69cf3876": {
+      "templateId": "4d331f1f9b83",
+      "code": "KF",
+      "name": "KF 合同取得成本.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 3,
+        "readbackCells": 3,
+        "formulas": 463,
+        "recalcErrors": 45
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 45 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 45 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "6fa132a97e23a9fcb178090fb2dce781e6b30c335b89755aa988f5fc328c45c9": {
+      "templateId": "6fa132a97e23",
+      "code": "KG",
+      "name": "KG 应收退货成本.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 437,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "9dd5d945c2c0bb9ea9d7360fdb137500065c2fcb0dd06b5839980c02370bf316": {
+      "templateId": "9dd5d945c2c0",
+      "code": "KH",
+      "name": "KH 其他债权投资（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 2104,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "a9cb8320bf226b46c595fb9b4b2df3cab7d86fe4a339b3514af8267e1a0d3b0c": {
+      "templateId": "a9cb8320bf22",
+      "code": "KI",
+      "name": "KI 其他非流动金融资产（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 2,
+        "readbackCells": 3,
+        "formulas": 1630,
+        "recalcErrors": 14
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 14 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 14 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "0651fda2f9e5c022a6fac1626a4db90f1ce4fab08334b7e8d3217a7c44e2633a": {
+      "templateId": "0651fda2f9e5",
+      "code": "KJ",
+      "name": "KJ 使用权资产（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 2479,
+        "recalcErrors": 17
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 17 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 17 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "4ea3e49dea8ad9b8514754715a39f3d74cc9c8077dee2caedcb8d68ec9c3ec2e": {
+      "templateId": "4ea3e49dea8a",
+      "code": "KK",
+      "name": "KK 应收款项融资（新准则）.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "余额表",
+        "registeredTables": 1,
+        "readbackCells": 3,
+        "formulas": 594,
+        "recalcErrors": 1
+      },
+      "fullDelivery": null,
+      "knownIssues": [
+        "合成样本重算错误 1 格（证据源未登记逐格位置，需逐份调查）。"
+      ],
+      "blockedReason": "合成样本重算错误 1 格。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": null,
+        "date": "2026-12-20"
+      }
+    },
+    "94151c7f4fa8a926679740e294b660437944d60ec9afb6d6c56215b1f05a334d": {
+      "templateId": "94151c7f4fa8",
+      "code": "I",
+      "name": "I 现金流量表.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 3,
+        "readbackCells": 4,
+        "formulas": 5831,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 4,
+        "unchangedPlaceholders": 7
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "4288042a762605ef56b1649590082bf59174da139e3567ed1e0b1717201c748d": {
+      "templateId": "4288042a7626",
+      "code": "JA",
+      "name": "JA 舞弊风险评估及应对.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 39,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "README.md 全科目复验（2026-12-20）"
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "README.md",
+        "date": "2026-12-20"
+      }
+    },
+    "4b1bea2103da8832e6e6e356c8d993f73b6ab08cf33b67d7dfd633eaa3bd79ba": {
+      "templateId": "4b1bea2103da",
+      "code": "JB",
+      "name": "JB 对法律法规的考虑.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 39,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 2,
+        "unchangedPlaceholders": 0
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "8e63c7c6f7db90fa4940ceeaaf4a4c6214ca0795807b3cacdd1f5e7e1adaa064": {
+      "templateId": "8e63c7c6f7db",
+      "code": "JD",
+      "name": "JD 关联方及关联方交易.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 1000,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 2,
+        "unchangedPlaceholders": 4
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "6680e0ab9fb57a5dae09995f63ef7a4a490f7bc98043082384498b1340bbbadf": {
+      "templateId": "6680e0ab9fb5",
+      "code": "JD6",
+      "name": "JD6 关联方及关联交易附注（上市）.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 4,
+        "readbackCells": 1,
+        "formulas": 76,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 2,
+        "unchangedPlaceholders": 0
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "952ce6d86ea9ac1b5282cb93b8f6843d9cab52aa2f78911cf6d1ed504e076547": {
+      "templateId": "952ce6d86ea9",
+      "code": "JD6-4",
+      "name": "JD6-4 关联方及关联交易附注（国企）.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 4,
+        "readbackCells": 1,
+        "formulas": 86,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 2,
+        "unchangedPlaceholders": 0
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "9054e340f0924829c78e4b1bdd042a6e5975a4c2c76571d29badd4c3bf3152b8": {
+      "templateId": "9054e340f092",
+      "code": "JE",
+      "name": "JE 持续经营.xlsx",
+      "status": "blocked",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 41,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": false,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 0,
+        "unchangedPlaceholders": 1,
+        "note": "Excel 错误"
+      },
+      "knownIssues": [
+        "完整交付被拦截：Excel 错误。"
+      ],
+      "blockedReason": "完整交付被拦截（Excel 错误）。",
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "5628a001c7b96a49e53e3ba25010a4212e6e77cce1ea9f8cecc17a6862d04dc3": {
+      "templateId": "5628a001c7b9",
+      "code": "JG",
+      "name": "JG 会计估计（包括公允价值会计估计）.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 49,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 2,
+        "unchangedPlaceholders": 0
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "d192c640dd42d1b3fc43d009c587abf66f90e99995f33cc99ecb65f1e34ad111": {
+      "templateId": "d192c640dd42",
+      "code": "JS",
+      "name": "JS 对环境事项的考虑.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 1,
+        "readbackCells": 1,
+        "formulas": 12,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 1,
+        "unchangedPlaceholders": 1
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "e3ba93d6add8454bf87213852e16a1deba2e56db5e4782382cc955b73a256e6e": {
+      "templateId": "e3ba93d6add8",
+      "code": "JU",
+      "name": "JU 非货币性资产交换.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 2,
+        "readbackCells": 1,
+        "formulas": 19,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 3,
+        "unchangedPlaceholders": 0
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    },
+    "5b93abd8b36317d2fe89dda02436a43d9530844025735d7b816cb0aed856ac99": {
+      "templateId": "5b93abd8b363",
+      "code": "JV",
+      "name": "JV 债务重组.xlsx",
+      "status": "full-passed",
+      "sampleWritten": true,
+      "sample": {
+        "sourceType": "指定来源格",
+        "registeredTables": 2,
+        "readbackCells": 1,
+        "formulas": 51,
+        "recalcErrors": 0
+      },
+      "fullDelivery": {
+        "attempted": true,
+        "passed": true,
+        "evidence": "docs/delivery-batch.json",
+        "verifiedCells": 2,
+        "unchangedPlaceholders": 0
+      },
+      "knownIssues": [],
+      "blockedReason": null,
+      "evidence": {
+        "sample": "docs/subject-coverage.md",
+        "delivery": "docs/delivery-batch.json",
+        "date": "2026-12-20"
+      }
+    }
+  }
+}

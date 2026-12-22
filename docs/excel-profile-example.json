@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "kind": "cells",
+  "source": {
+    "sheet": "源数据",
+    "headerRow": 1
+  },
+  "fixed": [
+    {
+      "sheet": "封面",
+      "cell": "C3",
+      "value": "示例项目"
+    },
+    {
+      "sheet": "封面",
+      "cell": "C4",
+      "source": "源数据!B2",
+      "text": true
+    },
+    {
+      "sheet": "封面",
+      "cell": "C5",
+      "previous": "旧底稿编号",
+      "value": "新底稿编号"
+    }
+  ],
+  "rows": [
+    {
+      "sheet": "明细表",
+      "firstDataRow": 4,
+      "lastDataRow": 10,
+      "columns": {
+        "name": "名称",
+        "amount": "金额",
+        "code": "编码"
+      },
+      "map": [
+        {
+          "target": "B",
+          "from": "name",
+          "type": "text"
+        },
+        {
+          "target": "C",
+          "from": "amount",
+          "type": "number"
+        },
+        {
+          "target": "D",
+          "from": "code",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "verify": {
+    "staleYears": [
+      2024
+    ],
+    "cutoff": "2026-12-31",
+    "tieout": "",
+    "cacheDir": "",
+    "allowPlaceholders": false,
+    "recalc": false
+  }
+}

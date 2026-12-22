@@ -1,0 +1,3468 @@
+{
+  "schemaVersion": 1,
+  "document": "maintainer-defect-evidence",
+  "description": "面向模板维护方的共享缺陷事实表；只含模板标识、公式与位置，不含本地绝对路径或客户数据。",
+  "ordering": "所有列表按 templateId/code/name/sheet/cell 自然序排序，重复生成逐字节一致。",
+  "sources": {
+    "brokenRefReview": "docs/broken-ref-review.md",
+    "blankRecalc": "workpaper_quickfill/blank_errors.json",
+    "subjectAcceptance": "workpaper_quickfill/subject_acceptance.json",
+    "subjectLayouts": "workpaper_quickfill/subject_layouts.json"
+  },
+  "brokenRefPatterns": {
+    "summary": {
+      "templates": 34,
+      "locations": 77,
+      "actual": 57,
+      "latent": 20,
+      "formulaRefTokens": 94
+    },
+    "templates": [
+      {
+        "templateId": "9516606c7898",
+        "code": "EA",
+        "name": "EA 货币资金（旧准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "31ad68ad2114",
+        "code": "EB",
+        "name": "EB 交易性金融资产（新准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "可供参考程序表!F33"
+        ]
+      },
+      {
+        "templateId": "8d89a0fc3bd3",
+        "code": "EB",
+        "name": "EB 交易性金融资产（旧准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "可供参考程序表!F32"
+        ]
+      },
+      {
+        "templateId": "a5b068510087",
+        "code": "EC",
+        "name": "EC 应收票据（新准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "坏账准备本期转回(核销)金额检查表!D19"
+        ]
+      },
+      {
+        "templateId": "f5cb57a472b7",
+        "code": "EC",
+        "name": "EC 应收票据（旧准则）.xlsx",
+        "count": 7,
+        "actual": 7,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38",
+          "坏账准备本期转回(核销)金额检查表!D18",
+          "坏账准备本期转回(核销)金额检查表!D19",
+          "坏账准备本期转回(核销)金额检查表!D20",
+          "坏账准备本期转回(核销)金额检查表!D21",
+          "坏账准备本期转回(核销)金额检查表!D22",
+          "坏账准备本期转回(核销)金额检查表!D23"
+        ]
+      },
+      {
+        "templateId": "79cb972762db",
+        "code": "ED",
+        "name": "ED 应收账款（新准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "应收账款函证替代（或重点）测试（1）!C28"
+        ]
+      },
+      {
+        "templateId": "1e650f5be5ce",
+        "code": "ED",
+        "name": "ED 应收账款（旧准则).xlsx",
+        "count": 8,
+        "actual": 3,
+        "latent": 5,
+        "locations": [
+          "函证程序实施过程控制检查表!D38",
+          "应收账款函证替代（或重点）测试（1）!C28",
+          "应收账款账龄分析表（2）!O24",
+          "披露5!C2",
+          "披露5!C3",
+          "披露5!C4",
+          "披露5!C5",
+          "披露5!C6"
+        ]
+      },
+      {
+        "templateId": "03304666fdf1",
+        "code": "EE",
+        "name": "EE 预付款项.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "c3cc681eba00",
+        "code": "EH",
+        "name": "EH 其他应收款（旧准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "8e61ef601b56",
+        "code": "EI1",
+        "name": "EI1 存货审定、跌价准备、监盘（新准则)（2024年修订）.xlsx",
+        "count": 2,
+        "actual": 2,
+        "latent": 0,
+        "locations": [
+          "披露4-2!D2",
+          "披露4-2!F3"
+        ]
+      },
+      {
+        "templateId": "59d367bca898",
+        "code": "EI1",
+        "name": "EI1 存货审定、跌价准备、监盘（旧准则）.xlsx",
+        "count": 2,
+        "actual": 2,
+        "latent": 0,
+        "locations": [
+          "公共仓库储存存货询证函（示例）!G2",
+          "委托代管存货参考询证函!F2"
+        ]
+      },
+      {
+        "templateId": "d0b135cf288a",
+        "code": "EI6",
+        "name": "EI6 发出商品.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "1808e71cb864",
+        "code": "EM",
+        "name": "EM 持有至到期投资（旧准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "代保管证券检查表!M2"
+        ]
+      },
+      {
+        "templateId": "3dab0182778d",
+        "code": "EN",
+        "name": "EN 长期应收款（新准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "f5cb5222aff9",
+        "code": "EN",
+        "name": "EN. 长期应收款（旧准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "49e66968872f",
+        "code": "FA",
+        "name": "FA 短期借款.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "43f4d386b27a",
+        "code": "FC",
+        "name": "FC 应付票据.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "a96b63bb8188",
+        "code": "FD",
+        "name": "FD 应付账款.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "fa46c128600f",
+        "code": "FE",
+        "name": "FE 预收款项（新准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "5798edc01132",
+        "code": "FE",
+        "name": "FE. 预收款项（旧准则）.xlsx",
+        "count": 2,
+        "actual": 2,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38",
+          "预收账款替代(或重点)测试(1)!C28"
+        ]
+      },
+      {
+        "templateId": "63fe77812b55",
+        "code": "FJ",
+        "name": "FJ 其他应付款.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "3f22e31b408b",
+        "code": "FM",
+        "name": "FM 长期借款.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "a9ae77db0246",
+        "code": "FO",
+        "name": "FO 长期应付款.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "1f06dc8a3a1c",
+        "code": "FP",
+        "name": "FP 专项应付款.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "2c4ce1df20b2",
+        "code": "FX",
+        "name": "FX 合同负债（新准则）.xlsx",
+        "count": 2,
+        "actual": 2,
+        "latent": 0,
+        "locations": [
+          "函证程序实施过程控制检查表!D38",
+          "合同负债替代(或重点)测试(1)!C28"
+        ]
+      },
+      {
+        "templateId": "034693747909",
+        "code": "GG",
+        "name": "GG 其他综合收益（新准则）.xlsx",
+        "count": 11,
+        "actual": 4,
+        "latent": 7,
+        "locations": [
+          "披露1!B15",
+          "披露1!C15",
+          "披露1!D15",
+          "披露1!E15",
+          "披露1!F15",
+          "披露1!G15",
+          "披露1!H15",
+          "本期试算平衡表!E616",
+          "本期试算平衡表!E617",
+          "本期试算平衡表!E618",
+          "本期试算平衡表!E619"
+        ]
+      },
+      {
+        "templateId": "66e8abb26979",
+        "code": "GG",
+        "name": "GG 其他综合收益（旧准则）.xlsx",
+        "count": 4,
+        "actual": 4,
+        "latent": 0,
+        "locations": [
+          "本期试算平衡表!E615",
+          "本期试算平衡表!E616",
+          "本期试算平衡表!E617",
+          "本期试算平衡表!E618"
+        ]
+      },
+      {
+        "templateId": "28a03239fb1a",
+        "code": "HA",
+        "name": "HA 营业收入-一般企业（新准则）（2024修订）.xlsx",
+        "count": 3,
+        "actual": 3,
+        "latent": 0,
+        "locations": [
+          "可供参考程序表!E68",
+          "委托贷款收益检查表!L2",
+          "营业收入函证替代（或重点）测试（1）!C28"
+        ]
+      },
+      {
+        "templateId": "a1638bbc39e3",
+        "code": "HA",
+        "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+        "count": 8,
+        "actual": 4,
+        "latent": 4,
+        "locations": [
+          "可供参考程序表!E30",
+          "可供参考程序表!E68",
+          "委托贷款收益检查表!L2",
+          "建造合同匡算表 (旧准则)!D80",
+          "建造合同匡算表 (旧准则)!E80",
+          "建造合同匡算表 (旧准则)!F80",
+          "建造合同匡算表 (旧准则)!G80",
+          "营业收入函证替代（或重点）测试（1）!C28"
+        ]
+      },
+      {
+        "templateId": "4db541d4af85",
+        "code": "HI",
+        "name": "HI 投资收益（新准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "分析表!J2"
+        ]
+      },
+      {
+        "templateId": "3144463c8faa",
+        "code": "HI",
+        "name": "HI 投资收益（旧准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "分析表!J2"
+        ]
+      },
+      {
+        "templateId": "9054e340f092",
+        "code": "JE",
+        "name": "JE 持续经营.xlsx",
+        "count": 4,
+        "actual": 0,
+        "latent": 4,
+        "locations": [
+          "JE 程序表!H35",
+          "JE 程序表!H36",
+          "JE 程序表!H37",
+          "JE 程序表!H38"
+        ]
+      },
+      {
+        "templateId": "9d65aa34cd63",
+        "code": "KE",
+        "name": "KE 合同资产（新准则）.xlsx",
+        "count": 2,
+        "actual": 2,
+        "latent": 0,
+        "locations": [
+          "函证替代（或重点）测试!C28",
+          "函证程序实施过程控制检查表!D38"
+        ]
+      },
+      {
+        "templateId": "a9cb8320bf22",
+        "code": "KI",
+        "name": "KI 其他非流动金融资产（新准则）.xlsx",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "locations": [
+          "可供参考程序表!F33"
+        ]
+      }
+    ],
+    "patterns": [
+      {
+        "id": "confirmation-control-d38",
+        "label": "函证程序实施过程控制检查表!D38",
+        "count": 19,
+        "actual": 19,
+        "latent": 0,
+        "formulaPatterns": [
+          "=目录!#REF!"
+        ],
+        "formulaFamilies": [
+          "目录索引断链（=目录!#REF!）"
+        ],
+        "maintainerAction": "核对“目录”工作表原引用目标；当前公式直接引用已失效的 目录!#REF!，需从原模板恢复引用。",
+        "evidenceSource": "docs/broken-ref-review.md",
+        "cells": [
+          {
+            "templateId": "03304666fdf1",
+            "code": "EE",
+            "name": "EE 预付款项.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "1e650f5be5ce",
+            "code": "ED",
+            "name": "ED 应收账款（旧准则).xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "1f06dc8a3a1c",
+            "code": "FP",
+            "name": "FP 专项应付款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "2c4ce1df20b2",
+            "code": "FX",
+            "name": "FX 合同负债（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "3dab0182778d",
+            "code": "EN",
+            "name": "EN 长期应收款（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "3f22e31b408b",
+            "code": "FM",
+            "name": "FM 长期借款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "43f4d386b27a",
+            "code": "FC",
+            "name": "FC 应付票据.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "49e66968872f",
+            "code": "FA",
+            "name": "FA 短期借款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "5798edc01132",
+            "code": "FE",
+            "name": "FE. 预收款项（旧准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "63fe77812b55",
+            "code": "FJ",
+            "name": "FJ 其他应付款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "9516606c7898",
+            "code": "EA",
+            "name": "EA 货币资金（旧准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "9d65aa34cd63",
+            "code": "KE",
+            "name": "KE 合同资产（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "a96b63bb8188",
+            "code": "FD",
+            "name": "FD 应付账款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "a9ae77db0246",
+            "code": "FO",
+            "name": "FO 长期应付款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "c3cc681eba00",
+            "code": "EH",
+            "name": "EH 其他应收款（旧准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "d0b135cf288a",
+            "code": "EI6",
+            "name": "EI6 发出商品.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "f5cb5222aff9",
+            "code": "EN",
+            "name": "EN. 长期应收款（旧准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "f5cb57a472b7",
+            "code": "EC",
+            "name": "EC 应收票据（旧准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          },
+          {
+            "templateId": "fa46c128600f",
+            "code": "FE",
+            "name": "FE 预收款项（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF!）"
+          }
+        ]
+      },
+      {
+        "id": "directory-index-other",
+        "label": "目录/索引号断链（非 D38）",
+        "count": 13,
+        "actual": 13,
+        "latent": 0,
+        "formulaPatterns": [
+          "=\"索引号：\"&目录!#REF!",
+          "=目录!#REF!",
+          "=目录!$D$20&\"\n\"&目录!#REF!"
+        ],
+        "formulaFamilies": [
+          "目录索引断链（=目录!#REF! 或其拼接）"
+        ],
+        "maintainerAction": "逐格确认原公式引用的目录/索引号子表或位置，修复 目录!#REF! 断链。",
+        "evidenceSource": "docs/broken-ref-review.md",
+        "cells": [
+          {
+            "templateId": "1808e71cb864",
+            "code": "EM",
+            "name": "EM 持有至到期投资（旧准则）.xlsx",
+            "sheet": "代保管证券检查表",
+            "cell": "M2",
+            "location": "代保管证券检查表!M2",
+            "classification": "actual",
+            "formula": "=\"索引号：\"&目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "28a03239fb1a",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（新准则）（2024修订）.xlsx",
+            "sheet": "可供参考程序表",
+            "cell": "E68",
+            "location": "可供参考程序表!E68",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "28a03239fb1a",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（新准则）（2024修订）.xlsx",
+            "sheet": "委托贷款收益检查表",
+            "cell": "L2",
+            "location": "委托贷款收益检查表!L2",
+            "classification": "actual",
+            "formula": "=\"索引号：\"&目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "3144463c8faa",
+            "code": "HI",
+            "name": "HI 投资收益（旧准则）.xlsx",
+            "sheet": "分析表",
+            "cell": "J2",
+            "location": "分析表!J2",
+            "classification": "actual",
+            "formula": "=\"索引号：\"&目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "31ad68ad2114",
+            "code": "EB",
+            "name": "EB 交易性金融资产（新准则）.xlsx",
+            "sheet": "可供参考程序表",
+            "cell": "F33",
+            "location": "可供参考程序表!F33",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "4db541d4af85",
+            "code": "HI",
+            "name": "HI 投资收益（新准则）.xlsx",
+            "sheet": "分析表",
+            "cell": "J2",
+            "location": "分析表!J2",
+            "classification": "actual",
+            "formula": "=\"索引号：\"&目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "59d367bca898",
+            "code": "EI1",
+            "name": "EI1 存货审定、跌价准备、监盘（旧准则）.xlsx",
+            "sheet": "公共仓库储存存货询证函（示例）",
+            "cell": "G2",
+            "location": "公共仓库储存存货询证函（示例）!G2",
+            "classification": "actual",
+            "formula": "=\"索引号：\"&目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "59d367bca898",
+            "code": "EI1",
+            "name": "EI1 存货审定、跌价准备、监盘（旧准则）.xlsx",
+            "sheet": "委托代管存货参考询证函",
+            "cell": "F2",
+            "location": "委托代管存货参考询证函!F2",
+            "classification": "actual",
+            "formula": "=\"索引号：\"&目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "8d89a0fc3bd3",
+            "code": "EB",
+            "name": "EB 交易性金融资产（旧准则）.xlsx",
+            "sheet": "可供参考程序表",
+            "cell": "F32",
+            "location": "可供参考程序表!F32",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "a1638bbc39e3",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+            "sheet": "可供参考程序表",
+            "cell": "E30",
+            "location": "可供参考程序表!E30",
+            "classification": "actual",
+            "formula": "=目录!$D$20&\"\n\"&目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "a1638bbc39e3",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+            "sheet": "可供参考程序表",
+            "cell": "E68",
+            "location": "可供参考程序表!E68",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "a1638bbc39e3",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+            "sheet": "委托贷款收益检查表",
+            "cell": "L2",
+            "location": "委托贷款收益检查表!L2",
+            "classification": "actual",
+            "formula": "=\"索引号：\"&目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          },
+          {
+            "templateId": "a9cb8320bf22",
+            "code": "KI",
+            "name": "KI 其他非流动金融资产（新准则）.xlsx",
+            "sheet": "可供参考程序表",
+            "cell": "F33",
+            "location": "可供参考程序表!F33",
+            "classification": "actual",
+            "formula": "=目录!#REF!",
+            "formulaFamily": "目录索引断链（=目录!#REF! 或其拼接）"
+          }
+        ]
+      },
+      {
+        "id": "alternative-key-test-c28",
+        "label": "替代/重点测试!C28",
+        "count": 7,
+        "actual": 7,
+        "latent": 0,
+        "formulaPatterns": [
+          "=C5+#REF!-#REF!"
+        ],
+        "formulaFamilies": [
+          "替代/重点测试合计（=C5+#REF!-#REF!）"
+        ],
+        "maintainerAction": "核对替代/重点测试合计公式 =C5+#REF!-#REF! 的被减项来源，恢复原引用区域。",
+        "evidenceSource": "docs/broken-ref-review.md",
+        "cells": [
+          {
+            "templateId": "1e650f5be5ce",
+            "code": "ED",
+            "name": "ED 应收账款（旧准则).xlsx",
+            "sheet": "应收账款函证替代（或重点）测试（1）",
+            "cell": "C28",
+            "location": "应收账款函证替代（或重点）测试（1）!C28",
+            "classification": "actual",
+            "formula": "=C5+#REF!-#REF!",
+            "formulaFamily": "替代/重点测试合计（=C5+#REF!-#REF!）"
+          },
+          {
+            "templateId": "28a03239fb1a",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（新准则）（2024修订）.xlsx",
+            "sheet": "营业收入函证替代（或重点）测试（1）",
+            "cell": "C28",
+            "location": "营业收入函证替代（或重点）测试（1）!C28",
+            "classification": "actual",
+            "formula": "=C5+#REF!-#REF!",
+            "formulaFamily": "替代/重点测试合计（=C5+#REF!-#REF!）"
+          },
+          {
+            "templateId": "2c4ce1df20b2",
+            "code": "FX",
+            "name": "FX 合同负债（新准则）.xlsx",
+            "sheet": "合同负债替代(或重点)测试(1)",
+            "cell": "C28",
+            "location": "合同负债替代(或重点)测试(1)!C28",
+            "classification": "actual",
+            "formula": "=C5+#REF!-#REF!",
+            "formulaFamily": "替代/重点测试合计（=C5+#REF!-#REF!）"
+          },
+          {
+            "templateId": "5798edc01132",
+            "code": "FE",
+            "name": "FE. 预收款项（旧准则）.xlsx",
+            "sheet": "预收账款替代(或重点)测试(1)",
+            "cell": "C28",
+            "location": "预收账款替代(或重点)测试(1)!C28",
+            "classification": "actual",
+            "formula": "=C5+#REF!-#REF!",
+            "formulaFamily": "替代/重点测试合计（=C5+#REF!-#REF!）"
+          },
+          {
+            "templateId": "79cb972762db",
+            "code": "ED",
+            "name": "ED 应收账款（新准则）.xlsx",
+            "sheet": "应收账款函证替代（或重点）测试（1）",
+            "cell": "C28",
+            "location": "应收账款函证替代（或重点）测试（1）!C28",
+            "classification": "actual",
+            "formula": "=C5+#REF!-#REF!",
+            "formulaFamily": "替代/重点测试合计（=C5+#REF!-#REF!）"
+          },
+          {
+            "templateId": "9d65aa34cd63",
+            "code": "KE",
+            "name": "KE 合同资产（新准则）.xlsx",
+            "sheet": "函证替代（或重点）测试",
+            "cell": "C28",
+            "location": "函证替代（或重点）测试!C28",
+            "classification": "actual",
+            "formula": "=C5+#REF!-#REF!",
+            "formulaFamily": "替代/重点测试合计（=C5+#REF!-#REF!）"
+          },
+          {
+            "templateId": "a1638bbc39e3",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+            "sheet": "营业收入函证替代（或重点）测试（1）",
+            "cell": "C28",
+            "location": "营业收入函证替代（或重点）测试（1）!C28",
+            "classification": "actual",
+            "formula": "=C5+#REF!-#REF!",
+            "formulaFamily": "替代/重点测试合计（=C5+#REF!-#REF!）"
+          }
+        ]
+      },
+      {
+        "id": "bad-debt-reversal",
+        "label": "坏账准备本期转回/核销",
+        "count": 7,
+        "actual": 7,
+        "latent": 0,
+        "formulaPatterns": [
+          "=#REF!",
+          "=坏账准备计算表!#REF!"
+        ],
+        "formulaFamilies": [
+          "坏账准备引用断链"
+        ],
+        "maintainerAction": "核对“坏账准备本期转回(核销)金额检查表”D 列对坏账准备计算表或本表的引用，修复 #REF!。",
+        "evidenceSource": "docs/broken-ref-review.md",
+        "cells": [
+          {
+            "templateId": "a5b068510087",
+            "code": "EC",
+            "name": "EC 应收票据（新准则）.xlsx",
+            "sheet": "坏账准备本期转回(核销)金额检查表",
+            "cell": "D19",
+            "location": "坏账准备本期转回(核销)金额检查表!D19",
+            "classification": "actual",
+            "formula": "=坏账准备计算表!#REF!",
+            "formulaFamily": "坏账准备引用断链"
+          },
+          {
+            "templateId": "f5cb57a472b7",
+            "code": "EC",
+            "name": "EC 应收票据（旧准则）.xlsx",
+            "sheet": "坏账准备本期转回(核销)金额检查表",
+            "cell": "D18",
+            "location": "坏账准备本期转回(核销)金额检查表!D18",
+            "classification": "actual",
+            "formula": "=#REF!",
+            "formulaFamily": "坏账准备引用断链"
+          },
+          {
+            "templateId": "f5cb57a472b7",
+            "code": "EC",
+            "name": "EC 应收票据（旧准则）.xlsx",
+            "sheet": "坏账准备本期转回(核销)金额检查表",
+            "cell": "D19",
+            "location": "坏账准备本期转回(核销)金额检查表!D19",
+            "classification": "actual",
+            "formula": "=#REF!",
+            "formulaFamily": "坏账准备引用断链"
+          },
+          {
+            "templateId": "f5cb57a472b7",
+            "code": "EC",
+            "name": "EC 应收票据（旧准则）.xlsx",
+            "sheet": "坏账准备本期转回(核销)金额检查表",
+            "cell": "D20",
+            "location": "坏账准备本期转回(核销)金额检查表!D20",
+            "classification": "actual",
+            "formula": "=#REF!",
+            "formulaFamily": "坏账准备引用断链"
+          },
+          {
+            "templateId": "f5cb57a472b7",
+            "code": "EC",
+            "name": "EC 应收票据（旧准则）.xlsx",
+            "sheet": "坏账准备本期转回(核销)金额检查表",
+            "cell": "D21",
+            "location": "坏账准备本期转回(核销)金额检查表!D21",
+            "classification": "actual",
+            "formula": "=#REF!",
+            "formulaFamily": "坏账准备引用断链"
+          },
+          {
+            "templateId": "f5cb57a472b7",
+            "code": "EC",
+            "name": "EC 应收票据（旧准则）.xlsx",
+            "sheet": "坏账准备本期转回(核销)金额检查表",
+            "cell": "D22",
+            "location": "坏账准备本期转回(核销)金额检查表!D22",
+            "classification": "actual",
+            "formula": "=#REF!",
+            "formulaFamily": "坏账准备引用断链"
+          },
+          {
+            "templateId": "f5cb57a472b7",
+            "code": "EC",
+            "name": "EC 应收票据（旧准则）.xlsx",
+            "sheet": "坏账准备本期转回(核销)金额检查表",
+            "cell": "D23",
+            "location": "坏账准备本期转回(核销)金额检查表!D23",
+            "classification": "actual",
+            "formula": "=#REF!",
+            "formulaFamily": "坏账准备引用断链"
+          }
+        ]
+      },
+      {
+        "id": "disclosure-trial-balance",
+        "label": "披露/试算表",
+        "count": 22,
+        "actual": 10,
+        "latent": 12,
+        "formulaPatterns": [
+          "=-(SUMIFS(#REF!,#REF!,\"<0\"))",
+          "=IF(B2=\"\",\"\",ROUND((B2/#REF!)*100,2))",
+          "=IF(B3=\"\",\"\",ROUND((B3/#REF!)*100,2))",
+          "=IF(B4=\"\",\"\",ROUND((B4/#REF!)*100,2))",
+          "=IF(B5=\"\",\"\",ROUND((B5/#REF!)*100,2))",
+          "=IF(B6=\"\",\"\",ROUND((B6/#REF!)*100,2))",
+          "=IF(披露1!#REF!-F2=0,TRUE,披露1!#REF!-F2)",
+          "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$AA$11:$AA$19)",
+          "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$Q$11:$Q$19)",
+          "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$R$11:$R$19)",
+          "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$S$11:$S$19)",
+          "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$T$11:$T$19)",
+          "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$U$11:$U$19)",
+          "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$V$11:$V$19)",
+          "=SUMIFS(#REF!,#REF!,\">0\")",
+          "=披露1!#REF!"
+        ],
+        "formulaFamilies": [
+          "披露1 SUMIF 条件参数",
+          "披露1 跨表断链",
+          "披露5 比例 IF 条件分支",
+          "试算平衡 SUMIFS 参数坏引用"
+        ],
+        "maintainerAction": "核对披露表比例/跨表引用及本期试算平衡表 SUMIFS 参数中的坏引用；必要时从原表恢复引用区域。",
+        "evidenceSource": "docs/broken-ref-review.md",
+        "cells": [
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "披露1",
+            "cell": "B15",
+            "location": "披露1!B15",
+            "classification": "latent",
+            "formula": "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$AA$11:$AA$19)",
+            "formulaFamily": "披露1 SUMIF 条件参数"
+          },
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "披露1",
+            "cell": "C15",
+            "location": "披露1!C15",
+            "classification": "latent",
+            "formula": "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$Q$11:$Q$19)",
+            "formulaFamily": "披露1 SUMIF 条件参数"
+          },
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "披露1",
+            "cell": "D15",
+            "location": "披露1!D15",
+            "classification": "latent",
+            "formula": "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$R$11:$R$19)",
+            "formulaFamily": "披露1 SUMIF 条件参数"
+          },
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "披露1",
+            "cell": "E15",
+            "location": "披露1!E15",
+            "classification": "latent",
+            "formula": "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$S$11:$S$19)",
+            "formulaFamily": "披露1 SUMIF 条件参数"
+          },
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "披露1",
+            "cell": "F15",
+            "location": "披露1!F15",
+            "classification": "latent",
+            "formula": "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$T$11:$T$19)",
+            "formulaFamily": "披露1 SUMIF 条件参数"
+          },
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "披露1",
+            "cell": "G15",
+            "location": "披露1!G15",
+            "classification": "latent",
+            "formula": "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$U$11:$U$19)",
+            "formulaFamily": "披露1 SUMIF 条件参数"
+          },
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "披露1",
+            "cell": "H15",
+            "location": "披露1!H15",
+            "classification": "latent",
+            "formula": "=SUMIF(其他综合收益审定表!$B$11:$B$19,#REF!,其他综合收益审定表!$V$11:$V$19)",
+            "formulaFamily": "披露1 SUMIF 条件参数"
+          },
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "本期试算平衡表",
+            "cell": "E616",
+            "location": "本期试算平衡表!E616",
+            "classification": "actual",
+            "formula": "=SUMIFS(#REF!,#REF!,\">0\")",
+            "formulaFamily": "试算平衡 SUMIFS 参数坏引用"
+          },
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "本期试算平衡表",
+            "cell": "E617",
+            "location": "本期试算平衡表!E617",
+            "classification": "actual",
+            "formula": "=-(SUMIFS(#REF!,#REF!,\"<0\"))",
+            "formulaFamily": "试算平衡 SUMIFS 参数坏引用"
+          },
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "本期试算平衡表",
+            "cell": "E618",
+            "location": "本期试算平衡表!E618",
+            "classification": "actual",
+            "formula": "=-(SUMIFS(#REF!,#REF!,\"<0\"))",
+            "formulaFamily": "试算平衡 SUMIFS 参数坏引用"
+          },
+          {
+            "templateId": "034693747909",
+            "code": "GG",
+            "name": "GG 其他综合收益（新准则）.xlsx",
+            "sheet": "本期试算平衡表",
+            "cell": "E619",
+            "location": "本期试算平衡表!E619",
+            "classification": "actual",
+            "formula": "=-(SUMIFS(#REF!,#REF!,\"<0\"))",
+            "formulaFamily": "试算平衡 SUMIFS 参数坏引用"
+          },
+          {
+            "templateId": "1e650f5be5ce",
+            "code": "ED",
+            "name": "ED 应收账款（旧准则).xlsx",
+            "sheet": "披露5",
+            "cell": "C2",
+            "location": "披露5!C2",
+            "classification": "latent",
+            "formula": "=IF(B2=\"\",\"\",ROUND((B2/#REF!)*100,2))",
+            "formulaFamily": "披露5 比例 IF 条件分支"
+          },
+          {
+            "templateId": "1e650f5be5ce",
+            "code": "ED",
+            "name": "ED 应收账款（旧准则).xlsx",
+            "sheet": "披露5",
+            "cell": "C3",
+            "location": "披露5!C3",
+            "classification": "latent",
+            "formula": "=IF(B3=\"\",\"\",ROUND((B3/#REF!)*100,2))",
+            "formulaFamily": "披露5 比例 IF 条件分支"
+          },
+          {
+            "templateId": "1e650f5be5ce",
+            "code": "ED",
+            "name": "ED 应收账款（旧准则).xlsx",
+            "sheet": "披露5",
+            "cell": "C4",
+            "location": "披露5!C4",
+            "classification": "latent",
+            "formula": "=IF(B4=\"\",\"\",ROUND((B4/#REF!)*100,2))",
+            "formulaFamily": "披露5 比例 IF 条件分支"
+          },
+          {
+            "templateId": "1e650f5be5ce",
+            "code": "ED",
+            "name": "ED 应收账款（旧准则).xlsx",
+            "sheet": "披露5",
+            "cell": "C5",
+            "location": "披露5!C5",
+            "classification": "latent",
+            "formula": "=IF(B5=\"\",\"\",ROUND((B5/#REF!)*100,2))",
+            "formulaFamily": "披露5 比例 IF 条件分支"
+          },
+          {
+            "templateId": "1e650f5be5ce",
+            "code": "ED",
+            "name": "ED 应收账款（旧准则).xlsx",
+            "sheet": "披露5",
+            "cell": "C6",
+            "location": "披露5!C6",
+            "classification": "latent",
+            "formula": "=IF(B6=\"\",\"\",ROUND((B6/#REF!)*100,2))",
+            "formulaFamily": "披露5 比例 IF 条件分支"
+          },
+          {
+            "templateId": "66e8abb26979",
+            "code": "GG",
+            "name": "GG 其他综合收益（旧准则）.xlsx",
+            "sheet": "本期试算平衡表",
+            "cell": "E615",
+            "location": "本期试算平衡表!E615",
+            "classification": "actual",
+            "formula": "=SUMIFS(#REF!,#REF!,\">0\")",
+            "formulaFamily": "试算平衡 SUMIFS 参数坏引用"
+          },
+          {
+            "templateId": "66e8abb26979",
+            "code": "GG",
+            "name": "GG 其他综合收益（旧准则）.xlsx",
+            "sheet": "本期试算平衡表",
+            "cell": "E616",
+            "location": "本期试算平衡表!E616",
+            "classification": "actual",
+            "formula": "=-(SUMIFS(#REF!,#REF!,\"<0\"))",
+            "formulaFamily": "试算平衡 SUMIFS 参数坏引用"
+          },
+          {
+            "templateId": "66e8abb26979",
+            "code": "GG",
+            "name": "GG 其他综合收益（旧准则）.xlsx",
+            "sheet": "本期试算平衡表",
+            "cell": "E617",
+            "location": "本期试算平衡表!E617",
+            "classification": "actual",
+            "formula": "=-(SUMIFS(#REF!,#REF!,\"<0\"))",
+            "formulaFamily": "试算平衡 SUMIFS 参数坏引用"
+          },
+          {
+            "templateId": "66e8abb26979",
+            "code": "GG",
+            "name": "GG 其他综合收益（旧准则）.xlsx",
+            "sheet": "本期试算平衡表",
+            "cell": "E618",
+            "location": "本期试算平衡表!E618",
+            "classification": "actual",
+            "formula": "=-(SUMIFS(#REF!,#REF!,\"<0\"))",
+            "formulaFamily": "试算平衡 SUMIFS 参数坏引用"
+          },
+          {
+            "templateId": "8e61ef601b56",
+            "code": "EI1",
+            "name": "EI1 存货审定、跌价准备、监盘（新准则)（2024年修订）.xlsx",
+            "sheet": "披露4-2",
+            "cell": "D2",
+            "location": "披露4-2!D2",
+            "classification": "actual",
+            "formula": "=披露1!#REF!",
+            "formulaFamily": "披露1 跨表断链"
+          },
+          {
+            "templateId": "8e61ef601b56",
+            "code": "EI1",
+            "name": "EI1 存货审定、跌价准备、监盘（新准则)（2024年修订）.xlsx",
+            "sheet": "披露4-2",
+            "cell": "F3",
+            "location": "披露4-2!F3",
+            "classification": "actual",
+            "formula": "=IF(披露1!#REF!-F2=0,TRUE,披露1!#REF!-F2)",
+            "formulaFamily": "披露1 跨表断链"
+          }
+        ]
+      },
+      {
+        "id": "je-program-h35-h38",
+        "label": "JE 程序表!H35:H38",
+        "count": 4,
+        "actual": 0,
+        "latent": 4,
+        "formulaPatterns": [
+          "=IF(F35=\"是\",INDEX((#REF!),1,1),\" \")",
+          "=IF(F36=\"是\",INDEX((#REF!),1,1),\" \")",
+          "=IF(F37=\"是\",INDEX((#REF!),1,1),\" \")",
+          "=IF(F38=\"是\",INDEX((#REF!),1,1),\" \")"
+        ],
+        "formulaFamilies": [
+          "JE 执行人 IF 条件分支"
+        ],
+        "maintainerAction": "H35:H38 的 INDEX((#REF!),1,1) 已抹去原区域引用，工作簿内无可靠源区；维护方需确认原“执行人”映射来源后再修。",
+        "evidenceSource": "docs/broken-ref-review.md",
+        "cells": [
+          {
+            "templateId": "9054e340f092",
+            "code": "JE",
+            "name": "JE 持续经营.xlsx",
+            "sheet": "JE 程序表",
+            "cell": "H35",
+            "location": "JE 程序表!H35",
+            "classification": "latent",
+            "formula": "=IF(F35=\"是\",INDEX((#REF!),1,1),\" \")",
+            "formulaFamily": "JE 执行人 IF 条件分支"
+          },
+          {
+            "templateId": "9054e340f092",
+            "code": "JE",
+            "name": "JE 持续经营.xlsx",
+            "sheet": "JE 程序表",
+            "cell": "H36",
+            "location": "JE 程序表!H36",
+            "classification": "latent",
+            "formula": "=IF(F36=\"是\",INDEX((#REF!),1,1),\" \")",
+            "formulaFamily": "JE 执行人 IF 条件分支"
+          },
+          {
+            "templateId": "9054e340f092",
+            "code": "JE",
+            "name": "JE 持续经营.xlsx",
+            "sheet": "JE 程序表",
+            "cell": "H37",
+            "location": "JE 程序表!H37",
+            "classification": "latent",
+            "formula": "=IF(F37=\"是\",INDEX((#REF!),1,1),\" \")",
+            "formulaFamily": "JE 执行人 IF 条件分支"
+          },
+          {
+            "templateId": "9054e340f092",
+            "code": "JE",
+            "name": "JE 持续经营.xlsx",
+            "sheet": "JE 程序表",
+            "cell": "H38",
+            "location": "JE 程序表!H38",
+            "classification": "latent",
+            "formula": "=IF(F38=\"是\",INDEX((#REF!),1,1),\" \")",
+            "formulaFamily": "JE 执行人 IF 条件分支"
+          }
+        ]
+      },
+      {
+        "id": "construction-contract-d80-g80",
+        "label": "建造合同 D80:G80（旧准则）",
+        "count": 4,
+        "actual": 0,
+        "latent": 4,
+        "formulaPatterns": [
+          "=IF(D26<0,-(D26-#REF!),0)",
+          "=IF(E26<0,-(E26-#REF!),0)",
+          "=IF(F26<0,-(F26-#REF!),0)",
+          "=IF(G26<0,-(G26-#REF!),0)"
+        ],
+        "formulaFamilies": [
+          "建造合同 IF 条件分支"
+        ],
+        "maintainerAction": "核对 D26:G26 等条件分支引用的原单元格，恢复 D80:G80 的 IF 引用。",
+        "evidenceSource": "docs/broken-ref-review.md",
+        "cells": [
+          {
+            "templateId": "a1638bbc39e3",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+            "sheet": "建造合同匡算表 (旧准则)",
+            "cell": "D80",
+            "location": "建造合同匡算表 (旧准则)!D80",
+            "classification": "latent",
+            "formula": "=IF(D26<0,-(D26-#REF!),0)",
+            "formulaFamily": "建造合同 IF 条件分支"
+          },
+          {
+            "templateId": "a1638bbc39e3",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+            "sheet": "建造合同匡算表 (旧准则)",
+            "cell": "E80",
+            "location": "建造合同匡算表 (旧准则)!E80",
+            "classification": "latent",
+            "formula": "=IF(E26<0,-(E26-#REF!),0)",
+            "formulaFamily": "建造合同 IF 条件分支"
+          },
+          {
+            "templateId": "a1638bbc39e3",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+            "sheet": "建造合同匡算表 (旧准则)",
+            "cell": "F80",
+            "location": "建造合同匡算表 (旧准则)!F80",
+            "classification": "latent",
+            "formula": "=IF(F26<0,-(F26-#REF!),0)",
+            "formulaFamily": "建造合同 IF 条件分支"
+          },
+          {
+            "templateId": "a1638bbc39e3",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+            "sheet": "建造合同匡算表 (旧准则)",
+            "cell": "G80",
+            "location": "建造合同匡算表 (旧准则)!G80",
+            "classification": "latent",
+            "formula": "=IF(G26<0,-(G26-#REF!),0)",
+            "formulaFamily": "建造合同 IF 条件分支"
+          }
+        ]
+      },
+      {
+        "id": "aging-analysis-o24",
+        "label": "应收账款账龄分析表（2）!O24",
+        "count": 1,
+        "actual": 1,
+        "latent": 0,
+        "formulaPatterns": [
+          "=IF(O23=#REF!,\"G\",#REF!-O23)"
+        ],
+        "formulaFamilies": [
+          "账龄 O24 IF 条件内坏引用"
+        ],
+        "maintainerAction": "核对 O24 的 IF 条件及 #REF!-O23 的原引用目标，恢复账龄分析公式。",
+        "evidenceSource": "docs/broken-ref-review.md",
+        "cells": [
+          {
+            "templateId": "1e650f5be5ce",
+            "code": "ED",
+            "name": "ED 应收账款（旧准则).xlsx",
+            "sheet": "应收账款账龄分析表（2）",
+            "cell": "O24",
+            "location": "应收账款账龄分析表（2）!O24",
+            "classification": "actual",
+            "formula": "=IF(O23=#REF!,\"G\",#REF!-O23)",
+            "formulaFamily": "账龄 O24 IF 条件内坏引用"
+          }
+        ]
+      }
+    ],
+    "evidenceSources": [
+      "docs/broken-ref-review.md",
+      "workpaper_quickfill/blank_errors.json"
+    ]
+  },
+  "vlookupOutOfBounds": {
+    "summary": {
+      "templates": 3,
+      "locations": 26
+    },
+    "templates": [
+      {
+        "templateId": "7403ec2c815d",
+        "code": "FF",
+        "name": "FF 应付职工薪酬.xlsx",
+        "sheet": "应付职工薪酬审定表",
+        "lookupColumn": "B",
+        "tableArray": "$B$68:$B$84",
+        "tableArrayColumns": 1,
+        "colIndexNum": 2,
+        "formulaPattern": "=VLOOKUP(<lookup>,<tableArray>,2,FALSE)",
+        "formulaPatterns": [
+          "=VLOOKUP(B16,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B17,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B18,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B20,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B21,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B22,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B24,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B25,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B26,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B27,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B28,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B7,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B8,$B$68:$B$84,2,FALSE)",
+          "=VLOOKUP(B9,$B$68:$B$84,2,FALSE)"
+        ],
+        "issue": "VLOOKUP 的 table_array 仅 1 列，col_index_num=2 越界；查找命中时返回 #REF!。",
+        "repairOptions": [
+          "扩表区：把 table_array 扩到至少两列（保留原查找列，并确认右侧目标值列），同步核对表头与数据区。",
+          "改列序号：若目标值就是查找列本身，将 col_index_num 从 2 改为 1。"
+        ],
+        "maintainerConfirmation": "由模板维护方确认原意目标列后，二选一修复；修复后重跑空白重算与完整交付门禁。",
+        "count": 14,
+        "locations": [
+          "应付职工薪酬审定表!A7",
+          "应付职工薪酬审定表!A8",
+          "应付职工薪酬审定表!A9",
+          "应付职工薪酬审定表!A16",
+          "应付职工薪酬审定表!A17",
+          "应付职工薪酬审定表!A18",
+          "应付职工薪酬审定表!A20",
+          "应付职工薪酬审定表!A21",
+          "应付职工薪酬审定表!A22",
+          "应付职工薪酬审定表!A24",
+          "应付职工薪酬审定表!A25",
+          "应付职工薪酬审定表!A26",
+          "应付职工薪酬审定表!A27",
+          "应付职工薪酬审定表!A28"
+        ],
+        "cells": [
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A7",
+            "location": "应付职工薪酬审定表!A7",
+            "formula": "=VLOOKUP(B7,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B7"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A8",
+            "location": "应付职工薪酬审定表!A8",
+            "formula": "=VLOOKUP(B8,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B8"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A9",
+            "location": "应付职工薪酬审定表!A9",
+            "formula": "=VLOOKUP(B9,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B9"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A16",
+            "location": "应付职工薪酬审定表!A16",
+            "formula": "=VLOOKUP(B16,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B16"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A17",
+            "location": "应付职工薪酬审定表!A17",
+            "formula": "=VLOOKUP(B17,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B17"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A18",
+            "location": "应付职工薪酬审定表!A18",
+            "formula": "=VLOOKUP(B18,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B18"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A20",
+            "location": "应付职工薪酬审定表!A20",
+            "formula": "=VLOOKUP(B20,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B20"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A21",
+            "location": "应付职工薪酬审定表!A21",
+            "formula": "=VLOOKUP(B21,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B21"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A22",
+            "location": "应付职工薪酬审定表!A22",
+            "formula": "=VLOOKUP(B22,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B22"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A24",
+            "location": "应付职工薪酬审定表!A24",
+            "formula": "=VLOOKUP(B24,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B24"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A25",
+            "location": "应付职工薪酬审定表!A25",
+            "formula": "=VLOOKUP(B25,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B25"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A26",
+            "location": "应付职工薪酬审定表!A26",
+            "formula": "=VLOOKUP(B26,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B26"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A27",
+            "location": "应付职工薪酬审定表!A27",
+            "formula": "=VLOOKUP(B27,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B27"
+          },
+          {
+            "sheet": "应付职工薪酬审定表",
+            "cell": "A28",
+            "location": "应付职工薪酬审定表!A28",
+            "formula": "=VLOOKUP(B28,$B$68:$B$84,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "B28"
+          }
+        ],
+        "evidenceSource": "r12_p6_triage_data.json + workpaper_quickfill/blank_errors.json"
+      },
+      {
+        "templateId": "f9eb8342c4f8",
+        "code": "HK",
+        "name": "HK 营业外支出.xlsx",
+        "sheet": "审定表",
+        "lookupColumn": "B",
+        "tableArray": "$B$37:$B$48",
+        "tableArrayColumns": 1,
+        "colIndexNum": 2,
+        "formulaPattern": "=VLOOKUP(<lookup>,<tableArray>,2,FALSE)",
+        "formulaPatterns": [
+          "=VLOOKUP($B11,$B$37:$B$48,2,FALSE)",
+          "=VLOOKUP($B12,$B$37:$B$48,2,FALSE)",
+          "=VLOOKUP($B6,$B$37:$B$48,2,FALSE)",
+          "=VLOOKUP($B7,$B$37:$B$48,2,FALSE)",
+          "=VLOOKUP($B8,$B$37:$B$48,2,FALSE)"
+        ],
+        "issue": "VLOOKUP 的 table_array 仅 1 列，col_index_num=2 越界；查找命中时返回 #REF!。",
+        "repairOptions": [
+          "扩表区：把 table_array 扩到至少两列（保留原查找列，并确认右侧目标值列），同步核对表头与数据区。",
+          "改列序号：若目标值就是查找列本身，将 col_index_num 从 2 改为 1。"
+        ],
+        "maintainerConfirmation": "由模板维护方确认原意目标列后，二选一修复；修复后重跑空白重算与完整交付门禁。",
+        "count": 5,
+        "locations": [
+          "审定表!A6",
+          "审定表!A7",
+          "审定表!A8",
+          "审定表!A11",
+          "审定表!A12"
+        ],
+        "cells": [
+          {
+            "sheet": "审定表",
+            "cell": "A6",
+            "location": "审定表!A6",
+            "formula": "=VLOOKUP($B6,$B$37:$B$48,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B6"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A7",
+            "location": "审定表!A7",
+            "formula": "=VLOOKUP($B7,$B$37:$B$48,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B7"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A8",
+            "location": "审定表!A8",
+            "formula": "=VLOOKUP($B8,$B$37:$B$48,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B8"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A11",
+            "location": "审定表!A11",
+            "formula": "=VLOOKUP($B11,$B$37:$B$48,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B11"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A12",
+            "location": "审定表!A12",
+            "formula": "=VLOOKUP($B12,$B$37:$B$48,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B12"
+          }
+        ],
+        "evidenceSource": "r12_p6_triage_data.json + workpaper_quickfill/blank_errors.json"
+      },
+      {
+        "templateId": "78ead2cab1d6",
+        "code": "HO",
+        "name": "HO 资产处置收益.xlsx",
+        "sheet": "审定表",
+        "lookupColumn": "B",
+        "tableArray": "$B$37:$B$45",
+        "tableArrayColumns": 1,
+        "colIndexNum": 2,
+        "formulaPattern": "=VLOOKUP(<lookup>,<tableArray>,2,FALSE)",
+        "formulaPatterns": [
+          "=VLOOKUP($B10,$B$37:$B$45,2,FALSE)",
+          "=VLOOKUP($B11,$B$37:$B$45,2,FALSE)",
+          "=VLOOKUP($B12,$B$37:$B$45,2,FALSE)",
+          "=VLOOKUP($B6,$B$37:$B$45,2,FALSE)",
+          "=VLOOKUP($B7,$B$37:$B$45,2,FALSE)",
+          "=VLOOKUP($B8,$B$37:$B$45,2,FALSE)",
+          "=VLOOKUP($B9,$B$37:$B$45,2,FALSE)"
+        ],
+        "issue": "VLOOKUP 的 table_array 仅 1 列，col_index_num=2 越界；查找命中时返回 #REF!。",
+        "repairOptions": [
+          "扩表区：把 table_array 扩到至少两列（保留原查找列，并确认右侧目标值列），同步核对表头与数据区。",
+          "改列序号：若目标值就是查找列本身，将 col_index_num 从 2 改为 1。"
+        ],
+        "maintainerConfirmation": "由模板维护方确认原意目标列后，二选一修复；修复后重跑空白重算与完整交付门禁。",
+        "count": 7,
+        "locations": [
+          "审定表!A6",
+          "审定表!A7",
+          "审定表!A8",
+          "审定表!A9",
+          "审定表!A10",
+          "审定表!A11",
+          "审定表!A12"
+        ],
+        "cells": [
+          {
+            "sheet": "审定表",
+            "cell": "A6",
+            "location": "审定表!A6",
+            "formula": "=VLOOKUP($B6,$B$37:$B$45,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B6"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A7",
+            "location": "审定表!A7",
+            "formula": "=VLOOKUP($B7,$B$37:$B$45,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B7"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A8",
+            "location": "审定表!A8",
+            "formula": "=VLOOKUP($B8,$B$37:$B$45,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B8"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A9",
+            "location": "审定表!A9",
+            "formula": "=VLOOKUP($B9,$B$37:$B$45,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B9"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A10",
+            "location": "审定表!A10",
+            "formula": "=VLOOKUP($B10,$B$37:$B$45,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B10"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A11",
+            "location": "审定表!A11",
+            "formula": "=VLOOKUP($B11,$B$37:$B$45,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B11"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A12",
+            "location": "审定表!A12",
+            "formula": "=VLOOKUP($B12,$B$37:$B$45,2,FALSE)",
+            "observedError": "#REF!",
+            "lookupValue": "$B12"
+          }
+        ],
+        "evidenceSource": "r12_p6_triage_data.json + workpaper_quickfill/blank_errors.json"
+      }
+    ],
+    "evidenceSources": [
+      "r12_p6_triage_data.json",
+      "workpaper_quickfill/blank_errors.json"
+    ]
+  },
+  "sumRangeTruncated": {
+    "summary": {
+      "liveTemplates": 11,
+      "liveFindings": 62,
+      "historicalTemplates": 1,
+      "historicalFindings": 2
+    },
+    "liveTemplates": [
+      {
+        "templateId": "c98f35605550",
+        "code": "FB",
+        "name": "FB 交易性金融负债（新准则）.xlsx",
+        "evidenceBatch": "r12_p2_49_live_results.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": true,
+          "placeholders": false
+        },
+        "passed": false,
+        "exitCode": 1,
+        "sumRangesPassed": false,
+        "count": 9,
+        "findings": [
+          {
+            "sheet": "交易性金融负债审定表",
+            "cell": "C6",
+            "location": "交易性金融负债审定表!C6",
+            "sumRange": "C7:C9",
+            "missedRows": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "sheet": "交易性金融负债审定表",
+            "cell": "D6",
+            "location": "交易性金融负债审定表!D6",
+            "sumRange": "D7:D9",
+            "missedRows": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "sheet": "交易性金融负债审定表",
+            "cell": "E6",
+            "location": "交易性金融负债审定表!E6",
+            "sumRange": "E7:E9",
+            "missedRows": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "sheet": "交易性金融负债审定表",
+            "cell": "F6",
+            "location": "交易性金融负债审定表!F6",
+            "sumRange": "F7:F9",
+            "missedRows": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "sheet": "交易性金融负债审定表",
+            "cell": "G6",
+            "location": "交易性金融负债审定表!G6",
+            "sumRange": "G7:G9",
+            "missedRows": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "sheet": "交易性金融负债审定表",
+            "cell": "I6",
+            "location": "交易性金融负债审定表!I6",
+            "sumRange": "I7:I9",
+            "missedRows": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "sheet": "交易性金融负债审定表",
+            "cell": "J6",
+            "location": "交易性金融负债审定表!J6",
+            "sumRange": "J7:J9",
+            "missedRows": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "sheet": "交易性金融负债审定表",
+            "cell": "K6",
+            "location": "交易性金融负债审定表!K6",
+            "sumRange": "K7:K9",
+            "missedRows": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "sheet": "交易性金融负债审定表",
+            "cell": "L6",
+            "location": "交易性金融负债审定表!L6",
+            "sumRange": "L7:L9",
+            "missedRows": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      },
+      {
+        "templateId": "fa1abc6e5805",
+        "code": "FG",
+        "name": "FG 应交税费.xlsx",
+        "evidenceBatch": "r12_p2_49_live_results.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": true,
+          "placeholders": false
+        },
+        "passed": false,
+        "exitCode": 1,
+        "sumRangesPassed": false,
+        "count": 2,
+        "findings": [
+          {
+            "sheet": "土地增值税复核",
+            "cell": "C9",
+            "location": "土地增值税复核!C9",
+            "sumRange": "C10:C11",
+            "missedRows": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          {
+            "sheet": "土地增值税复核",
+            "cell": "G9",
+            "location": "土地增值税复核!G9",
+            "sumRange": "G10:G11",
+            "missedRows": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      },
+      {
+        "templateId": "70f598c364d3",
+        "code": "HL",
+        "name": "HL 所得税费用.xlsx",
+        "evidenceBatch": "r12_p2_49_live_results.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": true,
+          "placeholders": false
+        },
+        "passed": false,
+        "exitCode": 1,
+        "sumRangesPassed": false,
+        "count": 4,
+        "findings": [
+          {
+            "sheet": "所得税费用审定表",
+            "cell": "H11",
+            "location": "所得税费用审定表!H11",
+            "sumRange": "H6:H7",
+            "missedRows": [
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "sheet": "所得税费用审定表",
+            "cell": "J11",
+            "location": "所得税费用审定表!J11",
+            "sumRange": "J6:J7",
+            "missedRows": [
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "sheet": "所得税费用审定表",
+            "cell": "K11",
+            "location": "所得税费用审定表!K11",
+            "sumRange": "K6:K7",
+            "missedRows": [
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "sheet": "所得税费用审定表",
+            "cell": "M11",
+            "location": "所得税费用审定表!M11",
+            "sumRange": "M6:M7",
+            "missedRows": [
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      },
+      {
+        "templateId": "4ea3e49dea8a",
+        "code": "KK",
+        "name": "KK 应收款项融资（新准则）.xlsx",
+        "evidenceBatch": "r12_p2_49_live_results.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": true,
+          "placeholders": false
+        },
+        "passed": false,
+        "exitCode": 1,
+        "sumRangesPassed": false,
+        "count": 10,
+        "findings": [
+          {
+            "sheet": "明细表",
+            "cell": "AB15",
+            "location": "明细表!AB15",
+            "sumRange": "AB16:AB16",
+            "missedRows": [
+              17
+            ]
+          },
+          {
+            "sheet": "明细表",
+            "cell": "AC15",
+            "location": "明细表!AC15",
+            "sumRange": "AC16:AC16",
+            "missedRows": [
+              17
+            ]
+          },
+          {
+            "sheet": "明细表",
+            "cell": "L15",
+            "location": "明细表!L15",
+            "sumRange": "L16:L16",
+            "missedRows": [
+              17
+            ]
+          },
+          {
+            "sheet": "明细表",
+            "cell": "M15",
+            "location": "明细表!M15",
+            "sumRange": "M16:M16",
+            "missedRows": [
+              17
+            ]
+          },
+          {
+            "sheet": "明细表",
+            "cell": "P15",
+            "location": "明细表!P15",
+            "sumRange": "P16:P16",
+            "missedRows": [
+              17
+            ]
+          },
+          {
+            "sheet": "明细表",
+            "cell": "Q15",
+            "location": "明细表!Q15",
+            "sumRange": "Q16:Q16",
+            "missedRows": [
+              17
+            ]
+          },
+          {
+            "sheet": "明细表",
+            "cell": "T15",
+            "location": "明细表!T15",
+            "sumRange": "T16:T16",
+            "missedRows": [
+              17
+            ]
+          },
+          {
+            "sheet": "明细表",
+            "cell": "U15",
+            "location": "明细表!U15",
+            "sumRange": "U16:U16",
+            "missedRows": [
+              17
+            ]
+          },
+          {
+            "sheet": "明细表",
+            "cell": "X15",
+            "location": "明细表!X15",
+            "sumRange": "X16:X16",
+            "missedRows": [
+              17
+            ]
+          },
+          {
+            "sheet": "明细表",
+            "cell": "Y15",
+            "location": "明细表!Y15",
+            "sumRange": "Y16:Y16",
+            "missedRows": [
+              17
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      },
+      {
+        "templateId": "3d7fb6eebbe8",
+        "code": "HQ",
+        "name": "HQ 净敞口套期损益（新准则）.xlsx",
+        "evidenceBatch": "r12_tier1_8_live_proof.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": true
+        },
+        "passed": false,
+        "exitCode": null,
+        "sumRangesPassed": false,
+        "count": 1,
+        "findings": [
+          {
+            "sheet": "审定表",
+            "cell": "N12",
+            "location": "审定表!N12",
+            "sumRange": "N6:N10",
+            "missedRows": [
+              11
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      },
+      {
+        "templateId": "8c30a69e9434",
+        "code": "EH",
+        "name": "EH 其他应收款（新准则）.xlsx",
+        "evidenceBatch": "r12_tier1_8_live_proof.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": false
+        },
+        "passed": false,
+        "exitCode": null,
+        "sumRangesPassed": false,
+        "count": 6,
+        "findings": [
+          {
+            "sheet": "其他应收明细表",
+            "cell": "F49",
+            "location": "其他应收明细表!F49",
+            "sumRange": "F42:F43",
+            "missedRows": [
+              44,
+              45,
+              46,
+              47,
+              48
+            ]
+          },
+          {
+            "sheet": "其他应收明细表",
+            "cell": "G49",
+            "location": "其他应收明细表!G49",
+            "sumRange": "G42:G43",
+            "missedRows": [
+              44,
+              45,
+              46,
+              47,
+              48
+            ]
+          },
+          {
+            "sheet": "其他应收明细表",
+            "cell": "H49",
+            "location": "其他应收明细表!H49",
+            "sumRange": "H42:H43",
+            "missedRows": [
+              44,
+              45,
+              46,
+              47,
+              48
+            ]
+          },
+          {
+            "sheet": "其他应收明细表",
+            "cell": "J49",
+            "location": "其他应收明细表!J49",
+            "sumRange": "J42:J43",
+            "missedRows": [
+              44,
+              45,
+              46,
+              47,
+              48
+            ]
+          },
+          {
+            "sheet": "其他应收明细表",
+            "cell": "K49",
+            "location": "其他应收明细表!K49",
+            "sumRange": "K42:K43",
+            "missedRows": [
+              44,
+              45,
+              46,
+              47,
+              48
+            ]
+          },
+          {
+            "sheet": "其他应收明细表",
+            "cell": "L49",
+            "location": "其他应收明细表!L49",
+            "sumRange": "L42:L43",
+            "missedRows": [
+              44,
+              45,
+              46,
+              47,
+              48
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      },
+      {
+        "templateId": "139c45f0ee7a",
+        "code": "EQ",
+        "name": "EQ 固定资产.xlsx",
+        "evidenceBatch": "r12_tier1_8_live_proof.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": false
+        },
+        "passed": false,
+        "exitCode": null,
+        "sumRangesPassed": false,
+        "count": 4,
+        "findings": [
+          {
+            "sheet": "固定资产审定表",
+            "cell": "C30",
+            "location": "固定资产审定表!C30",
+            "sumRange": "C31:C37",
+            "missedRows": [
+              38,
+              39,
+              40
+            ]
+          },
+          {
+            "sheet": "固定资产审定表",
+            "cell": "F30",
+            "location": "固定资产审定表!F30",
+            "sumRange": "F31:F37",
+            "missedRows": [
+              38,
+              39,
+              40
+            ]
+          },
+          {
+            "sheet": "固定资产审定表",
+            "cell": "M30",
+            "location": "固定资产审定表!M30",
+            "sumRange": "M31:M37",
+            "missedRows": [
+              38,
+              39,
+              40
+            ]
+          },
+          {
+            "sheet": "固定资产审定表",
+            "cell": "N30",
+            "location": "固定资产审定表!N30",
+            "sumRange": "N31:N37",
+            "missedRows": [
+              38,
+              39,
+              40
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      },
+      {
+        "templateId": "e3d5a1b9146b",
+        "code": "EU",
+        "name": "EU 生产性生物资产.xlsx",
+        "evidenceBatch": "r13_live_results.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": false
+        },
+        "passed": false,
+        "exitCode": 1,
+        "sumRangesPassed": false,
+        "count": 2,
+        "findings": [
+          {
+            "sheet": "明细表（公允价值模式）",
+            "cell": "AJ10",
+            "location": "明细表（公允价值模式）!AJ10",
+            "sumRange": "AJ11:AJ12",
+            "missedRows": [
+              13
+            ]
+          },
+          {
+            "sheet": "明细表（公允价值模式）",
+            "cell": "AL10",
+            "location": "明细表（公允价值模式）!AL10",
+            "sumRange": "AL11:AL12",
+            "missedRows": [
+              13
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      },
+      {
+        "templateId": "0651fda2f9e5",
+        "code": "KJ",
+        "name": "KJ 使用权资产（新准则）.xlsx",
+        "evidenceBatch": "r13_live_results.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": true
+        },
+        "passed": false,
+        "exitCode": 1,
+        "sumRangesPassed": false,
+        "count": 4,
+        "findings": [
+          {
+            "sheet": "使用权资产审定表",
+            "cell": "C33",
+            "location": "使用权资产审定表!C33",
+            "sumRange": "C34:C41",
+            "missedRows": [
+              42
+            ]
+          },
+          {
+            "sheet": "使用权资产审定表",
+            "cell": "F33",
+            "location": "使用权资产审定表!F33",
+            "sumRange": "F34:F41",
+            "missedRows": [
+              42
+            ]
+          },
+          {
+            "sheet": "使用权资产审定表",
+            "cell": "M33",
+            "location": "使用权资产审定表!M33",
+            "sumRange": "M34:M41",
+            "missedRows": [
+              42
+            ]
+          },
+          {
+            "sheet": "使用权资产审定表",
+            "cell": "N33",
+            "location": "使用权资产审定表!N33",
+            "sumRange": "N34:N41",
+            "missedRows": [
+              42
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      },
+      {
+        "templateId": "4d331f1f9b83",
+        "code": "KF",
+        "name": "KF 合同取得成本.xlsx",
+        "evidenceBatch": "r13_live_results.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": true
+        },
+        "passed": false,
+        "exitCode": 1,
+        "sumRangesPassed": false,
+        "count": 4,
+        "findings": [
+          {
+            "sheet": "调整分录汇总",
+            "cell": "F37",
+            "location": "调整分录汇总!F37",
+            "sumRange": "F35:F35",
+            "missedRows": [
+              36
+            ]
+          },
+          {
+            "sheet": "调整分录汇总",
+            "cell": "F37",
+            "location": "调整分录汇总!F37",
+            "sumRange": "G35:G35",
+            "missedRows": [
+              36
+            ]
+          },
+          {
+            "sheet": "调整分录汇总",
+            "cell": "H37",
+            "location": "调整分录汇总!H37",
+            "sumRange": "H35:H35",
+            "missedRows": [
+              36
+            ]
+          },
+          {
+            "sheet": "调整分录汇总",
+            "cell": "H37",
+            "location": "调整分录汇总!H37",
+            "sumRange": "I35:I35",
+            "missedRows": [
+              36
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      },
+      {
+        "templateId": "7ff5d838416f",
+        "code": "EI3",
+        "name": "EI3 生产成本.xlsx",
+        "evidenceBatch": "r13_live_results.json",
+        "checks": {
+          "formulaPreservation": true,
+          "sumRanges": false,
+          "excelErrors": true
+        },
+        "passed": false,
+        "exitCode": 1,
+        "sumRangesPassed": false,
+        "count": 16,
+        "findings": [
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "B20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!B20",
+            "sumRange": "B21:B25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "C20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!C20",
+            "sumRange": "C21:C25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "D20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!D20",
+            "sumRange": "D21:D25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "E20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!E20",
+            "sumRange": "E21:E25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "F20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!F20",
+            "sumRange": "F21:F25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "G20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!G20",
+            "sumRange": "G21:G25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "H20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!H20",
+            "sumRange": "H21:H25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "I20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!I20",
+            "sumRange": "I21:I25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "J20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!J20",
+            "sumRange": "J21:J25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "K20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!K20",
+            "sumRange": "K21:K25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "L20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!L20",
+            "sumRange": "L21:L25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "完工产品生产成本月度发生额分析—XX产品",
+            "cell": "M20",
+            "location": "完工产品生产成本月度发生额分析—XX产品!M20",
+            "sumRange": "M21:M25",
+            "missedRows": [
+              26
+            ]
+          },
+          {
+            "sheet": "调整分录汇总",
+            "cell": "F10",
+            "location": "调整分录汇总!F10",
+            "sumRange": "F13:F34",
+            "missedRows": [
+              35,
+              36
+            ]
+          },
+          {
+            "sheet": "调整分录汇总",
+            "cell": "F10",
+            "location": "调整分录汇总!F10",
+            "sumRange": "G13:G34",
+            "missedRows": [
+              35,
+              36
+            ]
+          },
+          {
+            "sheet": "调整分录汇总",
+            "cell": "H10",
+            "location": "调整分录汇总!H10",
+            "sumRange": "H13:H34",
+            "missedRows": [
+              35,
+              36
+            ]
+          },
+          {
+            "sheet": "调整分录汇总",
+            "cell": "H10",
+            "location": "调整分录汇总!H10",
+            "sumRange": "I13:I34",
+            "missedRows": [
+              35,
+              36
+            ]
+          }
+        ],
+        "maintainerAction": "核实原模板合计公式的 SUM 范围是否漏计 missedRows；从原模板修订后重跑空白重算与真实 Excel 完整交付复核。保留 sumRanges 门禁，严禁为通过而降低审核门禁。"
+      }
+    ],
+    "historicalKnown": [
+      {
+        "templateId": "329e28f920da",
+        "code": "HN",
+        "name": "HN 非经常性损益、每股收益.xlsx",
+        "evidenceBatch": "historical-r1-r3-delivery-batch",
+        "sourceKind": "historical-known",
+        "checks": {
+          "sumRanges": false
+        },
+        "sumRangesPassed": false,
+        "count": 2,
+        "findings": [
+          {
+            "sheet": "基本每股收益",
+            "cell": "C29",
+            "location": "基本每股收益!C29",
+            "sumRange": "C15:C17",
+            "missedRows": [
+              28
+            ]
+          },
+          {
+            "sheet": "基本每股收益",
+            "cell": "D29",
+            "location": "基本每股收益!D29",
+            "sumRange": "D15:D17",
+            "missedRows": [
+              28
+            ]
+          }
+        ],
+        "note": "历史已知（R1/R3 记录、delivery-batch 完整交付 checks.sumRanges=false）；空白重算 0 错但仍被求和范围门禁拦截，与 R12–R13 十一份实测批次区分来源。第 28 行为“报告期月份数”常量，修订时须同时补齐。",
+        "evidenceSources": [
+          "docs/delivery-batch.json",
+          "docs/template-remediation-checklist.md",
+          "docs/r3-triage-review.md"
+        ],
+        "maintainerAction": "修订基本每股收益的求和范围并补齐第 28 行类型/月份常量后，重跑完整交付链路与独立审核；严禁降低 sumRanges 门禁。"
+      }
+    ],
+    "evidenceSources": [
+      "r12_p2_49_live_results.json",
+      "r12_tier1_8_live_proof.json",
+      "r13_live_results.json",
+      "docs/delivery-batch.json",
+      "docs/template-remediation-checklist.md"
+    ]
+  },
+  "xllDownstreamNotes": {
+    "summary": {
+      "templates": 1,
+      "lookupLocations": 5,
+      "upstreamLocations": 10,
+      "derivedLocations": 10
+    },
+    "notes": [
+      {
+        "templateId": "9769a3f7c95a",
+        "code": "HJ",
+        "name": "HJ 营业外收入.xlsx",
+        "sheet": "审定表",
+        "lookupFormulaPattern": "=VLOOKUP($B<row>,$B$38:$C$50,2,FALSE)",
+        "upstreamFunction": "_xll.cw_mapdesc",
+        "upstreamFormulaPattern": "=_xll.cw_mapdesc(C<row>)",
+        "derivedFormulaPattern": "=RIGHT(D<row>,LEN(D<row>)-6)",
+        "upstreamRange": "D38:D46,D49",
+        "derivedRange": "B38:B46,B49",
+        "fact": "5 处 VLOOKUP #N/A 的查找列 B38:B46,B49 来自 D38:D46,D49；D 列调用 _xll.cw_mapdesc，未加载加载项/未签认外接函数时返回 #NAME?，继而造成 B 列与 5 处 VLOOKUP 呈现 #N/A。",
+        "maintainerDecision": "便于模板维护方/事务所决策：安装并签认加载项，或以静态映射表替代 _xll.cw_mapdesc 调用；不应把这 5 处 #N/A 当作独立查找键缺陷。",
+        "lookupLocations": [
+          "审定表!A6",
+          "审定表!A7",
+          "审定表!A8",
+          "审定表!A9",
+          "审定表!A10"
+        ],
+        "upstreamLocations": [
+          "审定表!D38",
+          "审定表!D39",
+          "审定表!D40",
+          "审定表!D41",
+          "审定表!D42",
+          "审定表!D43",
+          "审定表!D44",
+          "审定表!D45",
+          "审定表!D46",
+          "审定表!D49"
+        ],
+        "derivedLocations": [
+          "审定表!B38",
+          "审定表!B39",
+          "审定表!B40",
+          "审定表!B41",
+          "审定表!B42",
+          "审定表!B43",
+          "审定表!B44",
+          "审定表!B45",
+          "审定表!B46",
+          "审定表!B49"
+        ],
+        "lookupCells": [
+          {
+            "sheet": "审定表",
+            "cell": "A6",
+            "location": "审定表!A6",
+            "formula": "=VLOOKUP($B6,$B$38:$C$50,2,FALSE)",
+            "observedError": "#N/A"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A7",
+            "location": "审定表!A7",
+            "formula": "=VLOOKUP($B7,$B$38:$C$50,2,FALSE)",
+            "observedError": "#N/A"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A8",
+            "location": "审定表!A8",
+            "formula": "=VLOOKUP($B8,$B$38:$C$50,2,FALSE)",
+            "observedError": "#N/A"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A9",
+            "location": "审定表!A9",
+            "formula": "=VLOOKUP($B9,$B$38:$C$50,2,FALSE)",
+            "observedError": "#N/A"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "A10",
+            "location": "审定表!A10",
+            "formula": "=VLOOKUP($B10,$B$38:$C$50,2,FALSE)",
+            "observedError": "#N/A"
+          }
+        ],
+        "upstreamCells": [
+          {
+            "sheet": "审定表",
+            "cell": "D38",
+            "location": "审定表!D38",
+            "formula": "=_xll.cw_mapdesc(C38)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "D39",
+            "location": "审定表!D39",
+            "formula": "=_xll.cw_mapdesc(C39)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "D40",
+            "location": "审定表!D40",
+            "formula": "=_xll.cw_mapdesc(C40)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "D41",
+            "location": "审定表!D41",
+            "formula": "=_xll.cw_mapdesc(C41)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "D42",
+            "location": "审定表!D42",
+            "formula": "=_xll.cw_mapdesc(C42)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "D43",
+            "location": "审定表!D43",
+            "formula": "=_xll.cw_mapdesc(C43)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "D44",
+            "location": "审定表!D44",
+            "formula": "=_xll.cw_mapdesc(C44)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "D45",
+            "location": "审定表!D45",
+            "formula": "=_xll.cw_mapdesc(C45)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "D46",
+            "location": "审定表!D46",
+            "formula": "=_xll.cw_mapdesc(C46)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "D49",
+            "location": "审定表!D49",
+            "formula": "=_xll.cw_mapdesc(C49)",
+            "observedError": "#NAME?"
+          }
+        ],
+        "derivedCells": [
+          {
+            "sheet": "审定表",
+            "cell": "B38",
+            "location": "审定表!B38",
+            "formula": "=RIGHT(D38,LEN(D38)-6)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "B39",
+            "location": "审定表!B39",
+            "formula": "=RIGHT(D39,LEN(D39)-6)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "B40",
+            "location": "审定表!B40",
+            "formula": "=RIGHT(D40,LEN(D40)-6)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "B41",
+            "location": "审定表!B41",
+            "formula": "=RIGHT(D41,LEN(D41)-6)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "B42",
+            "location": "审定表!B42",
+            "formula": "=RIGHT(D42,LEN(D42)-6)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "B43",
+            "location": "审定表!B43",
+            "formula": "=RIGHT(D43,LEN(D43)-6)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "B44",
+            "location": "审定表!B44",
+            "formula": "=RIGHT(D44,LEN(D44)-6)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "B45",
+            "location": "审定表!B45",
+            "formula": "=RIGHT(D45,LEN(D45)-6)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "B46",
+            "location": "审定表!B46",
+            "formula": "=RIGHT(D46,LEN(D46)-6)",
+            "observedError": "#NAME?"
+          },
+          {
+            "sheet": "审定表",
+            "cell": "B49",
+            "location": "审定表!B49",
+            "formula": "=RIGHT(D49,LEN(D49)-6)",
+            "observedError": "#NAME?"
+          }
+        ],
+        "evidenceSource": "r12_p6_triage_data.json + workpaper_quickfill/blank_errors.json"
+      }
+    ],
+    "evidenceSources": [
+      "r12_p6_triage_data.json",
+      "workpaper_quickfill/blank_errors.json"
+    ]
+  },
+  "forensicDiagnoses": {
+    "summary": {
+      "clusters": 4,
+      "templates": 28,
+      "templateEntries": 32
+    },
+    "clusters": [
+      {
+        "id": "c28-merged-slave-ghost",
+        "title": "C28 合并从属格幽灵公式",
+        "scope": "替代/重点测试表第 28 行（合并区 A28:C28）",
+        "count": 7,
+        "locationCount": 7,
+        "description": "替代/重点测试表第 28 行存在合并区域 A28:C28，主格 A28=\"四、期末余额\"；合并从属格 C28 残留不可见幽灵公式 \"=C5+#REF!-#REF!\"，界面不显示但后台重算报 #REF!。紧邻可见汇总格 D28 已有完好公式。",
+        "rootCause": "早期结构性编辑删除或移动了 C28 公式引用的区域，公式残留为 =C5+#REF!-#REF!；由于 C28 位于合并区域 A28:C28 内，界面只显示主格 A28，幽灵公式被隐藏。D28 的汇总路径独立完好，因此界面检查与按可见单元格的检查都无法发现该 #REF!。",
+        "action": "只在原模板清除合并从属格 C28 的幽灵公式，保留 A28:C28 合并结构与 D28 的完好公式；无需改动 D28，也不得改动 FE 旧 / FX 的 D28:E28 合并区。本仓库不自动删改公式。",
+        "templates": [
+          {
+            "templateId": "79cb972762db",
+            "code": "ED",
+            "name": "ED 应收账款（新准则）.xlsx",
+            "sheet": "应收账款函证替代（或重点）测试（1）",
+            "location": "应收账款函证替代（或重点）测试（1）!C28",
+            "mergedRange": "A28:C28",
+            "masterCell": "A28",
+            "masterLabel": "四、期末余额",
+            "ghostCell": "C28",
+            "ghostFormula": "=C5+#REF!-#REF!",
+            "intactVisibleCell": "D28",
+            "intactVisibleFormula": "=D5+D6-D16",
+            "intactMergedRange": null
+          },
+          {
+            "templateId": "1e650f5be5ce",
+            "code": "ED",
+            "name": "ED 应收账款（旧准则).xlsx",
+            "sheet": "应收账款函证替代（或重点）测试（1）",
+            "location": "应收账款函证替代（或重点）测试（1）!C28",
+            "mergedRange": "A28:C28",
+            "masterCell": "A28",
+            "masterLabel": "四、期末余额",
+            "ghostCell": "C28",
+            "ghostFormula": "=C5+#REF!-#REF!",
+            "intactVisibleCell": "D28",
+            "intactVisibleFormula": "=D5+D6-D16",
+            "intactMergedRange": null
+          },
+          {
+            "templateId": "5798edc01132",
+            "code": "FE",
+            "name": "FE. 预收款项（旧准则）.xlsx",
+            "sheet": "预收账款替代(或重点)测试(1)",
+            "location": "预收账款替代(或重点)测试(1)!C28",
+            "mergedRange": "A28:C28",
+            "masterCell": "A28",
+            "masterLabel": "四、期末余额",
+            "ghostCell": "C28",
+            "ghostFormula": "=C5+#REF!-#REF!",
+            "intactVisibleCell": "D28",
+            "intactVisibleFormula": "=D5-D6+D16",
+            "intactMergedRange": "D28:E28"
+          },
+          {
+            "templateId": "2c4ce1df20b2",
+            "code": "FX",
+            "name": "FX 合同负债（新准则）.xlsx",
+            "sheet": "合同负债替代(或重点)测试(1)",
+            "location": "合同负债替代(或重点)测试(1)!C28",
+            "mergedRange": "A28:C28",
+            "masterCell": "A28",
+            "masterLabel": "四、期末余额",
+            "ghostCell": "C28",
+            "ghostFormula": "=C5+#REF!-#REF!",
+            "intactVisibleCell": "D28",
+            "intactVisibleFormula": "=D5-D6+D16",
+            "intactMergedRange": "D28:E28"
+          },
+          {
+            "templateId": "28a03239fb1a",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（新准则）（2024修订）.xlsx",
+            "sheet": "营业收入函证替代（或重点）测试（1）",
+            "location": "营业收入函证替代（或重点）测试（1）!C28",
+            "mergedRange": "A28:C28",
+            "masterCell": "A28",
+            "masterLabel": "四、期末余额",
+            "ghostCell": "C28",
+            "ghostFormula": "=C5+#REF!-#REF!",
+            "intactVisibleCell": "D28",
+            "intactVisibleFormula": "=D5+D6-D16",
+            "intactMergedRange": null
+          },
+          {
+            "templateId": "a1638bbc39e3",
+            "code": "HA",
+            "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+            "sheet": "营业收入函证替代（或重点）测试（1）",
+            "location": "营业收入函证替代（或重点）测试（1）!C28",
+            "mergedRange": "A28:C28",
+            "masterCell": "A28",
+            "masterLabel": "四、期末余额",
+            "ghostCell": "C28",
+            "ghostFormula": "=C5+#REF!-#REF!",
+            "intactVisibleCell": "D28",
+            "intactVisibleFormula": "=D5+D6-D16",
+            "intactMergedRange": null
+          },
+          {
+            "templateId": "9d65aa34cd63",
+            "code": "KE",
+            "name": "KE 合同资产（新准则）.xlsx",
+            "sheet": "函证替代（或重点）测试",
+            "location": "函证替代（或重点）测试!C28",
+            "mergedRange": "A28:C28",
+            "masterCell": "A28",
+            "masterLabel": "四、期末余额",
+            "ghostCell": "C28",
+            "ghostFormula": "=C5+#REF!-#REF!",
+            "intactVisibleCell": "D28",
+            "intactVisibleFormula": "=D5+D6-D16",
+            "intactMergedRange": null
+          }
+        ]
+      },
+      {
+        "id": "d38-confirmation-index-label",
+        "title": "D38 函证目录索引断链",
+        "scope": "函证程序实施过程控制检查表!D38",
+        "count": 19,
+        "locationCount": 19,
+        "description": "19 份模板的《函证程序实施过程控制检查表》第 38 行为 A38=\"三\"、B38=\"设计并确定函证内容\"；D38 是非数值交叉索引号栏，不参与财务金额汇总。",
+        "rootCause": "早期《目录》中某函证条目被删（例如 FA 短期借款《目录》序号由 20 直接跳至 22），这些模板的 D38 仍为 =目录!#REF!，指向已失效的目录条目。健康同系模板 EA 新 / EC 新 / ED 新 的 D38 均指向本表《目录》中的《发函情况表》，并以纯文本索引号填写。",
+        "action": "由维护方在原模板逐份核对各表《目录》目标函证条目，将 D38 改为已核实的新引用或纯文本索引号；不自动猜行、不自动猜目录条目，不得直接留空掩盖断链。修改后重跑空白重算与完整交付复验。",
+        "healthySiblingExamples": [
+          {
+            "templateId": "40514c3e6e3b",
+            "code": "EA",
+            "name": "EA 货币资金（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "indexValue": "EA3-1-3",
+            "indexKind": "纯文本索引号",
+            "directorySheet": "目录",
+            "directoryEntry": "发函情况表",
+            "fact": "D38 指向本表《目录》中的《发函情况表》，以纯文本索引号 EA3-1-3 填写，无 #REF!。"
+          },
+          {
+            "templateId": "a5b068510087",
+            "code": "EC",
+            "name": "EC 应收票据（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "indexValue": "EC5-4",
+            "indexKind": "纯文本索引号",
+            "directorySheet": "目录",
+            "directoryEntry": "发函情况表",
+            "fact": "D38 指向本表《目录》中的《发函情况表》，以纯文本索引号 EC5-4 填写，无 #REF!。"
+          },
+          {
+            "templateId": "79cb972762db",
+            "code": "ED",
+            "name": "ED 应收账款（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "indexValue": "ED3-4",
+            "indexKind": "纯文本索引号",
+            "directorySheet": "目录",
+            "directoryEntry": "发函情况表",
+            "fact": "D38 指向本表《目录》中的《发函情况表》，以纯文本索引号 ED3-4 填写，无 #REF!。"
+          }
+        ],
+        "templates": [
+          {
+            "templateId": "9516606c7898",
+            "code": "EA",
+            "name": "EA 货币资金（旧准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "f5cb57a472b7",
+            "code": "EC",
+            "name": "EC 应收票据（旧准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "1e650f5be5ce",
+            "code": "ED",
+            "name": "ED 应收账款（旧准则).xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "03304666fdf1",
+            "code": "EE",
+            "name": "EE 预付款项.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "c3cc681eba00",
+            "code": "EH",
+            "name": "EH 其他应收款（旧准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "d0b135cf288a",
+            "code": "EI6",
+            "name": "EI6 发出商品.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "3dab0182778d",
+            "code": "EN",
+            "name": "EN 长期应收款（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "f5cb5222aff9",
+            "code": "EN",
+            "name": "EN. 长期应收款（旧准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "49e66968872f",
+            "code": "FA",
+            "name": "FA 短期借款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "43f4d386b27a",
+            "code": "FC",
+            "name": "FC 应付票据.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "a96b63bb8188",
+            "code": "FD",
+            "name": "FD 应付账款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "fa46c128600f",
+            "code": "FE",
+            "name": "FE 预收款项（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "5798edc01132",
+            "code": "FE",
+            "name": "FE. 预收款项（旧准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "63fe77812b55",
+            "code": "FJ",
+            "name": "FJ 其他应付款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "3f22e31b408b",
+            "code": "FM",
+            "name": "FM 长期借款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "a9ae77db0246",
+            "code": "FO",
+            "name": "FO 长期应付款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "1f06dc8a3a1c",
+            "code": "FP",
+            "name": "FP 专项应付款.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "2c4ce1df20b2",
+            "code": "FX",
+            "name": "FX 合同负债（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          },
+          {
+            "templateId": "9d65aa34cd63",
+            "code": "KE",
+            "name": "KE 合同资产（新准则）.xlsx",
+            "sheet": "函证程序实施过程控制检查表",
+            "cell": "D38",
+            "location": "函证程序实施过程控制检查表!D38",
+            "formula": "=目录!#REF!",
+            "classification": "actual"
+          }
+        ]
+      },
+      {
+        "id": "eb-ki-custody-index-label",
+        "title": "EB/KI 在外保管函证索引断链",
+        "scope": "可供参考程序表!F32/F33",
+        "count": 3,
+        "locationCount": 3,
+        "procedureText": "(6) 对在外保管的…应查阅有关保管的文件，向保管人函证，复核并记录函证结果",
+        "description": "3 份单点模板的《可供参考程序表》中，EB 新 F33、EB 旧 F32、KI F33 的公式均为 =目录!#REF!；对应程序条文为“(6) 对在外保管的…应查阅有关保管的文件，向保管人函证，复核并记录函证结果”。",
+        "rootCause": "这三个位置是非数值索引号栏：紧邻上方监盘表索引公式（EB 新 F31:F32=目录!$D$44→EB7；EB 旧 F30:F31=目录!$D$41→EB.7；KI F31:F32=目录!$D$43→KI7）仍正常，下方另有纯文本索引 AC10-3。因《目录》中早期“在外保管/代保管函证”条目被删，指向该条目的公式残留为 =目录!#REF!。",
+        "action": "由维护方确认改指本表既有函证汇总索引、填写纯文本索引或留空，不自动猜行；保留上方监盘表索引和下方纯文本索引 AC10-3 不动。",
+        "templates": [
+          {
+            "templateId": "31ad68ad2114",
+            "code": "EB",
+            "name": "EB 交易性金融资产（新准则）.xlsx",
+            "sheet": "可供参考程序表",
+            "cell": "F33",
+            "location": "可供参考程序表!F33",
+            "formula": "=目录!#REF!",
+            "indexKind": "非数值索引号栏",
+            "upperIndexRange": "F31:F32",
+            "upperIndexFormula": "=目录!$D$44",
+            "upperIndexTarget": "EB7",
+            "lowerPlainTextIndex": "AC10-3"
+          },
+          {
+            "templateId": "8d89a0fc3bd3",
+            "code": "EB",
+            "name": "EB 交易性金融资产（旧准则）.xlsx",
+            "sheet": "可供参考程序表",
+            "cell": "F32",
+            "location": "可供参考程序表!F32",
+            "formula": "=目录!#REF!",
+            "indexKind": "非数值索引号栏",
+            "upperIndexRange": "F30:F31",
+            "upperIndexFormula": "=目录!$D$41",
+            "upperIndexTarget": "EB.7",
+            "lowerPlainTextIndex": "AC10-3"
+          },
+          {
+            "templateId": "a9cb8320bf22",
+            "code": "KI",
+            "name": "KI 其他非流动金融资产（新准则）.xlsx",
+            "sheet": "可供参考程序表",
+            "cell": "F33",
+            "location": "可供参考程序表!F33",
+            "formula": "=目录!#REF!",
+            "indexKind": "非数值索引号栏",
+            "upperIndexRange": "F31:F32",
+            "upperIndexFormula": "=目录!$D$43",
+            "upperIndexTarget": "KI7",
+            "lowerPlainTextIndex": "AC10-3"
+          }
+        ]
+      },
+      {
+        "id": "vlookup-deleted-mapping-col",
+        "title": "VLOOKUP 删除映射列导致列序号越界",
+        "scope": "FF / HK / HO 审定表 VLOOKUP（26 格）",
+        "count": 3,
+        "locationCount": 26,
+        "description": "3 份模板 / 26 格：FF 14、HK 5、HO 7。",
+        "rootCause": "对照同系健康模板 HJ 营业外收入：审定表保留 B:C 两列映射区，其中 C 列为“映射号”。FF / HK / HO 删除了该辅助映射列，使 table_array 缩窄为 1 列，但 VLOOKUP(...,2,FALSE) 的 col_index_num 仍为 2；查找一旦命中即返回 #REF!。",
+        "action": "在“补回映射列并扩宽 table_array 至 2 列”与“改为单列/静态科目名”之间拍板；修复后重跑空白重算与完整交付复验。",
+        "healthySiblingExamples": [
+          {
+            "templateId": "9769a3f7c95a",
+            "code": "HJ",
+            "name": "HJ 营业外收入.xlsx",
+            "sheet": "审定表",
+            "tableArray": "$B$38:$C$50",
+            "tableArrayColumns": 2,
+            "colIndexNum": 2,
+            "mappingColumn": "C",
+            "mappingColumnLabel": "映射号",
+            "fact": "审定表保留 B:C 两列映射区（B 列为查找列，C 列为映射号），VLOOKUP(...,2,FALSE) 落在列数范围内，不产生列序号越界 #REF!。"
+          }
+        ],
+        "templates": [
+          {
+            "templateId": "7403ec2c815d",
+            "code": "FF",
+            "name": "FF 应付职工薪酬.xlsx",
+            "sheet": "应付职工薪酬审定表",
+            "tableArray": "$B$68:$B$84",
+            "tableArrayColumns": 1,
+            "colIndexNum": 2,
+            "count": 14,
+            "locations": [
+              "应付职工薪酬审定表!A7",
+              "应付职工薪酬审定表!A8",
+              "应付职工薪酬审定表!A9",
+              "应付职工薪酬审定表!A16",
+              "应付职工薪酬审定表!A17",
+              "应付职工薪酬审定表!A18",
+              "应付职工薪酬审定表!A20",
+              "应付职工薪酬审定表!A21",
+              "应付职工薪酬审定表!A22",
+              "应付职工薪酬审定表!A24",
+              "应付职工薪酬审定表!A25",
+              "应付职工薪酬审定表!A26",
+              "应付职工薪酬审定表!A27",
+              "应付职工薪酬审定表!A28"
+            ],
+            "formulaPattern": "=VLOOKUP(<lookup>,<tableArray>,2,FALSE)",
+            "issue": "table_array 仅 1 列而 col_index_num=2；查找命中即返回 #REF!。"
+          },
+          {
+            "templateId": "f9eb8342c4f8",
+            "code": "HK",
+            "name": "HK 营业外支出.xlsx",
+            "sheet": "审定表",
+            "tableArray": "$B$37:$B$48",
+            "tableArrayColumns": 1,
+            "colIndexNum": 2,
+            "count": 5,
+            "locations": [
+              "审定表!A6",
+              "审定表!A7",
+              "审定表!A8",
+              "审定表!A11",
+              "审定表!A12"
+            ],
+            "formulaPattern": "=VLOOKUP(<lookup>,<tableArray>,2,FALSE)",
+            "issue": "table_array 仅 1 列而 col_index_num=2；查找命中即返回 #REF!。"
+          },
+          {
+            "templateId": "78ead2cab1d6",
+            "code": "HO",
+            "name": "HO 资产处置收益.xlsx",
+            "sheet": "审定表",
+            "tableArray": "$B$37:$B$45",
+            "tableArrayColumns": 1,
+            "colIndexNum": 2,
+            "count": 7,
+            "locations": [
+              "审定表!A6",
+              "审定表!A7",
+              "审定表!A8",
+              "审定表!A9",
+              "审定表!A10",
+              "审定表!A11",
+              "审定表!A12"
+            ],
+            "formulaPattern": "=VLOOKUP(<lookup>,<tableArray>,2,FALSE)",
+            "issue": "table_array 仅 1 列而 col_index_num=2；查找命中即返回 #REF!。"
+          }
+        ]
+      }
+    ]
+  }
+}

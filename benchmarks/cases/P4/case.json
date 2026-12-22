@@ -1,0 +1,39 @@
+{
+  "id": "P4",
+  "title": "audit-flow 6001 两个明细编码",
+  "layers": [
+    "plan",
+    "oracle",
+    "selftest"
+  ],
+  "source": {
+    "kind": "journal",
+    "input": "af-gl",
+    "codes": [
+      "6001.01",
+      "6001.02"
+    ],
+    "periodEnd": "2025-12-31",
+    "sha256": "ed3ff7384bb1dc6801ba86ea5e5fb7caf18306e6756b3ec374fa2308d2dc0e06"
+  },
+  "expected": {
+    "values": {
+      "6001.01": -8340,
+      "6001.02": -3307.8
+    },
+    "stats": {
+      "records": 24,
+      "closingSkipped": 0,
+      "periodChecked": 24
+    }
+  },
+  "provenance": {
+    "upstream": "Luciusl66/audit-flow",
+    "version": "1aca8c02f5634d2f691de9baf37d85b1b61bf7b7",
+    "license": "MIT",
+    "files": {
+      "audit-flow/audit-flow-main/data/mock/mock_gl.csv": "a96ee0a88f330f745fdfe0ee31e8ac97a14e2965cb1953d44c634159db6d1c8f",
+      "audit-flow/audit-flow-main/data/mock/mock_tb.xlsx": "23b30d20c727c16d732e03ab31e57301381890036880e713c3e15231d404d25d"
+    }
+  }
+}

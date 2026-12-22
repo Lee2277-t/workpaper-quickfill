@@ -1,0 +1,1054 @@
+{
+  "schemaVersion": 1,
+  "description": "SHA-256 provenance map for working copies created by quickfill.py repair-quotes from registered 2024 templates.",
+  "count": 101,
+  "totalRepairedFormulas": 137,
+  "aliases": {
+    "612d665929b40464a4b5b1f953d5030444b58f41ff445329c0e0a9d8a03e55df": {
+      "originalSha256": "40514c3e6e3bd018022c176e7a11d09a9a1426738592cc50ba8d9f1411c730cc",
+      "originalTemplateId": "40514c3e6e3b",
+      "code": "EA",
+      "name": "EA 货币资金（新准则）.xlsx",
+      "repairedFormulaCount": 3,
+      "repairedLocations": [
+        "其他货币资金细节测试样本量确定及结果评估!E30",
+        "现金细节性测试样本量确定及结果评估底稿!E30",
+        "银行存款细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "1781fd479a4fbc2e1d0356ce2c099d917686934ca858189103099d99575509e0": {
+      "originalSha256": "9516606c7898a577eb4f85b217309b9b46636336a602c0c037731b981b9c549a",
+      "originalTemplateId": "9516606c7898",
+      "code": "EA",
+      "name": "EA 货币资金（旧准则）.xlsx",
+      "repairedFormulaCount": 3,
+      "repairedLocations": [
+        "其他货币资金细节测试样本量确定及结果评估!E30",
+        "现金细节性测试样本量确定及结果评估底稿!E30",
+        "银行存款细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "980fe185c8f71d8c9c9d2dd3ff73315819d7ff8d01143af32eb16e6acf01e544": {
+      "originalSha256": "31ad68ad21143bf4908b8d2de37a5fc824591f4d2ca5b3b8b0d5b0a5e020e1a7",
+      "originalTemplateId": "31ad68ad2114",
+      "code": "EB",
+      "name": "EB 交易性金融资产（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "dfa1effa499f1fa6d1b2536822567f77ec1506ee5007a7e818dfd6c616e38238": {
+      "originalSha256": "8d89a0fc3bd396fd7e40a9c5c584acbd619b5396dfde824d19d209af7b5a37e1",
+      "originalTemplateId": "8d89a0fc3bd3",
+      "code": "EB",
+      "name": "EB 交易性金融资产（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "53a5d8f281c505f5fc30c9e6f9bc1e0b00053d90e8a5455c09571fad9390bc3a": {
+      "originalSha256": "a5b0685100870240603db44c4135567575dcb0958ddc7d4df7db95959a6d3f76",
+      "originalTemplateId": "a5b068510087",
+      "code": "EC",
+      "name": "EC 应收票据（新准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "应收票据函证样本量确定!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "9fd2f8706fd12f8c3f030755167f8a5971e582de2f37a5b1dacd1918754d5517": {
+      "originalSha256": "f5cb57a472b7a5cd106377a1ebd11db1d2a7d9b844ffb2bc7c49ee50c99c8203",
+      "originalTemplateId": "f5cb57a472b7",
+      "code": "EC",
+      "name": "EC 应收票据（旧准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "应收票据函证样本量确定!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "f751faae4749aba716f498d2be66b24092e7421632c383b2e9300e912479d4fd": {
+      "originalSha256": "79cb972762db3e5df3a3d647c716159914defd34d57715649a4a8148c12e40e2",
+      "originalTemplateId": "79cb972762db",
+      "code": "ED",
+      "name": "ED 应收账款（新准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "8b11f6dd5660e902021110e5d6e234e3f67efae5fd4d004a59eaa171fb0fd6cf": {
+      "originalSha256": "1e650f5be5cef206afc6b88576ff2c2302e687511d52fe46a9a74bf939c166c1",
+      "originalTemplateId": "1e650f5be5ce",
+      "code": "ED",
+      "name": "ED 应收账款（旧准则).xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "68d1122d79b02919e17af79a28525417cd898aea153e57e89e8fc4684b1f735c": {
+      "originalSha256": "03304666fdf14c902971263a1bce9a4b9f5fb949a8f726c546bf18c9f9f585cc",
+      "originalTemplateId": "03304666fdf1",
+      "code": "EE",
+      "name": "EE 预付款项.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E29",
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "a101f21ecfe1b74c3c9ca592e09ac30bb344459be9b856a88db13ab94f756345": {
+      "originalSha256": "8c30a69e9434dd65f7e67bfd6a09ce060c9c84d7da123eaa75a77aed7fde9cf8",
+      "originalTemplateId": "8c30a69e9434",
+      "code": "EH",
+      "name": "EH 其他应收款（新准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "函证样本量及样本确定过程!E30",
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "73846039d3b12233ddc4b60c45ae1bc25db0cee80eb5d90374157577e95d4cdd": {
+      "originalSha256": "c3cc681eba0038a478405f2eb6931ce88435a19612dc1a36c371a14ff985094a",
+      "originalTemplateId": "c3cc681eba00",
+      "code": "EH",
+      "name": "EH 其他应收款（旧准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "函证样本量及样本确定过程!E30",
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "f85c307ec56acbabe8e67a95198483717dcd439a963e5f1e6b735b2738956bac": {
+      "originalSha256": "4792c8830f3fb51bdabe755b47a6c08ad866a80e7ae158d7af0ec1d5b7843560",
+      "originalTemplateId": "4792c8830f3f",
+      "code": "EI2",
+      "name": "EI2 原材料.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "18b0ecb7e17c18a567ac1d6f8c8dc27fda4a876a282e126c8e7446d7f9b97515": {
+      "originalSha256": "7ff5d838416f8900b102c1ba554783b5add7299f77a7387cb76e653959b38b6b",
+      "originalTemplateId": "7ff5d838416f",
+      "code": "EI3",
+      "name": "EI3 生产成本.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E31"
+      ]
+    },
+    "7bb16d55629a855625b28b27f0bf708a88c89b8935286fe0b3ced4da56c91f92": {
+      "originalSha256": "0dcd438dda1ded9de773bdd1c63ece4aa46b0c6e1202e08745b00a76430d148c",
+      "originalTemplateId": "0dcd438dda1d",
+      "code": "EI4",
+      "name": "EI4 库存商品.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "b478022a119124bb496de67f1a151308121eff1d06ccf691c7986710994e80cb": {
+      "originalSha256": "cc48a98be49d0bdc63b8d57558631b03f1b9c3ce0ffc2dd751f838689f2ec03e",
+      "originalTemplateId": "cc48a98be49d",
+      "code": "EI5",
+      "name": "EI5 周转材料.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "f11deb817c7aa552135eefcf1956806c434219773ccbe5762fd46207d2fe861b": {
+      "originalSha256": "d0b135cf288a83f7bdc7d023677e24b8dcf80f2a60d4cf12512eaf7259b1ea8a",
+      "originalTemplateId": "d0b135cf288a",
+      "code": "EI6",
+      "name": "EI6 发出商品.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发出商品函证样本量确定!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "9155bb7a054bf8927bb41b2fa41d709b39e58eae021216f1f01bf77266a54c27": {
+      "originalSha256": "8d3382e486c89d717f2379f9b2bcfd70001210ddf784f5e8a393b0b7d5071f30",
+      "originalTemplateId": "8d3382e486c8",
+      "code": "EI7",
+      "name": "EI7 委托加工物资.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "委托加工物资函证样本量确定!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "cb1c5a021036d1751803f072a7d81337b1f875edbf9959c4230eb93a3b9715f0": {
+      "originalSha256": "02e64c3f01aa7f8692e960aa52d50cb9c0d9b9fe057ca308a77ccc95c572f98d",
+      "originalTemplateId": "02e64c3f01aa",
+      "code": "EI8",
+      "name": "EI8 合同履约成本（2024年修订）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "639f84a731c1024313bc9d9107324d2ff6234d329fccb24b034ebcadcf6294d4": {
+      "originalSha256": "7c87ddd45a23664974a6e448637fbdc2e717669ada8c0797af660f72c7ccfe36",
+      "originalTemplateId": "7c87ddd45a23",
+      "code": "EK",
+      "name": "EK 其他流动资产（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "5ed2ba7795510ed88924548fab7b5b41bb4e54d84011d878da0a5bc204a99bd1": {
+      "originalSha256": "4ae61aa87b4f8b41f3a4895b253b6fdb46b56b8de037cd45b9dcad95d0af939d",
+      "originalTemplateId": "4ae61aa87b4f",
+      "code": "EK",
+      "name": "EK 其他流动资产（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "979a56aaea0f00348f769dee06ac5787d5d2dac7327b2a85bfece2b7ad761ad0": {
+      "originalSha256": "51ba6094e4e521c4e48e8ea3028bea571b754e919467c1fd62f1f6cded3c3757",
+      "originalTemplateId": "51ba6094e4e5",
+      "code": "EL",
+      "name": "EL 可供出售金融资产（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "415af3888699355b0f63495d33b8f95b85ab20d9208fca60231ca02a5948a310": {
+      "originalSha256": "27af15ed77c870c16173f6456ef9b1bdf4591d86086b945b6b9e9a63fb450a86",
+      "originalTemplateId": "27af15ed77c8",
+      "code": "ELA",
+      "name": "ELA 其他权益工具投资（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "77b0865439b8a78177b0053a9e822beb0127b3ca709766ae672fb8e1c63f6a7a": {
+      "originalSha256": "1808e71cb86405f4d76f3540603b2489ffb76b2856d09c870b19c169b9f7aaa7",
+      "originalTemplateId": "1808e71cb864",
+      "code": "EM",
+      "name": "EM 持有至到期投资（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "270b01460dd7945895523d27925f7d51c5c972e0ee8a3375f3f7d402eb310a0c": {
+      "originalSha256": "9b07779c8e7aaf5fbc41d4ee2a0565ee0271983dc729273ae8e29a12d80e0852",
+      "originalTemplateId": "9b07779c8e7a",
+      "code": "EMA",
+      "name": "EMA 债权投资（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "b54aaf5e0cfbf0c777402fb967a6bf49bb57cf1604839b17cc7b6d52275903e4": {
+      "originalSha256": "3dab0182778d1d79641c53d5e8205a5b695d76034985e37c9c1f42bc6239f0dd",
+      "originalTemplateId": "3dab0182778d",
+      "code": "EN",
+      "name": "EN 长期应收款（新准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "函证样本量及样本确定过程!E30",
+        "细节性测试样本量确定及结果评估底稿!E32"
+      ]
+    },
+    "866555f1e7bb183def36e82f25f483569a7fe0084dbc5c10da77039328f50437": {
+      "originalSha256": "f5cb5222aff998b2335923ac1e092bbca2520237fab8f55ce82d4d45461aa20c",
+      "originalTemplateId": "f5cb5222aff9",
+      "code": "EN",
+      "name": "EN. 长期应收款（旧准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "函证样本量及样本确定过程!E30",
+        "细节性测试样本量确定及结果评估底稿!E32"
+      ]
+    },
+    "823e80da128ce1755a8301510fa5f530b315b840532831eb38937c55db789aae": {
+      "originalSha256": "339eed64b927da0d8c33c0ffcbef104916d523b5317be9c042db8ad80b807725",
+      "originalTemplateId": "339eed64b927",
+      "code": "EO",
+      "name": "EO 长期股权投资.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E29",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "bbdb917c97af00cf554f1af6966b39d9b45b1cf4df67230b4fab12e1df24175c": {
+      "originalSha256": "276dde1e8e927f401d874e42c5169463c5909e33c4b138037a34b9ca38e523ac",
+      "originalTemplateId": "276dde1e8e92",
+      "code": "EP",
+      "name": "EP 投资性房地产.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "12d6d65c52e27f883eb6d8f18f45a8fe2569b298d38f9f10a9cecffbe68b9cf3": {
+      "originalSha256": "139c45f0ee7ab0f1be022b871ddde1fc36fdd6b23ce1794314c4cd499fa28964",
+      "originalTemplateId": "139c45f0ee7a",
+      "code": "EQ",
+      "name": "EQ 固定资产.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "固定资产减少细节性测试样本量确定及结果评估底稿!E29",
+        "固定资产增加细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "a44b27c728b078799f085f07028140ef18d0c03f924fff865f91e389cfd19870": {
+      "originalSha256": "1c9dcf197ad563aa615b885ffa331255449ca9b53cb30a6b3cfca963aa1ede9f",
+      "originalTemplateId": "1c9dcf197ad5",
+      "code": "ER",
+      "name": "ER 在建工程（2024修订）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "在建工程减少细节性测试样本量确定及结果评估底稿!E30",
+        "在建工程增加细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "b69fb1bed9ac8efe84c0c3b7964aa7e53a90e8d918c02af993e2df8aedb0d2aa": {
+      "originalSha256": "070cdf3a37663fd87e03ac55eb976a5ef06b217c7ba0619bd25538771248473a",
+      "originalTemplateId": "070cdf3a3766",
+      "code": "ES",
+      "name": "ES 工程物资.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "62580ab0d3d727fd436b7ca1c523e2157cb51fd77d2e01ed0bae3e79a835e378": {
+      "originalSha256": "e3d5a1b9146bf5f7263a469af3575456ebfb26bb6ff43cf6d4611ab845ee75c1",
+      "originalTemplateId": "e3d5a1b9146b",
+      "code": "EU",
+      "name": "EU 生产性生物资产.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "abb2c2e64e81bff6e186caf6eac1fa466170bcc0f8a4c88e88bbbc6c0de025a8": {
+      "originalSha256": "883f849759a7080e76f309014a8950b47d729f2cb17b6109486fc559f09a68c6",
+      "originalTemplateId": "883f849759a7",
+      "code": "EV",
+      "name": "EV 油气资产.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "d8c40b952b0240ad0dcd0389951b7595030a596985ab88afaeeb64f68d6da260": {
+      "originalSha256": "a0e2cba6cc28617ec67d1ca58ce9cf14e7d01fcc6650b7d60f651c985452f0d8",
+      "originalTemplateId": "a0e2cba6cc28",
+      "code": "EW",
+      "name": "EW 无形资产.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "0a9f1237696bdf273e87b1766dc1dd220ec8e2cbba73c45bd26e5e58f9e4eac9": {
+      "originalSha256": "6d2e6e3ea4c3b49e245f1922bd0b3bb9394797c7dd191b188b522fd00dfec40c",
+      "originalTemplateId": "6d2e6e3ea4c3",
+      "code": "EX",
+      "name": "EX 开发支出.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "eaac51f87d5575b9eca7c4f4c74cfd79000b7d138ac5d9beb73c2d1fbb3fb285": {
+      "originalSha256": "96ae048c8286868f5024b00fb4feaa4ec2e470599d8ef173db07963ec1e40ba3",
+      "originalTemplateId": "96ae048c8286",
+      "code": "EZ",
+      "name": "EZ 长期待摊费用.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "44a6516af702bde768837eff873002715d327e52ccd2acfa7838884051b55e33": {
+      "originalSha256": "49e66968872f0af2981f734c39dbdd877573d31918b396bcdc476dd8cc4a8634",
+      "originalTemplateId": "49e66968872f",
+      "code": "FA",
+      "name": "FA 短期借款.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "8c3c622f69dce1b70bd754cb37daa69023b3c9798026ac1125cb339b3fa79817": {
+      "originalSha256": "c98f356055503f954ff8820fecb76ceda3bbf069ad15215b9a4d83fd6ad1fee4",
+      "originalTemplateId": "c98f35605550",
+      "code": "FB",
+      "name": "FB 交易性金融负债（新准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "3da3d45612ba096e63de00962634c0ac4f0bb753b3cc554eccdb4dbf7f560577": {
+      "originalSha256": "2d9449e12ad88eb0a0ff945900c36f0fdc3ee2643b6c94ffc033de647960e1f1",
+      "originalTemplateId": "2d9449e12ad8",
+      "code": "FB",
+      "name": "FB 以公允价值计量且其变动计入当期损益的金融负债（旧准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "a1676f84e59e33dc5851581301af185b3ed69a3e0e55f8f3fc5b94b10b0f8602": {
+      "originalSha256": "43f4d386b27adfc0d2912014c435f36c4910db1ef63586625b5251b5d0ce561f",
+      "originalTemplateId": "43f4d386b27a",
+      "code": "FC",
+      "name": "FC 应付票据.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿 !E30"
+      ]
+    },
+    "119f35f91ea5ee78b39e8122cf81c5cb6646eabb5a82d46fa4efaef509b143eb": {
+      "originalSha256": "a96b63bb81882818bb5dc55f72dd7303a54a95e13930d50d0ec7bc8a4aa404fe",
+      "originalTemplateId": "a96b63bb8188",
+      "code": "FD",
+      "name": "FD 应付账款.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "d79424ccbec1f535fbdda1ff218ebf6eb5d8d62825642528608da900e355a2e6": {
+      "originalSha256": "fa46c128600f275cb9e7e762bee0f2ae17188609222661436960bf2a558b18d7",
+      "originalTemplateId": "fa46c128600f",
+      "code": "FE",
+      "name": "FE 预收款项（新准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿 !E30"
+      ]
+    },
+    "2ea8145744d44286a3097ec219b779dafa31a19057389e671101d7d5be0bf295": {
+      "originalSha256": "5798edc011324e9d48ee0f8fcd9df4954653add150fab93e22d2598bc61f3f6f",
+      "originalTemplateId": "5798edc01132",
+      "code": "FE",
+      "name": "FE. 预收款项（旧准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿 !E30"
+      ]
+    },
+    "c8ef5019ac4830e722210d96ee3a83dfe0e02839415b4ce7d59684fd63ba4bb5": {
+      "originalSha256": "7403ec2c815d3c8ed48339dbce8c47f3420fdb543c1d05178bfcfe38b43fbcc8",
+      "originalTemplateId": "7403ec2c815d",
+      "code": "FF",
+      "name": "FF 应付职工薪酬.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "02d9d81083d52fad33b1dedc1dc311d3e20f985d14992e9135418e70b984a510": {
+      "originalSha256": "fa1abc6e5805c60c18a4ea1ba130b9f6c06735973ef09f6bed1fcade606ca5d8",
+      "originalTemplateId": "fa1abc6e5805",
+      "code": "FG",
+      "name": "FG 应交税费.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿 !E30"
+      ]
+    },
+    "156d3f4e251991d50ea056b9aff1a9575613b12910f49a680d222092be06cc81": {
+      "originalSha256": "a850c642b3c18ff7b10243d9d7101144ee3b0cd3f8f207c45bf46456b81f3560",
+      "originalTemplateId": "a850c642b3c1",
+      "code": "FH",
+      "name": "FH 应付利息.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "819af002e7106e2d50f38ce63334e7925752b4331ed798b69c941ad1f1dc89c3": {
+      "originalSha256": "63fe77812b55206de0f262430fdc5813b0ae41ebfac924dcfb7b0133a3d3a77a",
+      "originalTemplateId": "63fe77812b55",
+      "code": "FJ",
+      "name": "FJ 其他应付款.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "29d35921df8aa4a446c4fecb7790c414241ccb935ad3b2d6c0d7af4e2ed746b3": {
+      "originalSha256": "39d3dd60d943f16d4f9568b6204c10ad54bf42e8a5966bbafe34d4f2cd19ecac",
+      "originalTemplateId": "39d3dd60d943",
+      "code": "FL",
+      "name": "FL 其他流动负债.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "a61f684d704726d6920affb0d5543df5492324e7a6977069f40bb4ea338fa22b": {
+      "originalSha256": "3f22e31b408ba572ef9c0f6a6f312677a7c907c08b7bba1b373437eed5125be1",
+      "originalTemplateId": "3f22e31b408b",
+      "code": "FM",
+      "name": "FM 长期借款.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "f4416314a5680714493d8dd66f8a9d6c501d4f99b8e79beadf178448e8ff78f6": {
+      "originalSha256": "5272710a8d188984302d205e3673a84654a0f2345753af142acc679a0418e305",
+      "originalTemplateId": "5272710a8d18",
+      "code": "FN",
+      "name": "FN 应付债券.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "aab8650566bf3eeeb82366279e8c2614890d3fdd64ac48c66fba56c05b3c486a": {
+      "originalSha256": "a9ae77db0246610feea4096df9c6a8955688b750b5f77f5c3d986ea5f0161e8e",
+      "originalTemplateId": "a9ae77db0246",
+      "code": "FO",
+      "name": "FO 长期应付款.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "d41efbf1d3f5aa6304e683ba3103df97bd1b7e138e10b406091ada24544af7a9": {
+      "originalSha256": "1f06dc8a3a1c666cc3b4830b71040d772beee220a906bdbcc68f57cc8633a332",
+      "originalTemplateId": "1f06dc8a3a1c",
+      "code": "FP",
+      "name": "FP 专项应付款.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿 !E30"
+      ]
+    },
+    "31ba987491252d1570a6952a7186876171c45eece1af3b1ffe097b7de7455fdb": {
+      "originalSha256": "e2245e6a82398218c9fa58e93008d6e64847871f2041718c04d5e42fe8cc091e",
+      "originalTemplateId": "e2245e6a8239",
+      "code": "FQ",
+      "name": "FQ 预计负债.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "d863569d725060a6e14102875dccfd02d0f61feb33c21d9aaa37e2db09eb083c": {
+      "originalSha256": "abb67dc9732950d924f1048569996a3b5db579ca609ed2bf9c8fd3c7b1d6b7a3",
+      "originalTemplateId": "abb67dc97329",
+      "code": "FS",
+      "name": "FS 其他非流动负债.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "9ee44333bf544bebbdd94095be079f62cfb39c1e47f1a0f2d6840884ab647f08": {
+      "originalSha256": "c5d147cf7e99e35e5c60d00da211f3bd4b8d1b451c518c5c711700e9d6f613af",
+      "originalTemplateId": "c5d147cf7e99",
+      "code": "FT",
+      "name": "FT 递延收益（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E32"
+      ]
+    },
+    "174cebc0568312540098db0df0597b9344ceae8033f55ae7a8f1d163be7732ce": {
+      "originalSha256": "e7818a49c3e96ee9a541c6fe781fc2f0832c6beabe0a3690db75baf7cbe61319",
+      "originalTemplateId": "e7818a49c3e9",
+      "code": "FT",
+      "name": "FT 递延收益（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E32"
+      ]
+    },
+    "b35a70f66e7bbf85e69f6d244c3e3f42c1c271a9e79b1b9e72c1fd691be69513": {
+      "originalSha256": "27e72dd6dbdd3fab4e2190f0bf1eeea853e9afbc1d3bf04eb8d69db46f239adc",
+      "originalTemplateId": "27e72dd6dbdd",
+      "code": "FU",
+      "name": "FU 持有待售负债.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿 !E30"
+      ]
+    },
+    "a630c290f3b5f235967b9166b87b40810742825e71450019e945fe1267c03fca": {
+      "originalSha256": "916b1949e8573ad1798803b147f54e8d2ab95d7d8697fcd1591c87bd554fe463",
+      "originalTemplateId": "916b1949e857",
+      "code": "FV",
+      "name": "FV 长期应付职工薪酬.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "df013ba4b20712ddce47930356b24ab13b1adbd919a71185f9998cee882809dd": {
+      "originalSha256": "3f5f9676729f854f7e77f69914b24ad24123efb0bd68a025335725921504b7e5",
+      "originalTemplateId": "3f5f9676729f",
+      "code": "FW",
+      "name": "FW 衍生金融负债（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "5d705fa39e228caa0a3eeb8094d8bf7488918bc5cde2ab1f8a800f59386d71fd": {
+      "originalSha256": "548eca9746b6e3cd27ac5856da5d1a36c5bae2bd58dd2ad10894d9b878598fcd",
+      "originalTemplateId": "548eca9746b6",
+      "code": "FW",
+      "name": "FW 衍生金融负债（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "28609af27a670deb541f6e5faa4bda39cfb37969badee6fcae13785d2a8adb4e": {
+      "originalSha256": "2c4ce1df20b2d35eab78076bc56ae38f7a2126442f48bf9b964c1439fa80ef75",
+      "originalTemplateId": "2c4ce1df20b2",
+      "code": "FX",
+      "name": "FX 合同负债（新准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿 !E32"
+      ]
+    },
+    "122bb74e06df23fd1e47646bf2a43fd3450028df646e86529f802ce88a929659": {
+      "originalSha256": "50c5db04f11d05727671cb64860f727f046087d8316c47071536bbf6923f5d2c",
+      "originalTemplateId": "50c5db04f11d",
+      "code": "FY",
+      "name": "FY 租赁负债.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "函证样本量及样本确定过程!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "3031d8cb30f308da3c1a46a3549c8436fc58435a7da745d255fca4aaec840426": {
+      "originalSha256": "995ad4bed006f6a9f4f8c04e9585ae2403d1074aa4ec2118bc79d8a152db802c",
+      "originalTemplateId": "995ad4bed006",
+      "code": "GA",
+      "name": "GA 实收资本.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "a7d32de2848551ec2bfb8c7bf02d385aebf2bf33a7798829d1bfe42c0fce82ba": {
+      "originalSha256": "d8b57847ee8a94d418dc7c10978e64650a24b008c94a6828f1fb143a0db98d9d",
+      "originalTemplateId": "d8b57847ee8a",
+      "code": "GB",
+      "name": "GB 资本公积.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "0c3e1ddcc2ca703679bcbefde2b155b1fd7c06364ef568eb8ba866b042d1545b": {
+      "originalSha256": "8fdc4563c1a3ae8f034698b0374c454792282accdb659d3271c3063dbf1e4fac",
+      "originalTemplateId": "8fdc4563c1a3",
+      "code": "GC",
+      "name": "GC 库存股.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "d6fa0ffefe92d7393bb02a0b527949898a7ffc4e86f1c20ea7033a9dcba30a57": {
+      "originalSha256": "e6296d7e3757b02fb4a57b5811f2ade27b861a24bcf16c5560b8fbfa4af7b2ed",
+      "originalTemplateId": "e6296d7e3757",
+      "code": "GD",
+      "name": "GD 盈余公积.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "0dbb0f17ef63f9988c21ef21d43c3bef2f5d802b00f1176e2f4f44cf340116cf": {
+      "originalSha256": "4b4700b510d319fef3c66a742081f27152eb42e15d5fa53049f1a10d252103f0",
+      "originalTemplateId": "4b4700b510d3",
+      "code": "GE",
+      "name": "GE 专项储备.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "2dac78fd4c055ccbe3b520111fd79fa7b80ba20723e87b3f6bc68efbef359d1e": {
+      "originalSha256": "94429f2a89746ac324737a73a47047d3278fbac3e4316cbb0769c8593e1abdf6",
+      "originalTemplateId": "94429f2a8974",
+      "code": "GF",
+      "name": "GF 未分配利润.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "893e8fda3e8b4dd853a9bc8dcb3119ab2cc0123d1df4da809f6cbeb839edba94": {
+      "originalSha256": "03469374790911fad899a821e9f3da36142061dab57f4b88a61fc27e0a42a7a9",
+      "originalTemplateId": "034693747909",
+      "code": "GG",
+      "name": "GG 其他综合收益（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "fb8595a43899bdcfabc4a2d936a9f630086b74114c61308ef8b22dd0a0b29e0b": {
+      "originalSha256": "66e8abb26979e6d3f80a1be3d3cd5ee71f24efc255747096ba7ded33b6d14e9a",
+      "originalTemplateId": "66e8abb26979",
+      "code": "GG",
+      "name": "GG 其他综合收益（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "11aed99200d7bca9557de0b69ab4cc55fb6614894f9026993c2017c1fe4c4718": {
+      "originalSha256": "777d713e63bb916f13f3e3147ed0f560396df9d2943b755501d3b3062a5cb952",
+      "originalTemplateId": "777d713e63bb",
+      "code": "GH",
+      "name": "GH 其他权益工具.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "e99010fc0c7a9877b91a6c23abd691cf2470e6cf3cc30f37e2a7147edeb0fedd": {
+      "originalSha256": "28a03239fb1a049f51e7ebbb633c84e64dad068b4ff74b0cc5b97afdb5a6ed36",
+      "originalTemplateId": "28a03239fb1a",
+      "code": "HA",
+      "name": "HA 营业收入-一般企业（新准则）（2024修订）.xlsx",
+      "repairedFormulaCount": 3,
+      "repairedLocations": [
+        "主营业务收入细节性测试样本量确定及结果评估底稿!E30",
+        "其他业务收入细节性测试样本量确定及结果评估底稿!E30",
+        "发函样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "b99f959d260d5afe62b0337e11080d23f076d3e280bcd72fc56e460a5d34def4": {
+      "originalSha256": "a1638bbc39e3d2cc102012f58afc6b8af69e150f8890c6d9ae30422200520626",
+      "originalTemplateId": "a1638bbc39e3",
+      "code": "HA",
+      "name": "HA 营业收入-一般企业（旧准则）.xlsx",
+      "repairedFormulaCount": 3,
+      "repairedLocations": [
+        "主营业务收入细节性测试样本量确定及结果评估底稿!E30",
+        "其他业务收入细节性测试样本量确定及结果评估底稿!E30",
+        "发函样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "b3b97ef0f843b9e476b76f102fc0b65e7916c84e42036dd1655e5dd394101f2b": {
+      "originalSha256": "3dbb84d623acc4a524671c82666f7fa5b88e3bc4210ef2ea2890cdac2b9649ae",
+      "originalTemplateId": "3dbb84d623ac",
+      "code": "HB",
+      "name": "HB 营业成本.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "主营业务成本细节性测试样本量确定及结果评估!E30",
+        "其他业务成本细节性测试样本量确定及结果评估!E30"
+      ]
+    },
+    "f6df2ca6ca520db3fa77579e1f8e2806eebdad0c9d9d92ae34d3f7eb638e82db": {
+      "originalSha256": "aa4475b510fcd85f9d7370e92c1a045013e03de3fb16108de4e732ebc0f2e759",
+      "originalTemplateId": "aa4475b510fc",
+      "code": "HD",
+      "name": "HD 销售费用.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "be5cd94af2745e239bd86bd67baf8cd0cefb50fcb8097fda90671a960e29b8f0": {
+      "originalSha256": "aeaf6a00380c2174959722bc589ea94db406f23679a311fcfb080af0078a381c",
+      "originalTemplateId": "aeaf6a00380c",
+      "code": "HE",
+      "name": "HE 管理费用.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "293641a4edada3935788d302f6ec01e1f085ccf257913073c0e4b467e5ffd561": {
+      "originalSha256": "da9a026b2b015405294be693c346a28b7873405675d47618f9acac8ddab9358c",
+      "originalTemplateId": "da9a026b2b01",
+      "code": "HF",
+      "name": "HF 财务费用.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "387ae525c73518ec2df7ed5c1c237c6b80e98ad3eca06d040070eb6447585593": {
+      "originalSha256": "440d1ebfb55f02d790fecc4639917ef9faa53f64e0c921d6e7a1ce7f8bdb739c",
+      "originalTemplateId": "440d1ebfb55f",
+      "code": "HG",
+      "name": "HG 资产减值损失（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "c651b6cb96fa73638be5f8fd231a3c4ee541ff917812b02cffee4d4ebe37ca73": {
+      "originalSha256": "6fe1d19b476b0732c75b892beece5a31442fc24799db3e8274adf0dd6bd9dab8",
+      "originalTemplateId": "6fe1d19b476b",
+      "code": "HG",
+      "name": "HG 资产减值损失（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "32e17e2b11e3036f4c21c6d75b416fa8a48ae296cb58402ce0bbcbdce385c256": {
+      "originalSha256": "3fd5e3418f86c540ee71514331c1094412e2eef6c7d143670e35c723b9a6cb57",
+      "originalTemplateId": "3fd5e3418f86",
+      "code": "HH",
+      "name": "HH 公允价值变动收益（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "30d20f510443b22700f77852699e11f029f29de830539c8665ec957e22bf93fd": {
+      "originalSha256": "c5f1900ede4e2d8167228d3cb436d93ce0e17561e928b71edaa57c1a0885321b",
+      "originalTemplateId": "c5f1900ede4e",
+      "code": "HH",
+      "name": "HH 公允价值变动收益（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "f38e1006c6e7952d4514d3f259806771e5cc490d8cf9b7dfda8ae83154a348db": {
+      "originalSha256": "9769a3f7c95abdc91e3548efbab235b2e0c3a093bbcd1630aa1f2568d6274e92",
+      "originalTemplateId": "9769a3f7c95a",
+      "code": "HJ",
+      "name": "HJ 营业外收入.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "08ba2ea9f395513d481ad81b5413e0f32c2f6d3d1e45da011f2c620f93dcd2a3": {
+      "originalSha256": "f9eb8342c4f8ad480b6aaf801a0dc9971d1a85f0d27c2bb48bf33efc00d53fe5",
+      "originalTemplateId": "f9eb8342c4f8",
+      "code": "HK",
+      "name": "HK 营业外支出.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "bc111e492c14a892652b7dbe65405f9ee12236fbf27a18422e90fd1c2c763ae7": {
+      "originalSha256": "70f598c364d3a4bedc84bb8b11446a00a75bc11461e662de4ee03c3480f34171",
+      "originalTemplateId": "70f598c364d3",
+      "code": "HL",
+      "name": "HL 所得税费用.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "6bd19128757d8d672683d16800265c62f97044e1a34bb479908b778d88d3ec2e": {
+      "originalSha256": "17879f56fc00f1dd40f1f6b6f35a059d06b38373970ed7bdeb51780fa177e746",
+      "originalTemplateId": "17879f56fc00",
+      "code": "HM",
+      "name": "HM 其他收益.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "6e2d9f2271627bc573c51d4f611ecc04370b5788a5a20095df182e1feac2dacf": {
+      "originalSha256": "78ead2cab1d610c209674b628bbb87b212d8f9ac368b699eea2e949242d5b441",
+      "originalTemplateId": "78ead2cab1d6",
+      "code": "HO",
+      "name": "HO 资产处置收益.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "9b76beb0041ba87941d3fe1fff7aa6acba31fde631953be234b721610d11da1d": {
+      "originalSha256": "2631d9225e9bba1963f35503b867fa58bbfcd5505f3503c722900a24efc98b00",
+      "originalTemplateId": "2631d9225e9b",
+      "code": "HP",
+      "name": "HP 信用减值损失（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "4f856d9c3dfcf00e3b5c9afb8b782ad60b0d1a007c3bf857b1ba1754b94d7cb0": {
+      "originalSha256": "3d7fb6eebbe87d0fdfde63c6f05ca266e0c2ad9de53759404bd59bf86c71056f",
+      "originalTemplateId": "3d7fb6eebbe8",
+      "code": "HQ",
+      "name": "HQ 净敞口套期损益（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "ab7f85a2377a623374f4dffdee4e69634bb9e8e01cfaa98b2e4568816bb78658": {
+      "originalSha256": "c2d24bb5d735af5673158876aaec220f153165783db449faa46f491a1cf105d7",
+      "originalTemplateId": "c2d24bb5d735",
+      "code": "HR",
+      "name": "HR 研发费用.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "f22805a5187156725e792d3e9117e5e1e109b501a2ab2f5e6714db7ce0546771": {
+      "originalSha256": "22794e3975878de847a312d45888a633c66183f3c997d4d0348315bdf48fa58b",
+      "originalTemplateId": "22794e397587",
+      "code": "KB",
+      "name": "KB 其他非流动资产（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "13d7be96c110ba0b5f3caf2ed442bafc6c61cc36fd6c3fe5da278555576f88bf": {
+      "originalSha256": "2286af193685153d2dcd0da0386a592f21cf18c3dc3b3903051e5abcf515577d",
+      "originalTemplateId": "2286af193685",
+      "code": "KB",
+      "name": "KB 其他非流动资产（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "a41e4f9c1d0118429bb4b3bc242ee416511ebf45ab595594467e12252fe61333": {
+      "originalSha256": "eee9287ff98b5a52831b3d16fccd246a8f26ca9498b1b446dcdb2651b21ef4c9",
+      "originalTemplateId": "eee9287ff98b",
+      "code": "KC",
+      "name": "KC 持有待售资产.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "a7e33d5a1e2c70f6190bcd2d59b3c61f719d68ad5d3b759dae0f8c168aeb430e": {
+      "originalSha256": "927e9e225605dbf8a6016c23a5c3d97be20b92e15d3b109c60d0e73bbeb0ac1b",
+      "originalTemplateId": "927e9e225605",
+      "code": "KD",
+      "name": "KD 衍生金融资产（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "c600acb4afc02cd217c0304dac3c72442638132613a27d4f81fd65de5ede3d02": {
+      "originalSha256": "6691931e1937317a18efdb2477d6dca256f4850cb22bc10958e67e1a9b6a780b",
+      "originalTemplateId": "6691931e1937",
+      "code": "KD",
+      "name": "KD 衍生金融资产（旧准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E29"
+      ]
+    },
+    "5b025fd1ad76672888bdd764177ec934a58fe0c5202c59abf45d6be9ae480c80": {
+      "originalSha256": "9d65aa34cd63938760b6befc70a7af44940080b680d3525158cd54046b5cee3c",
+      "originalTemplateId": "9d65aa34cd63",
+      "code": "KE",
+      "name": "KE 合同资产（新准则）.xlsx",
+      "repairedFormulaCount": 2,
+      "repairedLocations": [
+        "发函样本量确定及结果评估底稿!E30",
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "3ba365d68705aab5a628c895d4e1af6cffad14cbbed1b0110d7731f4c37d030b": {
+      "originalSha256": "4d331f1f9b83eee8c69c3062f7905f97193bff663fabd356a532d55c69cf3876",
+      "originalTemplateId": "4d331f1f9b83",
+      "code": "KF",
+      "name": "KF 合同取得成本.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "05823ae7fbf0042fdf0f35e0d60902215709a861d7166ac530959b22a65f469a": {
+      "originalSha256": "6fa132a97e23a9fcb178090fb2dce781e6b30c335b89755aa988f5fc328c45c9",
+      "originalTemplateId": "6fa132a97e23",
+      "code": "KG",
+      "name": "KG 应收退货成本.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "7b642dae3ee86698868b0ddfff52eaeb4979203930658df4bf308d68ecc7b835": {
+      "originalSha256": "9dd5d945c2c0bb9ea9d7360fdb137500065c2fcb0dd06b5839980c02370bf316",
+      "originalTemplateId": "9dd5d945c2c0",
+      "code": "KH",
+      "name": "KH 其他债权投资（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "4822785f065d4f73f94791d345623edcc18c501a616f9cb1d72bf48c585d14e9": {
+      "originalSha256": "a9cb8320bf226b46c595fb9b4b2df3cab7d86fe4a339b3514af8267e1a0d3b0c",
+      "originalTemplateId": "a9cb8320bf22",
+      "code": "KI",
+      "name": "KI 其他非流动金融资产（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "9d11fc70d985165844171b4a3107e68d522f07a2d401daa1a76bd9ceed77e90e": {
+      "originalSha256": "0651fda2f9e5c022a6fac1626a4db90f1ce4fab08334b7e8d3217a7c44e2633a",
+      "originalTemplateId": "0651fda2f9e5",
+      "code": "KJ",
+      "name": "KJ 使用权资产（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    },
+    "58964554768f69b1bc7e43ccf2a97f2ec92871af9f5a65ff5d6e7de8dd4fcdcc": {
+      "originalSha256": "4ea3e49dea8ad9b8514754715a39f3d74cc9c8077dee2caedcb8d68ec9c3ec2e",
+      "originalTemplateId": "4ea3e49dea8a",
+      "code": "KK",
+      "name": "KK 应收款项融资（新准则）.xlsx",
+      "repairedFormulaCount": 1,
+      "repairedLocations": [
+        "细节性测试样本量确定及结果评估底稿!E30"
+      ]
+    }
+  }
+}

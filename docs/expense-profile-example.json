@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "kind": "expense",
+  "subject": "6602",
+  "source": {
+    "prior": "2025序时账.xlsx"
+  },
+  "toc": {
+    "company": "甲公司",
+    "periodEnd": "2026/12/31",
+    "preparer": "编制人",
+    "reviewer": "复核人",
+    "preparedDate": "2026/12/31",
+    "reviewedDate": "2027/01/10"
+  },
+  "overrides": {
+    "6602|法律服务费|": "法律费用"
+  },
+  "verify": {
+    "allowExistingPlaceholders": true,
+    "acceptedExistingErrors": [
+      {
+        "location": "细节性测试样本量确定及结果评估底稿!E30",
+        "errorValue": "#NAME?"
+      }
+    ]
+  }
+}

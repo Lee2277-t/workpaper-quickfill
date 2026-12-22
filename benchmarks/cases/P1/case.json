@@ -1,0 +1,33 @@
+{
+  "id": "P1",
+  "title": "audit-flow 1002",
+  "layers": [
+    "plan",
+    "oracle",
+    "selftest"
+  ],
+  "source": {
+    "kind": "balance",
+    "input": "af-tb",
+    "code": "1002",
+    "name": "银行存款",
+    "sha256": "f2bf9cb7f88bafabb2c13675b194c898b7e17d7ae927212e0d8916f8542b2659"
+  },
+  "expected": {
+    "values": {
+      "opening": 25000,
+      "debit": 3732.8,
+      "credit": 2100,
+      "closing": 26632.8
+    }
+  },
+  "provenance": {
+    "upstream": "Luciusl66/audit-flow",
+    "version": "1aca8c02f5634d2f691de9baf37d85b1b61bf7b7",
+    "license": "MIT",
+    "files": {
+      "audit-flow/audit-flow-main/data/mock/mock_tb.xlsx": "23b30d20c727c16d732e03ab31e57301381890036880e713c3e15231d404d25d",
+      "audit-flow/audit-flow-main/data/mock/mock_gl.csv": "a96ee0a88f330f745fdfe0ee31e8ac97a14e2965cb1953d44c634159db6d1c8f"
+    }
+  }
+}

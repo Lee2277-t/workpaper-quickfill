@@ -1,0 +1,2027 @@
+{
+  "generatedOn": "2026-12-20",
+  "generatedBy": "scripts/external_function_report.py",
+  "scope": "新增错误子集逐格复核；130 个登记科目版本直接调用扫描；模板根目录全部 .xlsx 的直接调用补充扫描",
+  "method": {
+    "templateMatch": "按 subject_layouts.json 的完整 SHA-256 重新计算每个模板文件指纹，只使用唯一匹配的版本。",
+    "newErrors": "workpaper_quickfill/blank_errors.json 按完整指纹匹配后，减去原版工作表 XML 中本身缓存为错误类型（t=\"e\"）的格。",
+    "formulaRead": "通过 workbook.xml 关系定位工作表 XML；共享公式按主格公式平移到跟随格；合并区域非锚点格的公式同样读取；双引号字符串与带引号的工作表名不当作函数调用；表名原样保留。",
+    "classification": "directCall：自身公式调用 _xll.*；possibleUpstream：公式中的单元格/区域静态引用可到达一个自身有已知空白重算错误的 directCall 格；unknownCause：已知新增错误中二者皆非。分类只表示可能性，不证明因果。",
+    "notCovered": "未解析定义名称、INDIRECT/OFFSET 动态引用、外部工作簿链接、图表页/宏表或 VBA 包装调用；未验证加载项加载状态；未安装、启用或执行任何加载项，也未重新运行 Excel 空白副本重算。",
+    "rootScan": "模板根目录递归读取所有非 ~$ 的 .xlsx；登记版本按完整指纹匹配，其他未登记工作簿只做直接调用扫描，没有空白重算证据，不进入新增错误、可能上游分类或验收。函数格数按格去重，同一格调用多个不同函数时会分列统计。"
+  },
+  "rootScan": {
+    "workbookFiles": 213,
+    "registeredTemplateFiles": 130,
+    "unregisteredWorkbookFiles": 83,
+    "filesWithDirectCalls": 24,
+    "directCallCells": 4756,
+    "functionCellCounts": {
+      "_xll.cw_map": 4554,
+      "_xll.cw_clp": 112,
+      "_xll.cw_entdesc": 42,
+      "_xll.cw_act": 21,
+      "_xll.cw_mapdesc": 10,
+      "_xll.cw_lsdesc": 8,
+      "_xll.cw_field": 6,
+      "_xll.cw_sdate_field": 6,
+      "_xll.cw_actdesc": 3
+    },
+    "registered": {
+      "filesWithDirectCalls": 17,
+      "directCallCells": 43
+    },
+    "unregistered": {
+      "filesWithDirectCalls": 7,
+      "directCallCells": 4713,
+      "functionCellCounts": {
+        "_xll.cw_map": 4551,
+        "_xll.cw_clp": 94,
+        "_xll.cw_entdesc": 42,
+        "_xll.cw_act": 18,
+        "_xll.cw_field": 6,
+        "_xll.cw_sdate_field": 6,
+        "_xll.cw_lsdesc": 2
+      },
+      "files": [
+        {
+          "relativePath": "A 业务完成阶段审计工作底稿/AD5-4 合并附注汇总（国企）.xlsx",
+          "name": "AD5-4 合并附注汇总（国企）.xlsx",
+          "directCallCells": 2535,
+          "functionCellCounts": {
+            "_xll.cw_map": 2489,
+            "_xll.cw_entdesc": 21,
+            "_xll.cw_clp": 16,
+            "_xll.cw_act": 9
+          }
+        },
+        {
+          "relativePath": "A 业务完成阶段审计工作底稿/AD5-1 合并附注汇总（上市等公众公司）.xlsx",
+          "name": "AD5-1 合并附注汇总（上市等公众公司）.xlsx",
+          "directCallCells": 2156,
+          "functionCellCounts": {
+            "_xll.cw_map": 2062,
+            "_xll.cw_clp": 64,
+            "_xll.cw_entdesc": 21,
+            "_xll.cw_act": 9
+          }
+        },
+        {
+          "relativePath": "A 业务完成阶段审计工作底稿/AD4-5 内部往来、交易、现金流核对汇总表.xlsx",
+          "name": "AD4-5 内部往来、交易、现金流核对汇总表.xlsx",
+          "directCallCells": 17,
+          "functionCellCounts": {
+            "_xll.cw_clp": 11,
+            "_xll.cw_field": 6,
+            "_xll.cw_sdate_field": 6
+          }
+        },
+        {
+          "relativePath": "A 业务完成阶段审计工作底稿/AE 个别财务报表试算平衡表及审定报表分析(上市等公众公司）.xlsx",
+          "name": "AE 个别财务报表试算平衡表及审定报表分析(上市等公众公司）.xlsx",
+          "directCallCells": 2,
+          "functionCellCounts": {
+            "_xll.cw_clp": 2
+          }
+        },
+        {
+          "relativePath": "A 业务完成阶段审计工作底稿/AC2. 重大事项概要程序表.xlsx",
+          "name": "AC2. 重大事项概要程序表.xlsx",
+          "directCallCells": 1,
+          "functionCellCounts": {
+            "_xll.cw_lsdesc": 1
+          }
+        },
+        {
+          "relativePath": "A 业务完成阶段审计工作底稿/AC7 与管理层沟通程序表.xlsx",
+          "name": "AC7 与管理层沟通程序表.xlsx",
+          "directCallCells": 1,
+          "functionCellCounts": {
+            "_xll.cw_lsdesc": 1
+          }
+        },
+        {
+          "relativePath": "A 业务完成阶段审计工作底稿/AD7-10 组成部分审计报表分析及附注（上市等公众公司）.xlsx",
+          "name": "AD7-10 组成部分审计报表分析及附注（上市等公众公司）.xlsx",
+          "directCallCells": 1,
+          "functionCellCounts": {
+            "_xll.cw_clp": 1
+          }
+        }
+      ]
+    }
+  },
+  "summary": {
+    "catalogVersions": 130,
+    "templatesRead": 130,
+    "directCallVersions": 17,
+    "directCallCells": 43,
+    "directCallFunctionCellCounts": {
+      "_xll.cw_clp": 18,
+      "_xll.cw_mapdesc": 10,
+      "_xll.cw_lsdesc": 6,
+      "_xll.cw_act": 3,
+      "_xll.cw_actdesc": 3,
+      "_xll.cw_map": 3
+    },
+    "directCallCellsInNewErrors": 43,
+    "newErrorVersions": 17,
+    "newErrorCells": 85,
+    "newErrorTypes": {
+      "#NAME?": 80,
+      "#N/A": 5
+    },
+    "newErrorClassification": {
+      "directCall": 43,
+      "possibleUpstream": 42,
+      "unknownCause": 0
+    },
+    "allKnownErrors": {
+      "versions": 114,
+      "cells": 1174,
+      "classification": {
+        "directCall": 43,
+        "possibleUpstream": 42,
+        "unknownCause": 1089
+      }
+    }
+  },
+  "versions": [
+    {
+      "templateId": "f5cb57a472b7",
+      "sha256": "f5cb57a472b7a5cd106377a1ebd11db1d2a7d9b844ffb2bc7c49ee50c99c8203",
+      "code": "EC",
+      "name": "EC 应收票据（旧准则）.xlsx",
+      "newErrorCount": 11,
+      "newErrorTypes": {
+        "#NAME?": 11
+      },
+      "classificationCounts": {
+        "directCall": 3,
+        "possibleUpstream": 8,
+        "unknownCause": 0
+      },
+      "directCallCount": 3,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_map": 2,
+        "_xll.cw_clp": 1
+      },
+      "calls": [
+        {
+          "sheet": "坏账准备会计估计检查",
+          "cell": "F26",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "坏账准备计算表",
+          "cell": "B46",
+          "functions": [
+            "_xll.cw_map"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "坏账准备计算表",
+          "cell": "G51",
+          "functions": [
+            "_xll.cw_map"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "坏账准备会计估计检查",
+          "cell": "C26",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "坏账准备会计估计检查",
+              "cell": "F26"
+            }
+          ]
+        },
+        {
+          "sheet": "坏账准备会计估计检查",
+          "cell": "D26",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "坏账准备会计估计检查",
+              "cell": "F26"
+            }
+          ]
+        },
+        {
+          "sheet": "坏账准备会计估计检查",
+          "cell": "E26",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "坏账准备会计估计检查",
+              "cell": "F26"
+            }
+          ]
+        },
+        {
+          "sheet": "坏账准备会计估计检查",
+          "cell": "F26",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "坏账准备会计估计检查",
+          "cell": "C39",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "坏账准备会计估计检查",
+              "cell": "F26"
+            }
+          ]
+        },
+        {
+          "sheet": "坏账准备会计估计检查",
+          "cell": "D39",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "坏账准备会计估计检查",
+              "cell": "F26"
+            }
+          ]
+        },
+        {
+          "sheet": "坏账准备会计估计检查",
+          "cell": "E39",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "坏账准备会计估计检查",
+              "cell": "F26"
+            }
+          ]
+        },
+        {
+          "sheet": "坏账准备计算表",
+          "cell": "B46",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_map"
+          ]
+        },
+        {
+          "sheet": "坏账准备计算表",
+          "cell": "B47",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "坏账准备计算表",
+              "cell": "B46"
+            }
+          ]
+        },
+        {
+          "sheet": "坏账准备计算表",
+          "cell": "G51",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_map"
+          ]
+        },
+        {
+          "sheet": "坏账准备计算表",
+          "cell": "H51",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "坏账准备计算表",
+              "cell": "G51"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "03304666fdf1",
+      "sha256": "03304666fdf14c902971263a1bce9a4b9f5fb949a8f726c546bf18c9f9f585cc",
+      "code": "EE",
+      "name": "EE 预付款项.xlsx",
+      "newErrorCount": 2,
+      "newErrorTypes": {
+        "#NAME?": 2
+      },
+      "classificationCounts": {
+        "directCall": 2,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 2,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_lsdesc": 2
+      },
+      "calls": [
+        {
+          "sheet": "发函情况表",
+          "cell": "A1",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "细节性测试样本量确定及结果评估底稿",
+          "cell": "A1",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "发函情况表",
+          "cell": "A1",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ]
+        },
+        {
+          "sheet": "细节性测试样本量确定及结果评估底稿",
+          "cell": "A1",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "f5cb5222aff9",
+      "sha256": "f5cb5222aff998b2335923ac1e092bbca2520237fab8f55ce82d4d45461aa20c",
+      "code": "EN",
+      "name": "EN. 长期应收款（旧准则）.xlsx",
+      "newErrorCount": 1,
+      "newErrorTypes": {
+        "#NAME?": 1
+      },
+      "classificationCounts": {
+        "directCall": 1,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 1,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_clp": 1
+      },
+      "calls": [
+        {
+          "sheet": "披露5",
+          "cell": "A1",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "披露5",
+          "cell": "A1",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "e3d5a1b9146b",
+      "sha256": "e3d5a1b9146bf5f7263a469af3575456ebfb26bb6ff43cf6d4611ab845ee75c1",
+      "code": "EU",
+      "name": "EU 生产性生物资产.xlsx",
+      "newErrorCount": 1,
+      "newErrorTypes": {
+        "#NAME?": 1
+      },
+      "classificationCounts": {
+        "directCall": 1,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 1,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_map": 1
+      },
+      "calls": [
+        {
+          "sheet": "本期增减变动原因分析",
+          "cell": "L24",
+          "functions": [
+            "_xll.cw_map"
+          ],
+          "callCount": 2,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "本期增减变动原因分析",
+          "cell": "L24",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_map"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "a96b63bb8188",
+      "sha256": "a96b63bb81882818bb5dc55f72dd7303a54a95e13930d50d0ec7bc8a4aa404fe",
+      "code": "FD",
+      "name": "FD 应付账款.xlsx",
+      "newErrorCount": 3,
+      "newErrorTypes": {
+        "#NAME?": 3
+      },
+      "classificationCounts": {
+        "directCall": 3,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 3,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_clp": 3
+      },
+      "calls": [
+        {
+          "sheet": "应付账款余额及发生额分析",
+          "cell": "F6",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 7,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "应付账款余额及发生额分析",
+          "cell": "H6",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "应付账款余额及发生额分析",
+          "cell": "J6",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "应付账款余额及发生额分析",
+          "cell": "F6",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "应付账款余额及发生额分析",
+          "cell": "H6",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "应付账款余额及发生额分析",
+          "cell": "J6",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "fa46c128600f",
+      "sha256": "fa46c128600f275cb9e7e762bee0f2ae17188609222661436960bf2a558b18d7",
+      "code": "FE",
+      "name": "FE 预收款项（新准则）.xlsx",
+      "newErrorCount": 3,
+      "newErrorTypes": {
+        "#NAME?": 3
+      },
+      "classificationCounts": {
+        "directCall": 3,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 3,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_clp": 3
+      },
+      "calls": [
+        {
+          "sheet": "审计备忘录",
+          "cell": "C12",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审计备忘录",
+          "cell": "D12",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审计备忘录",
+          "cell": "E12",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "审计备忘录",
+          "cell": "C12",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "审计备忘录",
+          "cell": "D12",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "审计备忘录",
+          "cell": "E12",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "7403ec2c815d",
+      "sha256": "7403ec2c815d3c8ed48339dbce8c47f3420fdb543c1d05178bfcfe38b43fbcc8",
+      "code": "FF",
+      "name": "FF 应付职工薪酬.xlsx",
+      "newErrorCount": 8,
+      "newErrorTypes": {
+        "#NAME?": 8
+      },
+      "classificationCounts": {
+        "directCall": 6,
+        "possibleUpstream": 2,
+        "unknownCause": 0
+      },
+      "directCallCount": 6,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_clp": 6
+      },
+      "calls": [
+        {
+          "sheet": "应付职工薪酬审定表",
+          "cell": "B2",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "应付职工薪酬审定表",
+          "cell": "B3",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "应付职工薪酬分配检查表",
+          "cell": "A2",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "应付职工薪酬分配检查表",
+          "cell": "A3",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "应付职工薪酬细节测试",
+          "cell": "A2",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "应付职工薪酬细节测试",
+          "cell": "A3",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "审计备忘录",
+          "cell": "A2",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "应付职工薪酬审定表",
+              "cell": "B2"
+            }
+          ]
+        },
+        {
+          "sheet": "审计备忘录",
+          "cell": "A3",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "应付职工薪酬审定表",
+              "cell": "B3"
+            }
+          ]
+        },
+        {
+          "sheet": "应付职工薪酬审定表",
+          "cell": "B2",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "应付职工薪酬审定表",
+          "cell": "B3",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "应付职工薪酬分配检查表",
+          "cell": "A2",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "应付职工薪酬分配检查表",
+          "cell": "A3",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "应付职工薪酬细节测试",
+          "cell": "A2",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "应付职工薪酬细节测试",
+          "cell": "A3",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "63fe77812b55",
+      "sha256": "63fe77812b55206de0f262430fdc5813b0ae41ebfac924dcfb7b0133a3d3a77a",
+      "code": "FJ",
+      "name": "FJ 其他应付款.xlsx",
+      "newErrorCount": 1,
+      "newErrorTypes": {
+        "#NAME?": 1
+      },
+      "classificationCounts": {
+        "directCall": 1,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 1,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_lsdesc": 1
+      },
+      "calls": [
+        {
+          "sheet": "发函样本量确定及结果评估底稿",
+          "cell": "A1",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "发函样本量确定及结果评估底稿",
+          "cell": "A1",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "3f22e31b408b",
+      "sha256": "3f22e31b408ba572ef9c0f6a6f312677a7c907c08b7bba1b373437eed5125be1",
+      "code": "FM",
+      "name": "FM 长期借款.xlsx",
+      "newErrorCount": 1,
+      "newErrorTypes": {
+        "#NAME?": 1
+      },
+      "classificationCounts": {
+        "directCall": 1,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 1,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_lsdesc": 1
+      },
+      "calls": [
+        {
+          "sheet": "发函情况表",
+          "cell": "A1",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "发函情况表",
+          "cell": "A1",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "27e72dd6dbdd",
+      "sha256": "27e72dd6dbdd3fab4e2190f0bf1eeea853e9afbc1d3bf04eb8d69db46f239adc",
+      "code": "FU",
+      "name": "FU 持有待售负债.xlsx",
+      "newErrorCount": 4,
+      "newErrorTypes": {
+        "#NAME?": 4
+      },
+      "classificationCounts": {
+        "directCall": 2,
+        "possibleUpstream": 2,
+        "unknownCause": 0
+      },
+      "directCallCount": 2,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_clp": 2
+      },
+      "calls": [
+        {
+          "sheet": "持有待售负债审定表",
+          "cell": "B2",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "持有待售负债审定表",
+          "cell": "B3",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "审计备忘录",
+          "cell": "A2",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "持有待售负债审定表",
+              "cell": "B2"
+            }
+          ]
+        },
+        {
+          "sheet": "审计备忘录",
+          "cell": "A3",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "持有待售负债审定表",
+              "cell": "B3"
+            }
+          ]
+        },
+        {
+          "sheet": "持有待售负债审定表",
+          "cell": "B2",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "持有待售负债审定表",
+          "cell": "B3",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "034693747909",
+      "sha256": "03469374790911fad899a821e9f3da36142061dab57f4b88a61fc27e0a42a7a9",
+      "code": "GG",
+      "name": "GG 其他综合收益（新准则）.xlsx",
+      "newErrorCount": 3,
+      "newErrorTypes": {
+        "#NAME?": 3
+      },
+      "classificationCounts": {
+        "directCall": 1,
+        "possibleUpstream": 2,
+        "unknownCause": 0
+      },
+      "directCallCount": 1,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_clp": 1
+      },
+      "calls": [
+        {
+          "sheet": "披露1",
+          "cell": "B1",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "披露1",
+          "cell": "B1",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        },
+        {
+          "sheet": "披露1",
+          "cell": "C1",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "披露1",
+              "cell": "B1"
+            }
+          ]
+        },
+        {
+          "sheet": "披露1",
+          "cell": "M1",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "披露1",
+              "cell": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "aa4475b510fc",
+      "sha256": "aa4475b510fcd85f9d7370e92c1a045013e03de3fb16108de4e732ebc0f2e759",
+      "code": "HD",
+      "name": "HD 销售费用.xlsx",
+      "newErrorCount": 1,
+      "newErrorTypes": {
+        "#NAME?": 1
+      },
+      "classificationCounts": {
+        "directCall": 1,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 1,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_clp": 1
+      },
+      "calls": [
+        {
+          "sheet": "销售费用截止测试",
+          "cell": "A16",
+          "functions": [
+            "_xll.cw_clp"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "销售费用截止测试",
+          "cell": "A16",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_clp"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "440d1ebfb55f",
+      "sha256": "440d1ebfb55f02d790fecc4639917ef9faa53f64e0c921d6e7a1ce7f8bdb739c",
+      "code": "HG",
+      "name": "HG 资产减值损失（新准则）.xlsx",
+      "newErrorCount": 1,
+      "newErrorTypes": {
+        "#NAME?": 1
+      },
+      "classificationCounts": {
+        "directCall": 1,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 1,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_lsdesc": 1
+      },
+      "calls": [
+        {
+          "sheet": "细节性测试样本量确定及结果评估底稿",
+          "cell": "A1",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "细节性测试样本量确定及结果评估底稿",
+          "cell": "A1",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "6fe1d19b476b",
+      "sha256": "6fe1d19b476b0732c75b892beece5a31442fc24799db3e8274adf0dd6bd9dab8",
+      "code": "HG",
+      "name": "HG 资产减值损失（旧准则）.xlsx",
+      "newErrorCount": 1,
+      "newErrorTypes": {
+        "#NAME?": 1
+      },
+      "classificationCounts": {
+        "directCall": 1,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 1,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_lsdesc": 1
+      },
+      "calls": [
+        {
+          "sheet": "细节性测试样本量确定及结果评估底稿",
+          "cell": "A1",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "细节性测试样本量确定及结果评估底稿",
+          "cell": "A1",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_lsdesc"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "9769a3f7c95a",
+      "sha256": "9769a3f7c95abdc91e3548efbab235b2e0c3a093bbcd1630aa1f2568d6274e92",
+      "code": "HJ",
+      "name": "HJ 营业外收入.xlsx",
+      "newErrorCount": 30,
+      "newErrorTypes": {
+        "#NAME?": 25,
+        "#N/A": 5
+      },
+      "classificationCounts": {
+        "directCall": 11,
+        "possibleUpstream": 19,
+        "unknownCause": 0
+      },
+      "directCallCount": 11,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_mapdesc": 10,
+        "_xll.cw_actdesc": 1
+      },
+      "calls": [
+        {
+          "sheet": "审定表",
+          "cell": "C6",
+          "functions": [
+            "_xll.cw_actdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D38",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D39",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D40",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D41",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D42",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D43",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D44",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D45",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D46",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D49",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "审定表",
+          "cell": "A6",
+          "error": "#N/A",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D38"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D39"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D40"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D41"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D42"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D43"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D44"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D45"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D46"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D49"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "C6",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_actdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "A7",
+          "error": "#N/A",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D38"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D39"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D40"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D41"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D42"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D43"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D44"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D45"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D46"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D49"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "A8",
+          "error": "#N/A",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D38"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D39"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D40"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D41"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D42"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D43"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D44"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D45"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D46"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D49"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "A9",
+          "error": "#N/A",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D38"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D39"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D40"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D41"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D42"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D43"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D44"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D45"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D46"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D49"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "A10",
+          "error": "#N/A",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D38"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D39"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D40"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D41"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D42"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D43"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D44"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D45"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D46"
+            },
+            {
+              "sheet": "审定表",
+              "cell": "D49"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "B38",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D38"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D38",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "B39",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D39"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D39",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "B40",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D40"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D40",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "B41",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D41"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D41",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "B42",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D42"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D42",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "B43",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D43"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D43",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "B44",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D44"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D44",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "B45",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D45"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D45",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "B46",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D46"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D46",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "B49",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D49"
+            }
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "D49",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_mapdesc"
+          ]
+        },
+        {
+          "sheet": "披露1",
+          "cell": "A7",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D43"
+            }
+          ]
+        },
+        {
+          "sheet": "披露1",
+          "cell": "A8",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D44"
+            }
+          ]
+        },
+        {
+          "sheet": "披露1",
+          "cell": "A9",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D45"
+            }
+          ]
+        },
+        {
+          "sheet": "披露1",
+          "cell": "A10",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "审定表",
+              "cell": "D46"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "f9eb8342c4f8",
+      "sha256": "f9eb8342c4f8ad480b6aaf801a0dc9971d1a85f0d27c2bb48bf33efc00d53fe5",
+      "code": "HK",
+      "name": "HK 营业外支出.xlsx",
+      "newErrorCount": 2,
+      "newErrorTypes": {
+        "#NAME?": 2
+      },
+      "classificationCounts": {
+        "directCall": 2,
+        "possibleUpstream": 0,
+        "unknownCause": 0
+      },
+      "directCallCount": 2,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_actdesc": 2
+      },
+      "calls": [
+        {
+          "sheet": "审定表",
+          "cell": "C6",
+          "functions": [
+            "_xll.cw_actdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "审定表",
+          "cell": "C12",
+          "functions": [
+            "_xll.cw_actdesc"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "审定表",
+          "cell": "C6",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_actdesc"
+          ]
+        },
+        {
+          "sheet": "审定表",
+          "cell": "C12",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_actdesc"
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "a9cb8320bf22",
+      "sha256": "a9cb8320bf226b46c595fb9b4b2df3cab7d86fe4a339b3514af8267e1a0d3b0c",
+      "code": "KI",
+      "name": "KI 其他非流动金融资产（新准则）.xlsx",
+      "newErrorCount": 12,
+      "newErrorTypes": {
+        "#NAME?": 12
+      },
+      "classificationCounts": {
+        "directCall": 3,
+        "possibleUpstream": 9,
+        "unknownCause": 0
+      },
+      "directCallCount": 3,
+      "directCallFunctionCellCounts": {
+        "_xll.cw_act": 3
+      },
+      "calls": [
+        {
+          "sheet": "处置成本复核1",
+          "cell": "G6",
+          "functions": [
+            "_xll.cw_act"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "G7",
+          "functions": [
+            "_xll.cw_act"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "G8",
+          "functions": [
+            "_xll.cw_act"
+          ],
+          "callCount": 1,
+          "blankRecalcError": "#NAME?"
+        }
+      ],
+      "newErrors": [
+        {
+          "sheet": "处置成本复核1",
+          "cell": "G6",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_act"
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "T6",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G6"
+            }
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "V6",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G6"
+            }
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "G7",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_act"
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "T7",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G7"
+            }
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "V7",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G7"
+            }
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "G8",
+          "error": "#NAME?",
+          "category": "directCall",
+          "functions": [
+            "_xll.cw_act"
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "T8",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G8"
+            }
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "V8",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G8"
+            }
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "G9",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G6"
+            },
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G7"
+            },
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G8"
+            }
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "T9",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G6"
+            },
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G7"
+            },
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G8"
+            }
+          ]
+        },
+        {
+          "sheet": "处置成本复核1",
+          "cell": "V9",
+          "error": "#NAME?",
+          "category": "possibleUpstream",
+          "rootDirectCalls": [
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G6"
+            },
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G7"
+            },
+            {
+              "sheet": "处置成本复核1",
+              "cell": "G8"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

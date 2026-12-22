@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "expense",
+  "subject": "6403",
+  "source": {
+    "prior": "2025序时账.xlsx"
+  },
+  "toc": {
+    "company": "甲公司",
+    "periodEnd": "2026/12/31",
+    "preparer": "编制人",
+    "reviewer": "复核人",
+    "preparedDate": "2026/12/31",
+    "reviewedDate": "2027/01/10"
+  },
+  "verify": {
+    "allowExistingPlaceholders": true
+  }
+}

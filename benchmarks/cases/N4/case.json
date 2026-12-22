@@ -1,0 +1,34 @@
+{
+  "id": "N4",
+  "title": "ZeraBooks 缺分录 GL-014",
+  "layers": [
+    "plan",
+    "oracle",
+    "selftest"
+  ],
+  "source": {
+    "kind": "balance",
+    "input": "zera-missing",
+    "code": "1200",
+    "name": "Inventory",
+    "sha256": "48aec561628dfbf04a31d2ca470cf2088f7ea00eb7385c4c9f46c9f9c52c89ed"
+  },
+  "expected": {
+    "block": {
+      "plan": "GL-014",
+      "oracle": "GL-014"
+    },
+    "difference": 83.99
+  },
+  "provenance": {
+    "upstream": "ZeraBooks/general-ledger-csv-spec",
+    "version": "1934053e4e1283bfae3176314f6b691f2fcd365f",
+    "license": "CC BY 4.0",
+    "files": {
+      "zera-general-ledger-csv-spec/general-ledger-csv-spec-main/samples/invalid/entry-missing-from-journal/opening-tb.csv": "35663909c568b3fabfb7c96c29d1422874ed8bbcd951c04fc98404f0f98bd5f7",
+      "zera-general-ledger-csv-spec/general-ledger-csv-spec-main/samples/invalid/entry-missing-from-journal/journal.csv": "19a33fef9cda971a0d2ecb1b916758a20649a3e0a4b85e5c0f0b3802903745de",
+      "zera-general-ledger-csv-spec/general-ledger-csv-spec-main/samples/invalid/entry-missing-from-journal/closing-tb.csv": "6136c79e179342648bf119056da7f8b601c87b25080bebab819ee169f03a5381"
+    }
+  },
+  "control": "P5"
+}
