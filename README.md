@@ -3,6 +3,8 @@
 用 Excel 数据快速填写 Word 模板与 Excel 底稿模板，并在填写**之后**自动运行确定性审核，配合 [workpaper-verifier](https://github.com/Lee2277-t/workpaper-verifier) 使用。当前版本 `0.2.0`。
 
 > 本项目首版以“填得对、不破坏模板、错误早拦”为目标，不做 AI 填表，也不拿退出码 0 当成功。
+>
+> **工具链分工**：只需免安装单页体验 → [workpaper-filler](https://github.com/Lee2277-t/workpaper-filler)（浏览器 HTML 版）；批量保真生产填写 → **本项目**；交付前独立验收门禁 → [workpaper-verifier](https://github.com/Lee2277-t/workpaper-verifier)。
 
 ## Agent 接到模板和资料时
 
