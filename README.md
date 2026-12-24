@@ -3,8 +3,6 @@
 用 Excel 数据快速填写 Word 模板与 Excel 底稿模板，并在填写**之后**自动运行确定性审核，配合 [workpaper-verifier](https://github.com/Lee2277-t/workpaper-verifier) 使用。当前版本 `0.2.0`。
 
 > 本项目首版以“填得对、不破坏模板、错误早拦”为目标，不做 AI 填表，也不拿退出码 0 当成功。
->
-> **工具链分工**：只需免安装单页体验 → [workpaper-filler](https://github.com/Lee2277-t/workpaper-filler)（浏览器 HTML 版）；批量保真生产填写 → **本项目**；交付前独立验收门禁 → [workpaper-verifier](https://github.com/Lee2277-t/workpaper-verifier)。
 
 ## Agent 接到模板和资料时
 
@@ -13,7 +11,11 @@
 3. 核实进程退出码、顶层 `passed`、`fill.succeeded` 及审核明细。Excel 的 `plannedCells`、`writtenCells`、`verifiedCells` 应相等。Word 要核对正文份数和每份的 `sourceCheck`。向使用者列出已签认的模板旧错、原样占位符、跳过的检查和仍需判断的事项。不能把预演、关闭审核或仅完成写入视为审核通过。
 4. 未通过审核的临时副本自动清理，依据 JSON 中的源行、目标格或失败类别排查。失败时同名旧件可能仍在目录中，不能当作本次交付。Word 主文档整批审核后再逐个安装，安装时如遇锁定、磁盘故障等，可能仅有部分已审核文件落盘。
 
-> 使用前请阅读 [实操流程](docs/practical-workflows.md)。原始底稿、客户数据和独立费用引擎不随仓库分发。请将快速审核仓库放在相邻目录，或配置 WORKPAPER_VERIFIER_HOME。
+**金额为零时默认留空。** Excel 跳过金额为 0 的输入格，保留明细行和其他字段。合计与勾稽仍按实际金额核对。编号、数量、比例中的 0 正常保留。不要清除模板公式或隐藏公式算出的 0。内置 Word 引擎会把零金额占位及该规则附带的货币符号、单位一并留空，模板固定文字保留。
+
+> 使用前请阅读 [实操流程](docs/practical-workflows.md)。原始底稿、客户数据和独立费用引擎不随仓库分发。请将快速审核仓库放在相邻目录，或配置 `WORKPAPER_VERIFIER_HOME`。
+>
+> **底稿工具链分工**：本仓库负责批量填写与填后编排；独立的离线审核引擎见 [workpaper-verifier](https://github.com/Lee2277-t/workpaper-verifier)；浏览器端费用/损益底稿工具（`expense-core.js`）见 [workpaper-filler](https://github.com/Lee2277-t/workpaper-filler)。
 
 ## 当前支持
 
@@ -68,6 +70,14 @@ $env:WORKPAPER_VERIFIER_HOME = "D:\Projects\workpaper-verifier"
 ## 快速开始
 
 所有命令都输出一份 JSON 到 stdout；建议先 `--dry-run` 看预检结果。自动化/Agent 调用 `fill` 时可加 `--compact`：仍返回进程状态、计划、覆盖、审核、失败项和 `assessment` 的 `exceptions`/`notEvaluated`/`counts`，只移除 `assessment.steps` 并压缩 JSON 空白；需要逐步明细排障时去掉该参数。查询科目时也可用 `subjects --compact`，保留全部字段，仅压缩 JSON 空白。
+
+Agent 批量处理 Excel 时，可把同一批任务合在一份清单，用 `python -B quickfill.py fill-batch --manifest "jobs.json" --dry-run --summary` 先查失败项、计划提醒和未核对范围。共用余额表或序时账的科目任务会自动复用本批次已读完的数据。核对映射、来源与金额时请保留完整计划，详见[批量用法](docs/practical-workflows.md)。
+
+核实科目编码和目标行后，用 [`draft-subject`](docs/practical-workflows.md#从余额表生成科目配置草稿) 从余额表或序时账生成配置草稿。多科目可用 [`draft-batch`](docs/practical-workflows.md#批量生成科目配置) 一次生成全部草稿和 `fill-batch` 清单。两个命令都只读工作簿，不启动 Excel，不代填签认。
+
+已有 EQ 固定资产底稿、卡片台账和财报时，可用 [`check-eq` 只读核对](docs/eq-learning.md) 按资产编号勾稽原值、折旧、增减和报表净值。此步骤不执行填表或交付验收。
+
+附件已按 EQ 索引编号时，可用 [`draft-eq-evidence`](docs/eq-learning.md#扫描件索引草稿与独立审核) 盘点目录或 RAR，按已确认的明细行生成索引草稿，并用快速审核检查附件缺失、双证配对和重复内容。
 
 ### Word：用清单批量生成
 
@@ -196,7 +206,8 @@ Excel 分支的行为：
 - `source` 可省略，默认取活动工作表、表头第 1 行；每个 `rows` 项还可用自己的 `"source": {"sheet": "...", "headerRow": ...}` 覆盖。
 - `fixed[]` 每项必须有 `sheet`、`cell`，以及 `value` **或** `source` 二者之一。`source` 支持 `A1`（用默认源表）或 `Sheet!A1`。`text: true` 强制文本；字符串总是按文本写入。`previous` 表示“目标当前值必须等于该值才允许写”，可防止覆盖错行。
 - `rows[]` 中 `firstDataRow` 必填；目标可写行数按以下三种方式之一确定：只给 `lastDataRow`、只给 `stopLabel` + `keyColumn`、或两者都不给时从 `firstDataRow` 向下扫描连续空行。`lastDataRow` 与 `stopLabel` 不能同时给。`stopLabel` 在 `keyColumn` 中查找，取标签行以上、`firstDataRow` 以下的行数。
-- `columns` 是“语义键 → 源表头文字”；`map[]` 是“目标列 → 语义键 + type”。`type` 为 `auto`（数字保持数字、字符串保持文本）、`text`、`number`。源表头按去掉首尾空白后的文字精确匹配；缺失或重复都拒绝。
+- `columns` 是“语义键 → 源表头文字”；`map[]` 是“目标列 → 语义键 + type”。`type` 为 `auto`（数字保持数字、字符串保持文本）、`text`、`number`、`amount` 或 `date`。源表头按去掉首尾空白后的文字精确匹配；缺失或重复都拒绝。
+- `rows[].map` 按源表头识别金额。`fixed[]` 依次参考源表头、目标首行、左侧标签。表头含义不明确时，两处都可指定 `"type": "amount"` 按金额处理，编号可指定 `"type": "text"`。通用表格和登记科目有跳过的零金额时，计划摘要中的 `skippedZeroAmounts` 记录跳过格数。
 - 一行源数据只要任一映射语义列有值就会被计入，全空行跳过；空源单元格对应的目标保持空白，但该目标格仍必须为空、非公式、非合并。
 - `verify` 可提供填后审核默认值；`tieout`、`cacheDir` 相对 profile 文件所在目录解析。命令行显式给的值优先；布尔项在 profile 开启时无法用命令行关闭（需要关闭时请改 profile）。
 

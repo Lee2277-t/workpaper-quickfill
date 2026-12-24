@@ -31,6 +31,7 @@ _LOCAL_PATH_FILES = (
     "docs/maintainer-defect-pack.md",
     "docs/maintainer-defects-evidence.json",
     "workpaper_quickfill/repaired_quote_aliases.json",
+    "workpaper_quickfill/repaired_template_aliases.json",
 )
 _LOCAL_PATH_MARKERS = (
     ("windows-drive", re.compile(r"[A-Za-z]:\\")),

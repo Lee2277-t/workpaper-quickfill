@@ -268,6 +268,8 @@ def _safe_plan_summary(plan: dict[str, Any]) -> dict[str, Any]:
         "checks": checks,
         "warnings": warnings,
     }
+    if plan.get("skippedZeroAmounts"):
+        summary["skippedZeroAmounts"] = plan["skippedZeroAmounts"]
     coverage = _safe_coverage(plan.get("coverage"))
     if coverage is not None:
         summary["coverage"] = coverage
@@ -350,7 +352,11 @@ def _jobs_need_row_edits(jobs: Sequence[Any]) -> bool:
 def _validate_plan(plan_obj, result, registered, allow_expense_warnings):
     warnings = result["warnings"]
     jobs = plan_obj.get("jobs")
-    if not isinstance(jobs, list) or not jobs:
+    zero_only = (
+        registered and jobs == [] and plan_obj.get("cellCount") == 0
+        and plan_obj.get("skippedZeroAmounts", 0) > 0
+    )
+    if not isinstance(jobs, list) or (not jobs and not zero_only):
         _fail(
             "excel_expense_plan_empty",
             "expense 适配器没有返回写入任务。")
@@ -395,7 +401,7 @@ def _validate_plan(plan_obj, result, registered, allow_expense_warnings):
         )
     planned_cells = int(plan_obj.get("cellCount") or 0)
     result["fill"]["plannedCells"] = planned_cells
-    if planned_cells <= 0:
+    if planned_cells <= 0 and not zero_only:
         _fail("excel_expense_plan_empty", "expense 计划没有待写入格。")
     return subject_code
 
@@ -517,6 +523,7 @@ def _prepare_expense_job(
     started: float,
     run_process_fn: Callable[[Sequence[str]], Any] | None = None,
     resolve_powershell_fn: Callable[[], str | None] | None = None,
+    ledgers=None,
     prior_data: str | Path | None = None,
     toc_overrides: Sequence[str] | Mapping[str, str] | None = None,
     dry_run: bool = False,
@@ -533,6 +540,7 @@ def _prepare_expense_job(
     node: str | Path | None = None,
     allow_expense_warnings: bool = False,
     require_tie: bool = False,
+    defer_adapter: bool = False,
 ) -> dict[str, Any]:
     """Validate and plan one expense/subject job without touching ``--out``."""
 
@@ -729,7 +737,7 @@ def _prepare_expense_job(
                 registered_snapshot = temp_root / "registered.xlsx"
                 shutil.copyfile(template_path, registered_snapshot)
                 plan_template = registered_snapshot
-            plan_obj = build_plan(plan_template, data_path, profile_data, toc)
+            plan_obj = build_plan(plan_template, data_path, profile_data, toc, ledgers=ledgers)
             result["plan"] = _safe_plan_summary(plan_obj)
         else:
             request_path = temp_root / "adapter-request.json"
@@ -744,6 +752,36 @@ def _prepare_expense_job(
                 "expenseCorePath": str(expense_home_path / "expense-core.js"),
                 "xlsxPath": str(expense_home_path / "vendor" / "xlsx.full.min.js"),
             }
+            if defer_adapter:
+                return {
+                    "result": result,
+                    "finished": False,
+                    "deferred_adapter": True,
+                    "adapter_request": request,
+                    "node_path": node_path,
+                    "adapter_path": adapter_path,
+                    "template_path": template_path,
+                    "data_path": data_path,
+                    "out_path": out_path,
+                    "profile_path": profile_path,
+                    "registered": registered,
+                    "profile_data": profile_data,
+                    "accepted_existing_errors": accepted_existing_errors,
+                    "compare_placeholders": compare_placeholders,
+                    "effective_verify": effective_verify,
+                    "audit_path": audit_path,
+                    "batch_path": batch_path,
+                    "powershell": powershell,
+                    "verify": verify,
+                    "dry_run": dry_run,
+                    "require_tie": require_tie,
+                    "started": started,
+                    "overwrite": overwrite,
+                    "allow_expense_warnings": allow_expense_warnings,
+                    "temp_root": temp_root,
+                    "temp_out": temp_root / "filled.xlsx",
+                    "baseline_path": temp_root / "baseline.xlsx",
+                }
             request_path.write_text(
                 json.dumps(request, ensure_ascii=False), encoding="utf-8"
             )
@@ -850,6 +888,88 @@ def _prepare_expense_job(
         return done(False, 2)
 
 
+def _finalize_prepared_expense_plan(
+    prepared: dict[str, Any],
+    plan_obj: Any,
+    adapter_exit_code: int,
+    *,
+    stderr: str = "",
+) -> dict[str, Any]:
+    """Complete Stage-1 validation for a deferred batch expense adapter job."""
+
+    result = prepared["result"]
+    failures = result["failures"]
+    require_tie = prepared["require_tie"]
+    started = prepared["started"]
+    temp_root = prepared["temp_root"]
+
+    def done(passed: bool = False, exit_code: int = 2) -> dict[str, Any]:
+        _finish_expense_result(result, require_tie, started, passed, exit_code)
+        return {
+            "result": result,
+            "finished": True,
+            "require_tie": require_tie,
+            "temp_root": temp_root,
+            "temp_out": prepared["temp_out"],
+            "baseline_path": prepared["baseline_path"],
+        }
+
+    try:
+        if not isinstance(plan_obj, dict):
+            detail = _sanitize_text(stderr[-1000:]) if stderr else ""
+            message = "expense 适配器未返回可解析的 plan JSON"
+            if detail:
+                message += f"：{detail}"
+            failures.append({"type": "excel_expense_adapter_failed", "message": message})
+            return done(False, 2)
+        result["plan"] = _safe_plan_summary(plan_obj)
+        if adapter_exit_code != 0 or plan_obj.get("ok") is not True:
+            message = _sanitize_text(plan_obj.get("error") or "expense 适配器报告失败。")
+            failures.append({"type": "excel_expense_plan_failed", "message": message})
+            return done(False, 2)
+        subject_code = _validate_plan(
+            plan_obj, result, prepared["registered"], prepared["allow_expense_warnings"]
+        )
+        if prepared.get("dry_run"):
+            result["dryRun"] = True
+            _finish_expense_result(result, require_tie, started, True, 0)
+            return {
+                "result": result,
+                "finished": True,
+                "dry_run": True,
+                "require_tie": require_tie,
+                "temp_root": temp_root,
+                "temp_out": prepared["temp_out"],
+                "baseline_path": prepared["baseline_path"],
+            }
+        strict_plan_block = _strict_preflight_result(result, require_tie, started, "plan")
+        if strict_plan_block is not None:
+            return {
+                "result": strict_plan_block,
+                "finished": True,
+                "require_tie": require_tie,
+                "temp_root": temp_root,
+                "temp_out": prepared["temp_out"],
+                "baseline_path": prepared["baseline_path"],
+            }
+        return {
+            **{k: v for k, v in prepared.items() if k not in ("deferred_adapter", "adapter_request", "node_path", "adapter_path", "dry_run", "allow_expense_warnings")},
+            "plan_obj": plan_obj,
+            "subject_code": subject_code,
+        }
+    except _FillError as exc:
+        failures.append({"type": exc.failure_type, "message": exc.message})
+        return done(False, exc.exit_code)
+    except Exception as exc:
+        failures.append(
+            {
+                "type": "excel_expense_unexpected_error",
+                "message": f"{type(exc).__name__}: {_sanitize_text(exc)}",
+            }
+        )
+        return done(False, 2)
+
+
 def _validate_excel_write_item(
     item: Any,
     baseline_item: Any,
@@ -918,6 +1038,23 @@ def _validate_excel_write_item(
     return baseline_errors, expected, item.get("errorCount")
 
 
+def _skipped_zero_targets(plan_obj: Mapping[str, Any] | None) -> list[tuple[str, int, int]]:
+    raw = (plan_obj or {}).get("skippedZeroTargets")
+    if not isinstance(raw, list):
+        return []
+    targets: list[tuple[str, int, int]] = []
+    for item in raw:
+        if (
+            isinstance(item, (list, tuple))
+            and len(item) == 3
+            and isinstance(item[0], str)
+            and type(item[1]) is int
+            and type(item[2]) is int
+        ):
+            targets.append((item[0], item[1], item[2]))
+    return targets
+
+
 def _finalize_no_verify_job(prepared: dict[str, Any]) -> dict[str, Any]:
     result = prepared["result"]
     require_tie = prepared["require_tie"]
@@ -945,6 +1082,7 @@ def _finalize_no_verify_job(prepared: dict[str, Any]) -> dict[str, Any]:
         prepared["overwrite"],
         prepared["expected"],
         result,
+        expected_blank=_skipped_zero_targets(prepared.get("plan_obj")),
     )
     return _finish_expense_result(result, require_tie, started, True, 0)
 
@@ -996,6 +1134,7 @@ def _finalize_verified_job(
         prepared["overwrite"],
         prepared["expected"],
         result,
+        expected_blank=_skipped_zero_targets(prepared.get("plan_obj")),
     )
     return _finish_expense_result(result, require_tie, started, True, 0)
 

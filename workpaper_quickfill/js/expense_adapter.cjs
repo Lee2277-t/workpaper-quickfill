@@ -4,36 +4,46 @@
  * SheetJS build and the existing expense-core.js UMD module, then write a
  * plan JSON for the Python CLI. This script never writes an Excel workbook.
  *
- * Usage: node expense_adapter.cjs --request request.json --plan plan.json
+ * Single mode: node expense_adapter.cjs --request request.json --plan plan.json
+ * Batch mode:  node expense_adapter.cjs --batch-request reqs.json --batch-plan plans.json
  */
 
 'use strict';
 
+const crypto = require('crypto');
 const fs = require('fs');
+const path = require('path');
 const { layouts, buildProfitPlan } = require('./profit_plan.cjs');
+
+const MAX_CACHE_FILE_BYTES = 16 * 1024 * 1024;
+const MAX_CACHE_TOTAL_BYTES = 48 * 1024 * 1024;
 
 function parseArgs(argv) {
   const out = {};
   for (let i = 2; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === '--request' || arg === '--plan') {
+    if (arg === '--request' || arg === '--plan' || arg === '--batch-request' || arg === '--batch-plan') {
       out[arg.slice(2)] = argv[++i];
     } else {
       throw new Error('未知参数');
     }
   }
-  if (!out.request || !out.plan) throw new Error('缺少 --request 或 --plan');
+  const single = out.request && out.plan && !out['batch-request'] && !out['batch-plan'];
+  const batch = out['batch-request'] && out['batch-plan'] && !out.request && !out.plan;
+  if (!single && !batch) {
+    throw new Error('请传 --request/--plan 或 --batch-request/--batch-plan');
+  }
   return out;
 }
 
-function readJson(path) {
-  return JSON.parse(fs.readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
+function readJson(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''));
 }
 
-function requireFile(path, label) {
-  if (typeof path !== 'string' || !path) throw new Error(label + ' 路径为空');
-  if (!fs.existsSync(path)) throw new Error(label + ' 不存在');
-  return path;
+function requireFile(filePath, label) {
+  if (typeof filePath !== 'string' || !filePath) throw new Error(label + ' 路径为空');
+  if (!fs.existsSync(filePath)) throw new Error(label + ' 不存在');
+  return filePath;
 }
 
 // HD's adjustment formulas refer to fixed audit rows. Accept only the blank
@@ -94,8 +104,16 @@ function checkSalesPlan(wb, plan, mapped, prior) {
   plan.warnings.push('HD 月度明细表的调整列按固定行引用，后续录入调整前请逐项核对对应行。');
 }
 
-function run() {
-  const args = parseArgs(process.argv);
+function createCaches() {
+  return {
+    modules: new Map(),
+    journals: new Map(),
+    journalBytes: 0,
+    cacheHits: 0
+  };
+}
+
+function executeRequest(request, caches) {
   const result = {
     ok: false,
     error: null,
@@ -116,27 +134,29 @@ function run() {
   };
 
   try {
-    const request = readJson(args.request);
+    if (!request || typeof request !== 'object') throw new Error('request 必须是对象');
     const templatePath = requireFile(request.templatePath, '模板');
     const currentPath = requireFile(request.currentPath, '本期序时账');
-    requireFile(request.expenseCorePath, 'expense-core.js');
-    requireFile(request.xlsxPath, 'SheetJS (xlsx.full.min.js)');
+    const expenseCorePath = path.resolve(requireFile(request.expenseCorePath, 'expense-core.js'));
+    const xlsxPath = path.resolve(requireFile(request.xlsxPath, 'SheetJS (xlsx.full.min.js)'));
 
-    const XLSX = require(request.xlsxPath);
-    const Exp = require(request.expenseCorePath);
-    if (!XLSX || !XLSX.readFile || !XLSX.utils) {
-      throw new Error('无法加载 SheetJS 模块');
+    const modKey = xlsxPath + '\0' + expenseCorePath;
+    let mods = caches ? caches.modules.get(modKey) : null;
+    if (!mods) {
+      const XLSX = require(xlsxPath);
+      const Exp = require(expenseCorePath);
+      if (!XLSX || !XLSX.readFile || !XLSX.utils) {
+        throw new Error('无法加载 SheetJS 模块');
+      }
+      if (!Exp || typeof Exp.identifyExpenseTemplate !== 'function') {
+        throw new Error('无法加载 expense-core.js 模块');
+      }
+      mods = { XLSX, Exp };
+      if (caches) caches.modules.set(modKey, mods);
     }
-    if (!Exp || typeof Exp.identifyExpenseTemplate !== 'function') {
-      throw new Error('无法加载 expense-core.js 模块');
-    }
+    const { XLSX, Exp } = mods;
 
     const readOptions = { cellFormula: true, cellStyles: false, cellNF: false };
-    const readWorkbook = function (filePath) {
-      // The UMD SheetJS build's readFile needs set_fs in some Node setups;
-      // reading bytes explicitly works across both its fs and web builds.
-      return XLSX.read(fs.readFileSync(filePath), { ...readOptions, type: 'buffer', sheetStubs: !!layouts[subjectCode] });
-    };
     // Keep formulas without cached results visible during preflight.
     const templateWb = XLSX.read(fs.readFileSync(templatePath), {
       ...readOptions, type: 'buffer', sheetStubs: true
@@ -153,15 +173,34 @@ function run() {
     const subjectCode = identified;
     const subject = Exp.SUBJECTS[subjectCode];
     if (!subject) throw new Error('expense-core 不支持该损益科目');
+    const sheetStubs = !!layouts[subjectCode];
 
-    function readJournal(path, period) {
-      const wb = readWorkbook(path);
+    function readJournal(filePath, period) {
+      const buf = fs.readFileSync(filePath);
+      let cacheKey = null;
+      if (caches && buf.length <= MAX_CACHE_FILE_BYTES) {
+        const digest = crypto.createHash('sha256').update(buf).digest('hex');
+        cacheKey = expenseCorePath + '\0' + xlsxPath + '\0' + digest + '\0' + (sheetStubs ? '1' : '0');
+        const hit = caches.journals.get(cacheKey);
+        if (hit) {
+          caches.cacheHits += 1;
+          return hit.picked;
+        }
+      }
+      // The UMD SheetJS build's readFile needs set_fs in some Node setups;
+      // reading bytes explicitly works across both its fs and web builds.
+      const wb = XLSX.read(buf, { ...readOptions, type: 'buffer', sheetStubs });
       const picked = Exp.pickJournalSheet(wb, XLSX);
       if (!picked?.parsed) throw new Error(period + '序时账中未识别到序时账表头');
       picked.sheet = wb.Sheets[picked.name];
       picked.colLetter = XLSX.utils.encode_col;
+      if (caches && cacheKey && caches.journalBytes + buf.length <= MAX_CACHE_TOTAL_BYTES) {
+        caches.journals.set(cacheKey, { picked, bytes: buf.length });
+        caches.journalBytes += buf.length;
+      }
       return picked;
     }
+
     const pickedCurrent = readJournal(currentPath, '本期');
     const curRecords = pickedCurrent.parsed.records || [];
 
@@ -202,8 +241,7 @@ function run() {
       result.uncertainMappings = (plan.mapping || []).filter(function (row) {
         return row && row.confidence === 'low';
       }).length;
-      fs.writeFileSync(args.plan, JSON.stringify(result), 'utf8');
-      return 1;
+      return { exitCode: 1, plan: result };
     }
 
     let cellCount = 0;
@@ -222,6 +260,10 @@ function run() {
     result.hide = Array.isArray(plan.hide) ? plan.hide : [];
     result.previewCount = Array.isArray(plan.preview) ? plan.preview.length : cellCount;
     result.cellCount = cellCount;
+    result.skippedZeroTargets = Array.isArray(plan.skippedZeroTargets) ? plan.skippedZeroTargets : [];
+    if (result.skippedZeroTargets.length) {
+      result.skippedZeroAmounts = result.skippedZeroTargets.length;
+    }
     result.warnings = (plan.warnings || []).map(String);
     result.checks = (plan.checks || []).map(function (chk) {
       return { label: String(chk.label || ''), ok: !!chk.ok };
@@ -239,16 +281,39 @@ function run() {
       records: (pickedPrior.parsed.records || []).length,
       closingSkipped: priorAgg && priorAgg.closingSkipped ? priorAgg.closingSkipped : 0
     } : null;
-    fs.writeFileSync(args.plan, JSON.stringify(result), 'utf8');
-    return 0;
+    return { exitCode: 0, plan: result };
   } catch (err) {
     result.ok = false;
     result.error = err && err.message ? String(err.message) : '适配器执行失败';
-    try {
-      fs.writeFileSync(args.plan, JSON.stringify(result), 'utf8');
-    } catch (ignored) {}
-    return 1;
+    return { exitCode: 1, plan: result };
   }
+}
+
+function run() {
+  const args = parseArgs(process.argv);
+  if (args['batch-request']) {
+    const batchReq = readJson(args['batch-request']);
+    const requests = Array.isArray(batchReq) ? batchReq : batchReq?.requests;
+    if (!Array.isArray(requests)) {
+      throw new Error('batch-request 必须是数组或含 requests 数组的对象');
+    }
+    const caches = createCaches();
+    const results = requests.map(function (req) {
+      const outcome = executeRequest(req, caches);
+      return { ok: outcome.exitCode === 0 && outcome.plan.ok === true, exitCode: outcome.exitCode, plan: outcome.plan };
+    });
+    fs.writeFileSync(args['batch-plan'], JSON.stringify({
+      ok: true,
+      cacheHits: caches.cacheHits,
+      results
+    }), 'utf8');
+    return 0;
+  }
+
+  const request = readJson(args.request);
+  const outcome = executeRequest(request, null);
+  fs.writeFileSync(args.plan, JSON.stringify(outcome.plan), 'utf8');
+  return outcome.exitCode;
 }
 
 let code = 1;

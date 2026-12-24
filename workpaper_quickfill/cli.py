@@ -127,6 +127,39 @@ def build_parser() -> argparse.ArgumentParser:
     subjects.add_argument("--template", help="2024 原版 xlsx 模板")
     subjects.add_argument("--compact", action="store_true", help="以单行 JSON 返回全部查询字段")
 
+    draft = subparsers.add_parser("draft-subject", help="从余额表或序时账生成科目配置草稿")
+    draft.add_argument("--template", required=True, help="已登记的科目模板")
+    draft.add_argument("--data", required=True, help="账簿工作簿")
+    draft.add_argument("--source-sheet", help="工作簿内有多个候选表时明确指定来源表")
+    draft.add_argument("--balance", action="append", metavar="表名!行号=编码",
+                       help="已核对的目标行和科目编码，可重复指定")
+    draft.add_argument("--journal", action="append", metavar="表名!行号=方向:编码[,编码]",
+                       help="序时账方向填借或贷，可重复指定目标行，与 --balance 二选一")
+    draft.add_argument("--period-end", help="目录截止日，序时账必填，如 2026-12-31")
+    draft.add_argument("--profile-out", help="可选，另存为新 JSON 文件，不覆盖已有配置")
+    draft.add_argument("--compact", action="store_true", help="单行 JSON 输出")
+
+    evidence = subparsers.add_parser("draft-eq-evidence", help="盘点附件并按明确行号生成 EQ 索引草稿")
+    evidence.add_argument("--scans", required=True, help="附件目录或 RAR")
+    evidence.add_argument("--template", help="已有明细的 EQ 工作簿")
+    evidence.add_argument("--bind", action="append", help="已核对的索引=行号，可重复")
+    evidence.add_argument("--extract", action="store_true", help="离线抽取脱敏候选字段并单列冲突、重复、缺页与低置信度（未确认值绝不自动写入）")
+    evidence.add_argument("--profile-out", help="另存为新的 cells JSON 文件")
+    evidence.add_argument("--verifier", help="快速审核工具目录")
+    evidence.add_argument("--compact", action="store_true", help="单行 JSON 输出")
+
+    eq = subparsers.add_parser("check-eq", help="只读核对固定资产卡片、明细、审定表与报表")
+    eq.add_argument("--workpaper", required=True, help="已有 EQ 底稿")
+    eq.add_argument("--cards", required=True, help="固定资产卡片台账")
+    eq.add_argument("--statement", required=True, help="含资产负债表的财报")
+    eq.add_argument("--period-end", required=True, help="本次核对截止日")
+    eq.add_argument("--compact", action="store_true", help="单行 JSON 输出")
+
+    drafts = subparsers.add_parser("draft-batch", help="批量生成科目配置与 fill-batch 清单")
+    drafts.add_argument("--manifest", required=True, help="包含 jobs 的配置请求 JSON")
+    drafts.add_argument("--out-dir", required=True, help="存放配置和 jobs.json 的新目录")
+    drafts.add_argument("--compact", action="store_true", help="单行 JSON 输出")
+
     preflight = subparsers.add_parser(
         "preflight-signoff",
         help="只读预检原模板空白副本的既有错格，按已证实根因给出签认建议（不写文件、不启动 Excel）",
@@ -217,6 +250,10 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="单行 JSON，并去掉每个结果的 assessment.steps 明细",
     )
+    fill_batch.add_argument(
+        "--summary", action="store_true",
+        help="单行输出逐项状态、审核例外及数量摘要，省略完整计划与命令。默认返回原报告。",
+    )
     fill_batch.add_argument("--verifier", help="workpaper-verifier 仓库或 audit_verify.py 路径")
     fill_batch.add_argument(
         "--expense-home",
@@ -251,6 +288,25 @@ def build_parser() -> argparse.ArgumentParser:
     verify_word.add_argument("--forbid-text", action="append", help="必须消失的模板示例文字")
     verify_word.add_argument("--allow-unchanged", action="store_true", help="不比较正文是否与模板完全相同")
     verify_word.add_argument("--expected-count", type=int, help="期望的 .docx 数量")
+
+    auto_cmd = subparsers.add_parser(
+        "auto",
+        help="零清单一键自动填写：扫描账簿、自动选修订版/原版模板、可选自动挂接 _xll.* 签收并批量填写审核",
+    )
+    auto_cmd.add_argument("--data", action="append", required=True, help="账簿 Excel 或所在目录，可重复")
+    auto_cmd.add_argument("--out-dir", dest="out_dir", required=True, help="交付底稿输出目录（不改原模板）")
+    auto_cmd.add_argument("--template-dir", dest="template_dir", help="原版 2024 模板目录（或 env WORKPAPER_TEMPLATE_DIR）")
+    auto_cmd.add_argument("--repaired-dir", dest="repaired_dir", help="修订版模板副本目录（或 env WORKPAPER_REPAIRED_DIR）")
+    auto_cmd.add_argument("--codes", action="append", help="仅处理指定科目编码（逗号分隔或重复）；省略则自动匹配账簿内全部支持科目")
+    auto_cmd.add_argument("--standard", choices=["new", "old"], default="new", help="双版本模板默认选新准则还是旧准则")
+    auto_cmd.add_argument("--company", help="被审计单位名称（省略则尝试从表头自动识别）")
+    auto_cmd.add_argument("--period-end", dest="period_end", help="截止日 YYYY-MM-DD（省略则尝试从表头自动识别）")
+    auto_cmd.add_argument("--signoff-xll", dest="signoff_xll", action="store_true", help="对已验证纯 _xll.* 模板自动挂接精确 acceptedExistingErrors")
+    auto_cmd.add_argument("--verifier", help="workpaper-verifier 仓库或 audit_verify.py 路径")
+    auto_cmd.add_argument("--dry-run", action="store_true", help="只自动识别与规划，不写任何底稿")
+    auto_cmd.add_argument("--overwrite", action="store_true", help="允许覆盖输出目录已有同名底稿")
+    auto_cmd.add_argument("--no-daemon", action="store_true", help="禁用自动 --excel-daemon 加速")
+    auto_cmd.add_argument("--compact", action="store_true", help="以单行 JSON 输出")
 
     excel_daemon = subparsers.add_parser(
         "excel-daemon",
@@ -311,6 +367,26 @@ def _word_verify_from_args(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def dispatch(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    if args.subcommand == "draft-eq-evidence":
+        from .eq_draft import draft_eq_from_args
+
+        payload = draft_eq_from_args(args)
+        return payload, payload["exitCode"]
+    if args.subcommand == "check-eq":
+        from .check_eq import check_eq_from_args
+
+        payload = check_eq_from_args(args)
+        return payload, payload["exitCode"]
+    if args.subcommand == "draft-batch":
+        from .draft_batch import draft_batch_from_args
+
+        payload = draft_batch_from_args(args)
+        return payload, payload["exitCode"]
+    if args.subcommand == "draft-subject":
+        from .draft_subject import draft_from_args
+
+        payload = draft_from_args(args)
+        return payload, payload["exitCode"]
     if args.subcommand == "subjects":
         from .errors import _FillError
         from .subjects import describe
@@ -333,6 +409,11 @@ def dispatch(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         from .triage import triage_from_args
 
         payload = triage_from_args(args)
+        return payload, int(payload.get("exitCode", 0 if payload.get("passed") else 1))
+    if args.subcommand == "auto":
+        from .auto_run import auto_from_args
+
+        payload = auto_from_args(args)
         return payload, int(payload.get("exitCode", 0 if payload.get("passed") else 1))
     if args.subcommand == "fill-batch":
         from .batch_fill import fill_excel_batch_from_args
@@ -410,7 +491,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         }
         code = 2
     compact = bool(getattr(args, "compact", False))
-    if compact and args.subcommand == "fill":
+    if getattr(args, "summary", False) and args.subcommand == "fill-batch":
+        from .batch_summary import summarize_batch
+
+        payload = summarize_batch(payload)
+        compact = True
+    elif compact and args.subcommand == "fill":
         payload = _compact_payload(payload)
     elif compact and args.subcommand == "fill-batch":
         payload = dict(payload)

@@ -26,6 +26,7 @@ def require(condition, message):
 
 ACCEPTANCE_FILE = "subject_acceptance.json"
 REPAIRED_ALIASES_FILE = "repaired_quote_aliases.json"
+REPAIRED_TEMPLATE_ALIASES_FILE = "repaired_template_aliases.json"
 ACCEPTANCE_STATUSES = ("full-passed", "blocked", "sample-written", "registered")
 PROFILE_VERSIONS = (1, 2)
 PROFILE_KEYS = {"version", "kind", "templateId", "subject", "source", "entries", "toc", "verify"}
@@ -41,6 +42,7 @@ def _acceptance_path():
 
 _ACCEPTANCE_CACHE = {}
 _REPAIRED_ALIASES_CACHE = {}
+_REPAIRED_TEMPLATE_ALIASES_CACHE = {}
 _GUIDANCE_FILE = Path(__file__).resolve().parents[1] / "docs" / "subject_sources.json"
 _GUIDANCE_CACHE = {}
 
@@ -51,6 +53,33 @@ def _guidance_path():
 
 def _repaired_aliases_path():
     return Path(__file__).with_name(REPAIRED_ALIASES_FILE)
+
+
+def _repaired_template_aliases_path():
+    return Path(__file__).with_name(REPAIRED_TEMPLATE_ALIASES_FILE)
+
+
+def repaired_template_aliases():
+    """Return controlled multi-kind surgical repair copy SHA-256 aliases.
+
+    Optional manifest; missing file means no extended repaired copies are
+    registered. Cache invalidation follows ``repaired_quote_aliases``.
+    """
+
+    path = _repaired_template_aliases_path()
+    if not path.is_file():
+        return {}
+    try:
+        st = path.stat()
+        cache_key = (str(path), st.st_mtime_ns, st.st_size)
+        aliases = _REPAIRED_TEMPLATE_ALIASES_CACHE.get(cache_key)
+        if aliases is None:
+            aliases = _parse_repaired_aliases(path.read_text("utf8"))
+            _REPAIRED_TEMPLATE_ALIASES_CACHE.clear()
+            _REPAIRED_TEMPLATE_ALIASES_CACHE[cache_key] = aliases
+        return deepcopy(aliases)
+    except (OSError, ValueError) as exc:
+        _fail("subject_invalid", f"修订模板别名清单无法读取：{exc}")
 
 
 def repaired_quote_aliases():
@@ -275,6 +304,12 @@ def _classify_template_digest(digest):
         require(isinstance(original, str) and original in layouts,
                 "修复副本登记的原始模板不在 2024 原版目录中。")
         return original, True, digest
+    tpl_record = repaired_template_aliases().get(digest)
+    if tpl_record is not None:
+        original = tpl_record.get("originalSha256") if isinstance(tpl_record, dict) else None
+        require(isinstance(original, str) and original in layouts,
+                "修订模板副本登记的原始模板不在 2024 原版目录中。")
+        return original, True, digest
     return None
 
 
@@ -315,12 +350,12 @@ _AMOUNT_TITLE_HINTS = (
     "本期数", "调整额", "调整数", "借方", "贷方", "摊余", "未审报表数",
     "审计调整", "重分类调整", "重类分调整", "企业调整", "自行调整", "期初调整",
     "新准则调整", "影响数", "本期增加", "本期减少", "本期合计", "变动额",
-    "利息", "租赁付款额", "面值", "账面净值",
+    "利息", "租赁付款额", "面值", "净值", "税额", "价款", "残值",
 )
 _NON_AMOUNT_TITLE_HINTS = (
-    "比例", "比率", "率", "%", "数量", "面积", "年份", "年度", "日期", "期限",
+    "比例", "比率", "率", "%", "数量", "面积", "年份", "年度", "日期", "期限", "年限", "月数", "天数",
     "阶段", "层次", "级次", "性质", "说明", "依据", "方法", "方式",
-    "名称", "编号", "账号", "摘要", "条件", "用途", "是否", "类型", "类别",
+    "名称", "编号", "编码", "代码", "账号", "摘要", "条件", "用途", "是否", "类型", "类别",
     "地点", "所在", "币种", "索引", "证据", "备注", "情况", "内容", "单位",
     "银行名称", "开户银行", "贷款银行", "借款银行", "银行账号", "合同编号", "保障",
     "借款日", "到期日", "原因", "事项", "结论",
@@ -446,15 +481,23 @@ def describe(template=None):
                       blankRecalcErrors=blank_errors,
                       acceptance=deepcopy(_acceptance_record(key, layout, records, loaded)))
         if is_repaired_copy:
-            result["quoteRepairedCopy"] = True
-            result["repairedCopySha256"] = actual_digest[:12]
-            alias_record = repaired_quote_aliases().get(actual_digest) or {}
-            repaired_locations = alias_record.get("repairedLocations", [])
-            result["repairedQuoteLocations"] = (
-                list(repaired_locations)
-                if isinstance(repaired_locations, (list, tuple))
-                else []
-            )
+            quote_record = repaired_quote_aliases().get(actual_digest)
+            if quote_record is not None:
+                result["quoteRepairedCopy"] = True
+                result["repairedCopySha256"] = actual_digest[:12]
+                repaired_locations = quote_record.get("repairedLocations", [])
+                result["repairedQuoteLocations"] = (
+                    list(repaired_locations)
+                    if isinstance(repaired_locations, (list, tuple))
+                    else []
+                )
+            else:
+                tpl_record = repaired_template_aliases().get(actual_digest) or {}
+                result["templateRepairedCopy"] = True
+                result["repairedCopySha256"] = actual_digest[:12]
+                result["repairKinds"] = list(tpl_record.get("repairKinds") or [])
+                result["repairedFormulaLocations"] = list(tpl_record.get("repairedFormulaLocations") or [])
+                result["removedFormulaLocations"] = list(tpl_record.get("removedFormulaLocations") or [])
     return result
 
 
@@ -474,13 +517,17 @@ def code_text(value):
     return str(value).strip()
 
 
-def balances(ws, wanted):
+def is_balance_header(row):
+    return row[:2] == ("科目编码", "科目名称") and row[4:6] == ("期初余额", "期初余额")
+
+
+def balances(rows, wanted):
     found = {}
     by_code = {code for code, _ in wanted}
     last = None
     header = False
-    for i, row in enumerate(ws.iter_rows(max_col=10, values_only=True), 1):
-        if row[:2] == ("科目编码", "科目名称") and row[4:6] == ("期初余额", "期初余额"):
+    for i, row in enumerate(rows, 1):
+        if is_balance_header(row):
             require(not header, "余额表重复表头。")
             last = row
             continue
@@ -510,12 +557,16 @@ def balances(ws, wanted):
     return found
 
 
-def journals(ws, wanted, period_end=None):
+def is_journal_header(row):
+    return row[:2] == ("月", "日") and row[4:7] == ("摘要", "科目编码", "科目名称")
+
+
+def journals(rows, wanted, period_end=None):
     net = defaultdict(int)
     header = skipped = records = period_checked = 0
     previous = ()
-    for i, row in enumerate(ws.iter_rows(max_col=13, values_only=True), 1):
-        if row[:2] == ("月", "日") and row[4:7] == ("摘要", "科目编码", "科目名称"):
+    for i, row in enumerate(rows, 1):
+        if is_journal_header(row):
             require(not header and row[9:] == ("原币", "本币", "原币", "本币")
                     and (i == 1 or previous[9:] == ("借方", "借方", "贷方", "贷方")),
                     "序时账表头重复或本币借贷列不符。")
@@ -553,7 +604,7 @@ def journals(ws, wanted, period_end=None):
                  "periodChecked": period_checked}
 
 
-def build_plan(template, data, profile, toc):
+def build_plan(template, data, profile, toc, *, ledgers=None):
     from openpyxl import load_workbook
 
     template_id, layout = identify(template)
@@ -572,9 +623,10 @@ def build_plan(template, data, profile, toc):
     entries = profile.get("entries")
     require(isinstance(entries, list) and entries, "需要非空 entries。")
     require(data.suffix.lower() in (".xlsx", ".xlsm"), "subject 来源须为 xlsx 或 xlsm。")
-    book = load_workbook(data, read_only=True, data_only=False, keep_links=False)
+    source, read_rows = ledgers.source(data) if ledgers is not None else (data, None)
+    book = load_workbook(source, read_only=True, data_only=False, keep_links=False)
     try:
-        plan = _compile(book, layout, profile, entries, toc)
+        plan = _compile(book, layout, profile, entries, toc, read_rows=read_rows)
         missing = [k for k in ("company", "periodEnd") if k in layout["toc"] and not toc.get(k)]
         if missing:
             plan["warnings"] = ["目录尚未提供 " + "、".join(missing) + "，请核对主体及期间。"]
@@ -682,7 +734,7 @@ def _build_coverage(mode, entries, tables, period_checked=0, confirmation=None):
     }
 
 
-def _compile(book, layout, profile, entries, toc):
+def _compile(book, layout, profile, entries, toc, *, read_rows=None):
     from openpyxl.utils import column_index_from_string
 
     from .excel_common import _convert_fixed_value, _parse_source_ref, _read_cells
@@ -753,16 +805,29 @@ def _compile(book, layout, profile, entries, toc):
         require(toc.get("periodEnd"),
                 "序时账取数必须在 profile.toc 或 --set 提供 periodEnd（例如 2026/12/31）。")
         period_end = _parse_period_end(toc["periodEnd"])
-    balance = balances(book[sheet], selected) if selected else {}
-    net, stats = journals(book[sheet], journal_codes, period_end) if journal_codes else ({}, None)
+
+    def ledger_rows(width):
+        if read_rows is not None:
+            return read_rows(book[sheet], width)
+        return book[sheet].iter_rows(max_col=width, values_only=True)
+
+    balance = balances(ledger_rows(10), selected) if selected else {}
+    net, stats = journals(ledger_rows(13), journal_codes, period_end) if journal_codes else ({}, None)
     cells = _read_cells(book, refs.values())
     jobs = defaultdict(lambda: defaultdict(list))
     totals, used = [], set()
+    skipped = 0
+    skipped_targets = []
 
-    def put(tab, row, col, value):
+    def put(tab, row, col, value, *, amount=False):
+        nonlocal skipped
         target = (tab, row, col)
         require(target not in used, f"{tab}!{col}{row} 重复写入。")
         used.add(target)
+        if amount and value == 0:
+            skipped += 1
+            skipped_targets.append((tab, row, column_index_from_string(col)))
+            return
         value, text = _convert_fixed_value(value, text_flag=None, label=f"{tab}!{col}{row}", from_source=True)
         jobs[tab][row].append({"col": column_index_from_string(col) - 1, "value": value, "text": text})
 
@@ -775,10 +840,11 @@ def _compile(book, layout, profile, entries, toc):
         require(cell is not None and cell.data_type not in ("f", "e"), "来源缺失、含公式或 Excel 错误。")
         title = layout["tables"][tab]["columns"][col]
         value = cell.value
-        if (tab, row, col) in amount_targets or _is_amount_title(title):
+        is_money = (tab, row, col) in amount_targets or _is_amount_title(title)
+        if is_money:
             require(value not in (None, ""), "金额来源为空。")
             value = Decimal(cents(value, f"{tab}!{col}{row}")) / 100
-        put(tab, row, col, value)
+        put(tab, row, col, value, amount=is_money)
     for tab, row, table, roll, entry in lines:
         if "balance" in entry:
             spec = entry["balance"]
@@ -789,17 +855,19 @@ def _compile(book, layout, profile, entries, toc):
                         f"{tab} 第 {row} 行来源与余额表选中行不一致。")
             sign = 1 if roll[4] == "借" else -1
             for col, amount in zip(roll[:3], (sign * start, dr, cr)):
-                put(tab, row, col, Decimal(amount) / 100)
+                put(tab, row, col, Decimal(amount) / 100, amount=True)
             totals.append({"sheet": tab, "addr": roll[3] + str(row), "cents": sign * end})
         if "journal" in entry:
             spec = entry["journal"]
             amount = sum(net[code] for code in spec["codes"]) * (1 if spec["direction"] == "借" else -1)
             j = table["journal"]
-            put(tab, row, j["column"], Decimal(amount) / 100)
+            put(tab, row, j["column"], Decimal(amount) / 100, amount=True)
             totals.append({"sheet": tab, "addr": j["check"] + str(row), "cents": amount})
     jobs = [{"sheet": tab, "plan": [{"row": row - 1, "cells": values} for row, values in rows.items()]}
             for tab, rows in jobs.items()]
-    plan = {"ok": True, "jobs": jobs, "cellCount": len(used), "totals": totals, "current": stats,
+    plan = {"ok": True, "jobs": jobs, "cellCount": len(used) - skipped, "totals": totals,
+            "current": stats, "skippedZeroAmounts": skipped,
+            "skippedZeroTargets": skipped_targets,
             "subjectCode": layout["code"], "subjectName": layout["name"],
             "checks": [{"label": "模板版本和输入区匹配", "ok": True}],
             "coverage": _build_coverage(

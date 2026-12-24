@@ -292,18 +292,35 @@ def _read_cells(book: Any, targets: Any) -> dict[tuple[str, int, int], Any]:
     return result
 
 
-def _install_checked_workbook(temp: Path, out: Path, overwrite: bool, expected: dict,
-                              result: dict) -> None:
+def _install_checked_workbook(
+    temp: Path,
+    out: Path,
+    overwrite: bool,
+    expected: dict,
+    result: dict,
+    *,
+    expected_blank: Sequence[tuple[str, int, int]] = (),
+) -> None:
     """Check the final saved values after any recalculation, then publish once."""
+    blank_targets = list(expected_blank or ())
     book = load_workbook(temp, read_only=True, data_only=False, keep_links=False)
     try:
-        actual = _read_cells(book, expected)
+        actual = _read_cells(book, [*expected, *blank_targets])
         for key, value in expected.items():
             cell = actual.get(key)
             if not _expected_cell_matches(cell, value):
                 sheet, row, col = key
                 _fail("excel_readback_mismatch",
                       f"填后回读与计划不一致：{sheet}!{get_column_letter(col)}{row}。", exit_code=1)
+        for key in blank_targets:
+            cell = actual.get(key)
+            if cell is not None and not _is_blank(cell.value):
+                sheet, row, col = key
+                _fail(
+                    "excel_readback_mismatch",
+                    f"跳过的零金额目标格不为空（可能残余或误写入旧值）：{sheet}!{get_column_letter(col)}{row}。",
+                    exit_code=1,
+                )
     finally:
         book.close()
     result["fill"]["verifiedCells"] = len(expected)

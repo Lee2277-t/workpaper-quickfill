@@ -214,8 +214,7 @@ def _check_word_sources(core, dataset, groups, effective, supplied):
 def _word_expectation(core, rules, group):
     """Keep expected text in memory only. Ordinary text profiles allow full comparison."""
     def rendered(rule, row):
-        value = core.format_value(row.values[rule.column], rule.fmt)
-        return f"{rule.prefix}{value}{rule.suffix}"
+        return core.format_replacement(rule, row.values[rule.column])
 
     if len(group) == 1 and all(hasattr(rule, "find_text") for rule in rules):
         return {rule.find_text: rendered(rule, group[0]) for rule in rules}

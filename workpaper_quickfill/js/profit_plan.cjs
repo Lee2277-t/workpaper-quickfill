@@ -38,7 +38,13 @@ function buildProfitPlan(wb, subject, current, prior, toc, overrides) {
       (monthlySheet && !monthly)) throw new Error('缺少标准审定表、合计行或月明细表');
   const fields = { company: 'C2', periodEnd: 'F3', preparer: 'C4', reviewer: 'F4',
                    preparedDate: 'C5', reviewedDate: 'F5' };
-  const writes = new Map(), totals = [];
+  const writes = new Map(), totals = [], skippedZeroTargets = [];
+  function colIndex(addr) {
+    const letters = /^([A-Z]+)/.exec(addr)[1];
+    let n = 0;
+    for (let i = 0; i < letters.length; i++) n = n * 26 + (letters.charCodeAt(i) - 64);
+    return n;
+  }
   function blank(sheet, addr) {
     const cell = wb.Sheets[sheet]?.[addr];
     if (cell?.f || (cell?.v != null && cell.v !== '')) {
@@ -46,7 +52,10 @@ function buildProfitPlan(wb, subject, current, prior, toc, overrides) {
     }
   }
   function put(sheet, addr, value, previous) {
-    if (value === 0) return;
+    if (value === 0) {
+      skippedZeroTargets.push([sheet, Number(addr.replace(/^[A-Z]+/, '')), colIndex(addr)]);
+      return;
+    }
     const text = typeof value === 'string';
     if (!text && (!Number.isSafeInteger(value) || Math.abs(value) >= 1e15)) throw new Error('汇总金额超出安全精度');
     if (previous == null) blank(sheet, addr);
@@ -216,6 +225,7 @@ function buildProfitPlan(wb, subject, current, prior, toc, overrides) {
     ok: Array.from(items.values()).reduce((sum, item) => sum + item.totals[i], 0) === journal.total
   }));
   return { auditSheet, monthlySheet, jobs, totals, checks, cur, prev,
+           skippedZeroTargets,
            show: ['目录', auditSheet, monthlySheet].filter(name => wb.Sheets[name]) };
 }
 

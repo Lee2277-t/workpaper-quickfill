@@ -1530,6 +1530,18 @@ def _apply_text_rules_to_paragraph(
     return len(hits)
 
 
+def format_replacement(rule, raw_val: Any) -> str:
+    """Blank zero money including the rule's currency prefix/suffix, only in the document."""
+    if re.fullmatch(r"[¥￥]?[+-]?(?:0+|0{1,3}(?:,000)+)(?:\.0+)?", str(raw_val).strip()):
+        title = rule.column.strip().rstrip("：:")
+        if not re.search(r"数量|编号|编码|代码|账号|比例|率|%|日期|名称|面积|年限|月数|天数", title):
+            if rule.fmt in ("number_2", "rmb_upper") or re.search(
+                r"(?:金额|余额|发生额|原值|净值|价款|税额|残值|借方|贷方|账面价值|累计折旧)(?:[（(]元[）)])?$", title
+            ):
+                return ""
+    return f"{rule.prefix}{format_value(raw_val, rule.fmt)}{rule.suffix}"
+
+
 def _build_needle_map(
     row: ExcelRow, text_rules: Sequence[TextReplaceRule]
 ) -> Tuple[Dict[str, str], List[str]]:
@@ -1539,8 +1551,7 @@ def _build_needle_map(
     needle_to_replacement: Dict[str, str] = {}
     for rule in active:
         raw_val = row.values.get(rule.column)
-        formatted = format_value(raw_val, rule.fmt)
-        needle_to_replacement[rule.find_text] = f"{rule.prefix}{formatted}{rule.suffix}"
+        needle_to_replacement[rule.find_text] = format_replacement(rule, raw_val)
     needles_desc = sorted(needle_to_replacement.keys(), key=len, reverse=True)
     return needle_to_replacement, needles_desc
 
@@ -1666,8 +1677,7 @@ def generate_single_docx(
                     mapping = mapping_by_id.get(slot_id)
                     if mapping and mapping.enabled and mapping.column:
                         raw_val = primary_row.values.get(mapping.column)
-                        formatted = format_value(raw_val, mapping.fmt)
-                        new_text = f"{mapping.prefix}{formatted}{mapping.suffix}"
+                        new_text = format_replacement(mapping, raw_val)
                         _replace_highlight_runs(runs, new_text)
                         replaced_slots += 1
                         part_changed = True
@@ -1709,8 +1719,7 @@ def generate_single_docx(
                     continue
                 if m and m.enabled and m.column:
                     raw_val = primary_row.values.get(m.column)
-                    formatted = format_value(raw_val, m.fmt)
-                    _replace_highlight_runs(runs, f"{m.prefix}{formatted}{m.suffix}")
+                    _replace_highlight_runs(runs, format_replacement(m, raw_val))
                     replaced_slots += 1
                     part_changed = True
 
@@ -1739,10 +1748,7 @@ def generate_single_docx(
                         for (_p, runs, _txt), m in zip(tr_hl_groups, row_mappings):
                             if m and m.enabled and m.column:
                                 raw_val = row_item.values.get(m.column)
-                                formatted = format_value(raw_val, m.fmt)
-                                _replace_highlight_runs(
-                                    runs, f"{m.prefix}{formatted}{m.suffix}"
-                                )
+                                _replace_highlight_runs(runs, format_replacement(m, raw_val))
                                 replaced_slots += 1
                     if has_active_text_rules:
                         hits = _apply_text_rules_to_paragraphs(

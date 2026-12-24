@@ -25,6 +25,7 @@ from .excel_fill import (
     _validate_cells_patch_item,
 )
 from .expense_fill import (
+    _finalize_prepared_expense_plan,
     _finish_expense_result,
     _init_expense_result,
     _prepare_expense_job,
@@ -36,6 +37,7 @@ from .expense_fill import (
 from .excel_daemon import run_excel_batch_command
 from .runner import run_process
 from .batch_verification import _template_identity, verify_groups
+from .batch_source import BatchLedgers
 
 
 _PATH_FIELDS = (
@@ -291,6 +293,8 @@ def fill_excel_batch(
         cells_prepared: list[dict[str, Any]] = []
 
         # Stage 1: plan and stage each job in its own directory.
+        deferred_expense: list[dict[str, Any]] = []
+        ledgers = BatchLedgers(paths["data"] for paths in resolved_by_index.values())
         for index in range(total):
             if results[index] is not None:
                 continue
@@ -328,6 +332,7 @@ def fill_excel_batch(
                     result, **common,
                     run_process_fn=run_process,
                     resolve_powershell_fn=_resolve_powershell,
+                    ledgers=ledgers,
                     prior_data=_pick(item, "priorData", "prior_data"),
                     toc_overrides=_pick(item, "tocOverrides", "toc_overrides", "toc"),
                     expense_home=item.get("expenseHome", item.get("expense_home", expense_home)),
@@ -335,13 +340,104 @@ def fill_excel_batch(
                     allow_expense_warnings=allow_expense_warnings or bool(
                         _pick(item, "allowExpenseWarnings", "allow_expense_warnings")
                     ),
+                    defer_adapter=True,
                 )
             results[index] = prepared["result"]
             if not prepared.get("finished"):
                 prepared["index"] = index
                 prepared["job_kind"] = "cells" if cells else "expense"
-                queue = cells_prepared if cells else prepared_jobs
-                queue.append(prepared)
+                if prepared.get("deferred_adapter"):
+                    deferred_expense.append(prepared)
+                else:
+                    queue = cells_prepared if cells else prepared_jobs
+                    queue.append(prepared)
+
+        del ledgers  # Do not retain source rows during Excel writes or verification.
+        expense_adapter_calls = 0
+        expense_journal_cache_hits = 0
+        if deferred_expense:
+            adapter_groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+            for prep in deferred_expense:
+                key = (
+                    os.path.normcase(str(prep["node_path"])),
+                    os.path.normcase(str(prep["adapter_path"])),
+                )
+                adapter_groups.setdefault(key, []).append(prep)
+            for grp_num, grp in enumerate(adapter_groups.values(), start=1):
+                node_exe = grp[0]["node_path"]
+                adapter_js = grp[0]["adapter_path"]
+                expense_adapter_calls += 1
+                if len(grp) == 1:
+                    prep = grp[0]
+                    req_path = prep["temp_root"] / "adapter-request.json"
+                    plan_path = prep["temp_root"] / "adapter-plan.json"
+                    req_path.write_text(
+                        json.dumps(prep["adapter_request"], ensure_ascii=False),
+                        encoding="utf-8",
+                    )
+                    cmd = [node_exe, str(adapter_js), "--request", str(req_path), "--plan", str(plan_path)]
+                    prep["result"]["fill"]["adapterCommand"] = cmd
+                    proc = None
+                    try:
+                        proc = run_process(cmd)
+                    except Exception as exc:
+                        prep["result"]["failures"].append(
+                            {"type": "excel_expense_adapter_exception", "message": f"调用 expense 适配器失败：{exc}"}
+                        )
+                        results[prep["index"]] = _finish_expense_result(
+                            prep["result"], prep["require_tie"], prep["started"], False, 1
+                        )
+                        continue
+                    plan_obj = _parse_json_output(plan_path.read_text(encoding="utf-8")) if plan_path.is_file() else None
+                    finalized = _finalize_prepared_expense_plan(
+                        prep, plan_obj, proc.returncode, stderr=proc.stderr or ""
+                    )
+                    results[prep["index"]] = finalized["result"]
+                    if not finalized.get("finished"):
+                        prepared_jobs.append(finalized)
+                else:
+                    breq_path = batch_root / f"expense-adapter-batch-req-{grp_num}.json"
+                    bplan_path = batch_root / f"expense-adapter-batch-plan-{grp_num}.json"
+                    breq_path.write_text(
+                        json.dumps({"requests": [p["adapter_request"] for p in grp]}, ensure_ascii=False),
+                        encoding="utf-8",
+                    )
+                    cmd = [node_exe, str(adapter_js), "--batch-request", str(breq_path), "--batch-plan", str(bplan_path)]
+                    for prep in grp:
+                        prep["result"]["fill"]["adapterCommand"] = cmd
+                    proc = None
+                    try:
+                        proc = run_process(cmd)
+                    except Exception as exc:
+                        msg = f"调用 expense 适配器失败：{exc}"
+                        for prep in grp:
+                            prep["result"]["failures"].append({"type": "excel_expense_adapter_exception", "message": msg})
+                            results[prep["index"]] = _finish_expense_result(
+                                prep["result"], prep["require_tie"], prep["started"], False, 1
+                            )
+                        continue
+                    payload_b = _parse_json_output(bplan_path.read_text(encoding="utf-8")) if bplan_path.is_file() else None
+                    batch_items = payload_b.get("results") if isinstance(payload_b, dict) else None
+                    if not isinstance(batch_items, list) or len(batch_items) != len(grp) or proc.returncode != 0:
+                        detail = _sanitize_text(proc.stderr[-1000:]) if proc.stderr else ""
+                        msg = "expense 批处理适配器未返回完整 plan JSON"
+                        if detail:
+                            msg += f"：{detail}"
+                        for prep in grp:
+                            prep["result"]["failures"].append({"type": "excel_expense_adapter_failed", "message": msg})
+                            results[prep["index"]] = _finish_expense_result(
+                                prep["result"], prep["require_tie"], prep["started"], False, 2
+                            )
+                        continue
+                    if isinstance(payload_b.get("cacheHits"), int):
+                        expense_journal_cache_hits += payload_b["cacheHits"]
+                    for prep, bitem in zip(grp, batch_items):
+                        plan_obj = bitem.get("plan") if isinstance(bitem, dict) else None
+                        exit_c = bitem.get("exitCode", 1) if isinstance(bitem, dict) else 1
+                        finalized = _finalize_prepared_expense_plan(prep, plan_obj, exit_c)
+                        results[prep["index"]] = finalized["result"]
+                        if not finalized.get("finished"):
+                            prepared_jobs.append(finalized)
 
         patch_batch_calls = 0
         excel_batch_calls = 0
@@ -488,6 +584,7 @@ def fill_excel_batch(
                             prepared["overwrite"],
                             prepared["plan"]["expected"],
                             result,
+                            expected_blank=prepared["plan"].get("skippedZeroTargets", ()),
                         )
                         results[prepared["index"]] = _finish_cells_result(
                             result, prepared["started"], True, 0
@@ -607,6 +704,7 @@ def fill_excel_batch(
                     )
                 )
 
+        verified_baseline_cache: dict[str, tuple[dict[str, Any], Path]] = {}
         for group_number, chunk_number, group_entries in write_chunks:
             manifest_jobs: list[dict[str, Any]] = []
             baseline_cache: dict[str, tuple[int, Path]] = {}
@@ -641,6 +739,7 @@ def fill_excel_batch(
                     ):
                         entry[flag] = plan_obj[flag]
                 baseline_index: int | None = None
+                shared_baseline_item: dict[str, Any] | None = None
                 accepted = (
                     prepared["accepted_existing_errors"]
                     if prepared["verify"]
@@ -648,28 +747,35 @@ def fill_excel_batch(
                 )
                 if prepared["verify"] and accepted:
                     template_key = _template_identity(prepared)
-                    shared_baseline = baseline_cache.get(template_key)
-                    if shared_baseline is None:
-                        baseline_index = len(manifest_jobs)
-                        manifest_jobs.append(
-                            {
-                                "templatePath": str(template_path),
-                                "outputPath": str(prepared["baseline_path"]),
-                                "sheets": [],
-                                "recalculate": "full",
-                            }
-                        )
-                        baseline_cache[template_key] = (
-                            baseline_index,
-                            prepared["baseline_path"],
-                        )
-                    else:
-                        baseline_index, shared_baseline_path = shared_baseline
+                    verified_hit = verified_baseline_cache.get(template_key)
+                    if verified_hit is not None and verified_hit[1].is_file():
+                        shared_baseline_item, shared_baseline_path = verified_hit
                         prepared["baseline_path"] = shared_baseline_path
                         baseline_recalcs_saved += 1
+                    else:
+                        shared_baseline = baseline_cache.get(template_key)
+                        if shared_baseline is None:
+                            baseline_index = len(manifest_jobs)
+                            manifest_jobs.append(
+                                {
+                                    "templatePath": str(template_path),
+                                    "outputPath": str(prepared["baseline_path"]),
+                                    "sheets": [],
+                                    "recalculate": "full",
+                                }
+                            )
+                            baseline_cache[template_key] = (
+                                baseline_index,
+                                prepared["baseline_path"],
+                            )
+                        else:
+                            baseline_index, shared_baseline_path = shared_baseline
+                            prepared["baseline_path"] = shared_baseline_path
+                            baseline_recalcs_saved += 1
                 write_index = len(manifest_jobs)
                 manifest_jobs.append(entry)
                 prepared["_manifest_baseline_idx"] = baseline_index
+                prepared["_shared_baseline_item"] = shared_baseline_item
                 prepared["_manifest_write_idx"] = write_index
                 prepared["_manifest_entry_kind"] = "expense"
 
@@ -877,7 +983,7 @@ def fill_excel_batch(
                     baseline_item = (
                         engine_results[baseline_index]
                         if baseline_index is not None
-                        else None
+                        else prepared.get("_shared_baseline_item")
                     )
                     baseline_errors, expected, engine_errors = (
                         _validate_excel_write_item(
@@ -891,6 +997,17 @@ def fill_excel_batch(
                             engine_proc.returncode,
                         )
                     )
+                    if (
+                        baseline_index is not None
+                        and isinstance(baseline_item, dict)
+                        and baseline_item.get("writtenCells") == 0
+                        and isinstance(baseline_item.get("errorCount"), int)
+                        and prepared["baseline_path"].is_file()
+                    ):
+                        verified_baseline_cache[_template_identity(prepared)] = (
+                            baseline_item,
+                            prepared["baseline_path"],
+                        )
                     prepared.update(
                         baseline_errors=baseline_errors,
                         expected=expected,
@@ -966,6 +1083,8 @@ def fill_excel_batch(
         "patchBatchCalls": patch_batch_calls,
         "excelBatchCalls": excel_batch_calls,
         "verifyBatchCalls": verify_batch_calls,
+        "expenseAdapterCalls": expense_adapter_calls,
+        "expenseJournalCacheHits": expense_journal_cache_hits,
         "baselineRecalcsSaved": baseline_recalcs_saved,
         "results": final_results,
         "failures": [],

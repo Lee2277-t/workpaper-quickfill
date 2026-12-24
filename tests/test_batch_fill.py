@@ -764,6 +764,66 @@ class R14BatchPerformanceUpgradeTests(unittest.TestCase):
                 )
 
     @unittest.skipUnless(VERIFIER_READY, "需要 workpaper-verifier")
+    def test_cross_chunk_baseline_reuse_and_failed_first_chunk_isolation(self):
+        # Case A: chunk 1 passes -> chunk 2 reuses verified baseline (no second baseline recalc)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first = _subject_fixture(root / "first", error_cell=True, accepted_error=True)
+            second = _subject_fixture(root / "second", error_cell=True, accepted_error=True)
+            second["template"] = first["template"]
+            manifests: list[dict] = []
+
+            def fake_process(command):
+                if "fill-batch" in command:
+                    manifest = json.loads(Path(command[-1]).read_text(encoding="utf-8"))
+                    manifests.append(manifest)
+                    return ProcessResult(0, json.dumps({"results": _write_plan_jobs(manifest)}), "", command)
+                return real_run_process(command)
+
+            with patch("workpaper_quickfill.subjects.identify", return_value=(TEMPLATE_ID, LAYOUT)), \
+                 patch.object(batch_fill, "run_process", side_effect=fake_process), \
+                 patch.object(batch_fill, "_resolve_powershell", return_value="powershell"):
+                payload = fill_excel_batch([first, second], verifier=VERIFIER, excel_chunk_size=1)
+
+            self.assertTrue(payload["passed"], payload["results"])
+            self.assertEqual(payload["excelBatchCalls"], 2)
+            self.assertEqual(payload["baselineRecalcsSaved"], 1)
+            self.assertEqual(len([j for j in manifests[0]["jobs"] if j.get("sheets") == []]), 1)
+            self.assertEqual(len([j for j in manifests[1]["jobs"] if j.get("sheets") == []]), 0)
+            for result in payload["results"]:
+                self.assertTrue(result["passed"], result["failures"])
+                self.assertTrue(result["verificationEffective"]["passed"])
+
+        # Case B: chunk 1 fails -> chunk 2 MUST NOT inherit unexecuted baseline; it runs its own and passes
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first = _subject_fixture(root / "first", error_cell=True, accepted_error=True)
+            second = _subject_fixture(root / "second", error_cell=True, accepted_error=True)
+            second["template"] = first["template"]
+            manifests_b: list[dict] = []
+
+            def fake_fail_first(command):
+                if "fill-batch" in command:
+                    manifest = json.loads(Path(command[-1]).read_text(encoding="utf-8"))
+                    manifests_b.append(manifest)
+                    if len(manifests_b) == 1:
+                        return ProcessResult(1, "", "engine failed", command)
+                    return ProcessResult(0, json.dumps({"results": _write_plan_jobs(manifest)}), "", command)
+                return real_run_process(command)
+
+            with patch("workpaper_quickfill.subjects.identify", return_value=(TEMPLATE_ID, LAYOUT)), \
+                 patch.object(batch_fill, "run_process", side_effect=fake_fail_first), \
+                 patch.object(batch_fill, "_resolve_powershell", return_value="powershell"):
+                payload_b = fill_excel_batch([first, second], verifier=VERIFIER, excel_chunk_size=1)
+
+            self.assertFalse(payload_b["passed"])
+            self.assertEqual(payload_b["baselineRecalcsSaved"], 0)
+            self.assertEqual(len([j for j in manifests_b[1]["jobs"] if j.get("sheets") == []]), 1)
+            self.assertFalse(payload_b["results"][0]["passed"])
+            self.assertTrue(payload_b["results"][1]["passed"], payload_b["results"][1]["failures"])
+            self.assertTrue(payload_b["results"][1]["verificationEffective"]["passed"])
+
+    @unittest.skipUnless(VERIFIER_READY, "需要 workpaper-verifier")
     def test_excel_chunk_size_splits_serial_calls_and_matches_single_batch(
         self,
     ):

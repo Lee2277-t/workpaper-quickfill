@@ -642,6 +642,10 @@ class CellsEndToEndTests(unittest.TestCase):
 
 
 class ExpenseEndToEndTests(unittest.TestCase):
+    def setUp(self):
+        if _resolve_node() is None or _resolve_expense_home() is None:
+            self.skipTest("需要 Node.js 与底稿填充助手目录（expense-core.js）")
+
     def _expense_fixture(self, root: Path):
         inputs = root / "inputs"
         inputs.mkdir()
@@ -650,10 +654,6 @@ class ExpenseEndToEndTests(unittest.TestCase):
         return fx, delivery, delivery / "out.xlsx"
 
     def test_e1_expense_plan_rejects_year_mismatch_and_bad_month(self):
-        self.assertIsNotNone(_resolve_node(), "E1 需要本机 Node.js 费用规划器")
-        self.assertIsNotNone(
-            _resolve_expense_home(), "E1 需要底稿填充助手目录（expense-core.js）"
-        )
 
         # HC runs profit_plan.cjs, which checks the journal year against
         # toc.periodEnd.  Put the journal year in a real "年" column.

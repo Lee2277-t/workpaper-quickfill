@@ -37,6 +37,7 @@ from .excel_common import (
     _same_path, _text_value, _validate_verify_flags, _values_equal, _verification_command,
 )
 from .excel_daemon import is_daemon_enabled
+from .subjects import _is_amount_title
 from .runner import run_process
 
 
@@ -72,7 +73,37 @@ def _read_json_dict(path: Path, failure_type: str) -> dict[str, Any]:
     return data
 
 
-def _merged_range(ws: Any, row: int, col: int) -> str | None:
+def _build_merged_lookup(ws: Any) -> tuple[dict[tuple[int, int], str], list[tuple[int, int, int, int, str]]]:
+    cell_map: dict[tuple[int, int], str] = {}
+    large_ranges: list[tuple[int, int, int, int, str]] = []
+    for merged in ws.merged_cells.ranges:
+        label = str(merged)
+        span = (merged.max_row - merged.min_row + 1) * (merged.max_col - merged.min_col + 1)
+        if span <= 2048:
+            for r in range(merged.min_row, merged.max_row + 1):
+                for c in range(merged.min_col, merged.max_col + 1):
+                    cell_map.setdefault((r, c), label)
+        else:
+            large_ranges.append((merged.min_row, merged.max_row, merged.min_col, merged.max_col, label))
+    return cell_map, large_ranges
+
+
+def _merged_range(
+    ws: Any,
+    row: int,
+    col: int,
+    *,
+    lookup: tuple[dict[tuple[int, int], str], list[tuple[int, int, int, int, str]]] | None = None,
+) -> str | None:
+    if lookup is not None:
+        cell_map, large_ranges = lookup
+        hit = cell_map.get((row, col))
+        if hit is not None:
+            return hit
+        for min_r, max_r, min_c, max_c, label in large_ranges:
+            if min_r <= row <= max_r and min_c <= col <= max_c:
+                return label
+        return None
     for merged in ws.merged_cells.ranges:
         if (
             merged.min_row <= row <= merged.max_row
@@ -89,10 +120,17 @@ def _is_formula(cell: Any) -> bool:
     )
 
 
-def _ensure_blank_target(ws: Any, row: int, col: int, *, sheet: str) -> None:
+def _ensure_blank_target(
+    ws: Any,
+    row: int,
+    col: int,
+    *,
+    sheet: str,
+    merged_lookup: tuple[dict[tuple[int, int], str], list[tuple[int, int, int, int, str]]] | None = None,
+) -> None:
     cell = ws.cell(row=row, column=col)
     coord = f"{get_column_letter(col)}{row}"
-    merged = _merged_range(ws, row, col)
+    merged = _merged_range(ws, row, col, lookup=merged_lookup)
     if merged is not None:
         _fail(
             "excel_target_merged",
@@ -110,6 +148,12 @@ def _ensure_blank_target(ws: Any, row: int, col: int, *, sheet: str) -> None:
         )
 
 
+def _is_zero(value: Any) -> bool:
+    if isinstance(value, str):
+        return bool(re.fullmatch(r"[¥￥]?[+-]?(?:0+|0{1,3}(?:,000)+)(?:\.0+)?", value.strip()))
+    return not isinstance(value, bool) and value == 0
+
+
 def _convert_row_value(
     value: Any, value_type: str, label: str
 ) -> tuple[Any, bool] | None:
@@ -119,7 +163,7 @@ def _convert_row_value(
         return _date_value(value, label), False
     if value_type == "text":
         return _text_value(value, label), True
-    if value_type == "number":
+    if value_type in ("number", "amount"):
         return _number_value(value, label), False
     # auto: preserve Excel strings as text (leading zeros!), convert only
     # unambiguous scalar types.
@@ -238,6 +282,7 @@ def _plan_cells(
         _fail("excel_template_invalid", f"无法读取 Excel 模板：{exc}")
 
     try:
+        merged_cache: dict[str, tuple[dict[tuple[int, int], str], list[tuple[int, int, int, int, str]]]] = {}
         source_cfg = profile.get("source") or {}
         default_header_row = _require_int(
             source_cfg.get("headerRow", 1), "source.headerRow", 1
@@ -257,6 +302,8 @@ def _plan_cells(
         planned_targets: dict[tuple[str, int, int], Any] = {}
         sheet_counts: dict[str, int] = {}
 
+        skipped = set()
+
         def add_op(
             sheet_name: str,
             row: int,
@@ -264,14 +311,18 @@ def _plan_cells(
             value: Any,
             text_flag: bool,
             date_flag: bool = False,
+            skip: bool = False,
         ) -> None:
             coord = f"{get_column_letter(col)}{row}"
             key = (sheet_name, row, col)
-            if key in planned_targets:
+            if key in planned_targets or key in skipped:
                 _fail(
                     "excel_duplicate_target",
                     f"profile 重复写入目标格 {sheet_name}!{coord}。",
                 )
+            if skip:
+                skipped.add(key)
+                return
             op: dict[str, Any] = {"cell": coord, "value": value}
             if text_flag:
                 op["text"] = True
@@ -288,7 +339,9 @@ def _plan_cells(
             for i, rule in enumerate(profile.get("fixed") or [])
             if isinstance(rule, dict) and "source" in rule
         }
-        fixed_cells = _read_cells(source_wb, refs.values())
+        headers = {i: (sheet, default_header_row, col) for i, (sheet, row, col) in refs.items()
+                   if row > default_header_row}
+        fixed_cells = _read_cells(source_wb, [*refs.values(), *headers.values()])
         # Fixed cells -----------------------------------------------------
         for index, rule in enumerate(profile.get("fixed") or []):
             label = f"fixed[{index}]"
@@ -322,10 +375,10 @@ def _plan_cells(
                 value = rule.get("value")
                 from_source = False
             value_type = rule.get("type", "auto")
-            if value_type not in {"auto", "text", "number", "date"}:
+            if value_type not in {"auto", "text", "number", "amount", "date"}:
                 _fail(
                     "excel_profile_invalid",
-                    f"{label}.type 只支持 auto/text/number/date。",
+                    f"{label}.type 只支持 auto/text/number/amount/date。",
                 )
             declared_text = rule.get("text")
             if declared_text is not None and not isinstance(declared_text, bool):
@@ -344,11 +397,11 @@ def _plan_cells(
                         f"{label}.text 与 type=text 冲突。",
                     )
                 text_argument = True
-            elif value_type == "number":
+            elif value_type in ("number", "amount"):
                 if declared_text is True:
                     _fail(
                         "excel_profile_invalid",
-                        f"{label}.text 与 type=number 冲突。",
+                        f"{label}.text 与 type={value_type} 冲突。",
                     )
                 text_argument = False
             else:
@@ -358,11 +411,20 @@ def _plan_cells(
                 text_flag=text_argument,
                 label=label,
                 from_source=from_source,
-                value_type=value_type,
+                value_type="number" if value_type == "amount" else value_type,
             )
             if converted is None:
                 continue
             op_value, text_flag = converted
+
+            skip = False
+            if value_type not in ("date", "text") and not declared_text and _is_zero(op_value):
+                title = getattr(fixed_cells.get(headers.get(index)), "value", None)
+                if not title and row > 1:
+                    title = target_ws.cell(1, col).value
+                if not title and col > 1:
+                    title = target_ws.cell(row, col - 1).value
+                skip = value_type == "amount" or _is_amount_title(title)
 
             # previous, if supplied, is the expected current value.
             if "previous" in rule:
@@ -373,11 +435,20 @@ def _plan_cells(
                         "excel_target_formula",
                         f"目标格 {sheet_name}!{coord} 是公式格；默认拒绝写入。",
                     )
-                merged = _merged_range(target_ws, row, col)
+                merged_lookup = merged_cache.get(sheet_name)
+                if merged_lookup is None:
+                    merged_lookup = _build_merged_lookup(target_ws)
+                    merged_cache[sheet_name] = merged_lookup
+                merged = _merged_range(target_ws, row, col, lookup=merged_lookup)
                 if merged is not None:
                     _fail(
                         "excel_target_merged",
                         f"目标格 {sheet_name}!{coord} 位于合并区域 {merged}；默认拒绝写入。",
+                    )
+                if skip and not _is_blank(current):
+                    _fail(
+                        "excel_target_not_empty",
+                        f"目标格 {sheet_name}!{coord} 已有内容，跳过零金额会保留旧值，请先核实模板。",
                     )
                 if not _values_equal(current, previous):
                     _fail(
@@ -385,7 +456,13 @@ def _plan_cells(
                         f"目标格 {sheet_name}!{coord} 当前值与 profile.previous 不符；已拒绝写入。",
                     )
             else:
-                _ensure_blank_target(target_ws, row, col, sheet=sheet_name)
+                merged_lookup = merged_cache.get(sheet_name)
+                if merged_lookup is None:
+                    merged_lookup = _build_merged_lookup(target_ws)
+                    merged_cache[sheet_name] = merged_lookup
+                _ensure_blank_target(
+                    target_ws, row, col, sheet=sheet_name, merged_lookup=merged_lookup
+                )
             add_op(
                 sheet_name,
                 row,
@@ -393,6 +470,7 @@ def _plan_cells(
                 op_value,
                 text_flag,
                 date_flag=value_type == "date",
+                skip=skip,
             )
 
         # Rows ------------------------------------------------------------
@@ -460,7 +538,7 @@ def _plan_cells(
             mapping = rule.get("map")
             if not isinstance(mapping, list) or not mapping:
                 _fail("excel_profile_invalid", f"{label}.map 必须是非空数组。")
-            map_specs: list[tuple[str, int, str]] = []
+            map_specs: list[tuple[str, int, str, bool]] = []
             for map_index, item in enumerate(mapping):
                 if not isinstance(item, dict):
                     _fail(
@@ -477,12 +555,15 @@ def _plan_cells(
                     item.get("target"), f"{label}.map[{map_index}].target"
                 )
                 value_type = item.get("type", "auto")
-                if value_type not in {"auto", "text", "number", "date"}:
+                if value_type not in {"auto", "text", "number", "amount", "date"}:
                     _fail(
                         "excel_profile_invalid",
-                        f"{label}.map[{map_index}].type 只支持 auto/text/number/date。",
+                        f"{label}.map[{map_index}].type 只支持 auto/text/number/amount/date。",
                     )
-                map_specs.append((source_key, target_col, value_type))
+                is_money = value_type == "amount" or (
+                    value_type in ("auto", "number") and _is_amount_title(semantic_columns[source_key])
+                )
+                map_specs.append((source_key, target_col, value_type, is_money))
 
             # Resolve source headers and rows.
             resolved_headers = _source_header_columns(
@@ -533,6 +614,10 @@ def _plan_cells(
                 )
             # Determine how many existing blank target rows are usable. We
             # never insert or shift rows.
+            merged_lookup = merged_cache.get(sheet_name)
+            if merged_lookup is None:
+                merged_lookup = _build_merged_lookup(target_ws)
+                merged_cache[sheet_name] = merged_lookup
             if last_data_row is not _MISSING:
                 capacity = int(last_data_row) - first_data_row + 1
             elif stop_key_col is not None:
@@ -571,7 +656,7 @@ def _plan_cells(
                         cell = target_ws.cell(row=row_idx, column=col_idx)
                         if (
                             _is_formula(cell)
-                            or _merged_range(target_ws, row_idx, col_idx) is not None
+                            or _merged_range(target_ws, row_idx, col_idx, lookup=merged_lookup) is not None
                             or not _is_blank(cell.value)
                         ):
                             blocked = True
@@ -590,12 +675,12 @@ def _plan_cells(
                 target_row = first_data_row + offset
                 for _col in target_cols:
                     _ensure_blank_target(
-                        target_ws, target_row, _col, sheet=sheet_name
+                        target_ws, target_row, _col, sheet=sheet_name, merged_lookup=merged_lookup
                     )
             # Build per-cell writes. Blank source cells are left blank.
             for offset, (source_row_number, values) in enumerate(source_rows):
                 target_row = first_data_row + offset
-                for source_key, target_col, value_type in map_specs:
+                for source_key, target_col, value_type, is_money in map_specs:
                     converted = _convert_row_value(
                         values.get(source_key),
                         value_type,
@@ -611,13 +696,14 @@ def _plan_cells(
                         op_value,
                         text_flag,
                         date_flag=value_type == "date",
+                        skip=is_money and _is_zero(op_value),
                     )
             if capacity > len(source_rows):
                 # Do not fail for a few spare rows: explicit ranges commonly
                 # reserve room for later additions. Record a harmless count.
                 pass
 
-        if not ops:
+        if not ops and not skipped:
             _fail(
                 "excel_no_writes",
                 "profile 预检后没有任何可写单元格（源值均为空）；已拒绝生成空输出。",
@@ -625,6 +711,8 @@ def _plan_cells(
         return {
             "ops": ops,
             "expected": planned_targets,
+            "skippedZeroAmounts": len(skipped),
+            "skippedZeroTargets": sorted(skipped),
             "cellCount": sum(len(items) for items in ops.values()),
             "sheetCounts": sheet_counts,
             "warnings": [],
@@ -771,6 +859,8 @@ def _prepare_cells_job(
             "cellCount": plan["cellCount"],
             "sheetCounts": plan["sheetCounts"],
         }
+        if plan.get("skippedZeroAmounts"):
+            result["plan"]["skippedZeroAmounts"] = plan["skippedZeroAmounts"]
         if dry_run:
             result["dryRun"] = True
             return done(True, 0)
@@ -914,6 +1004,7 @@ def _finalize_cells_verified_job(
         prepared["overwrite"],
         prepared["plan"]["expected"],
         result,
+        expected_blank=prepared["plan"].get("skippedZeroTargets", ()),
     )
     return _finish_cells_result(result, started, True, 0)
 
@@ -1034,7 +1125,12 @@ def fill_excel(
 
             if not verify:
                 _install_checked_workbook(
-                    temp_out, out_path, overwrite, plan["expected"], result
+                    temp_out,
+                    out_path,
+                    overwrite,
+                    plan["expected"],
+                    result,
+                    expected_blank=plan.get("skippedZeroTargets", ()),
                 )
                 return _finish_cells_result(result, started, True, 0)
 

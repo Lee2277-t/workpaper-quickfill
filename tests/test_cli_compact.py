@@ -40,6 +40,24 @@ class CliCompactTests(unittest.TestCase):
         self.assertEqual(text.count("\n"), 1)
         self.assertTrue(text.endswith("\n"))
 
+    def test_batch_summary_preserves_exit_code_and_failure(self):
+        payload = {"command": "fill-batch", "passed": False, "exitCode": 1,
+                   "total": 1, "passedCount": 0, "failedCount": 1,
+                   "results": [{"passed": False, "exitCode": 1,
+                                "failures": [{"type": "excel_verification_failed"}],
+                                "verificationCommand": ["private-path"]}]}
+        args = ["fill-batch", "--manifest", "jobs.json"]
+        for flags in (["--summary"], ["--summary", "--compact"]):
+            rc, output = self._run(args + flags, payload, code=1)
+            self.assertEqual(rc, 1)
+            self.assertEqual(len(output.splitlines()), 1)
+            self.assertIn("excel_verification_failed", output)
+            self.assertNotIn("private-path", output)
+            self.assertFalse(json.loads(output)["passed"])
+        _, full = self._run(args, payload, code=1)
+        self.assertEqual(json.loads(full), payload)
+        self.assertIn("private-path", full)
+
     def test_subjects_compact_preserves_all_fields(self):
         payload = {"command": "subjects", "acceptance": {"status": "blocked"},
                    "blankRecalcErrors": {"表 !C3": "#REF!"}, "tables": {"表 ": {}}}

@@ -3,6 +3,62 @@
 > 适用范围：本仓库 `quickfill.py` 的 Excel 底稿填写路线。示例只使用合成占位名称与相对路径；请按本次项目替换模板、数据、profile 和输出路径。原模板、原始单据与 profile 均只读，所有产物写入独立工作副本。  
 > 约定：命令均在仓库根目录执行；`python` 指当前环境的 Python 3.11+。所有命令向 stdout 输出 JSON：`exitCode=0` 表示通过，`1` 表示写入或填后审核失败，`2` 表示参数、计划门禁、预检或环境错误。自动化调用可加 `--compact` 输出单行 JSON（`fill-batch` 同时去掉逐任务 `assessment.steps`；排障时移除该参数）。
 
+## 从余额表生成科目配置草稿
+
+Agent 已从本次资料核实目标行和完整科目编码时，可用 `draft-subject` 生成 `kind: "subject"` 的余额表配置。下例中的编码为合成示例，目标行从 1 开始计数。
+
+```powershell
+python -B quickfill.py draft-subject --template "templates/FI 应付股利.xlsx" --data "data/余额表.xlsx" --balance "应付股利审定表!6=9001" --profile-out "fi-draft.json" --compact
+if ($LASTEXITCODE -eq 0) {
+    python -B quickfill.py fill --template "templates/FI 应付股利.xlsx" --data "data/余额表.xlsx" --profile "fi-draft.json" --out "交付/FI.xlsx" --dry-run --compact
+}
+```
+
+- 每行使用一个 `--balance "工作表!行号=编码"`。程序按登记模板的指纹和可填行校验，识别双行表头并核对所选科目的名称、币种、金额精度及余额滚动关系。若多个工作表都像余额表，请用 `--source-sheet "本期余额表"` 指定。缺失、重复或需要拆分的编码请先核实，涉及辅助核算的复杂映射可手工填写 profile。
+- 默认只返回 JSON。指定 `--profile-out` 时只新建配置文件，已有文件保持原状。输出的 `sourceRows` 按 `profile.entries` 的顺序列出来源行号。请复核科目名称、目标行含义、主体和期间。草稿包含科目编码及名称，按项目资料保管。
+- 草稿通过只说明所选映射通过计划检查。命令不自动分配目标行，不推断跨表关系，不代签既有错误。失败时请勿沿用同名旧配置。
+
+## 从序时账生成科目配置草稿
+
+```powershell
+python -B quickfill.py draft-subject --template "templates/HR 研发费用.xlsx" --data "data/序时账.xlsx" --journal "研发费用审定表!6=借:660401" --period-end 2026-12-31 --profile-out "hr-draft.json" --compact
+```
+
+- 每个目标行使用一个 `--journal`。同一行需要汇总多个完整编码时用英文逗号分隔，如 `借:660401,660402`。借方列报取本币借方减贷方，贷方列报相反。请先确认方向和编码范围。一个任务只选余额表或序时账之一。
+- 支持月、日分列的序时账，摘要、科目编码和名称在 E 至 G 列，借贷本币金额分别在 K、M 列。多个候选表时用 `--source-sheet` 指定。程序按必填截止日所在年份校验所选编码的月日，晚于截止日会失败。账簿实际年份、币种和单位仍需复核。
+- `journalStats` 给出计入行数、跳过的损益结转行数和日期核对行数。无法确定范围的结转摘要会阻止生成。草稿不复制凭证摘要或逐笔金额。
+
+## 批量生成科目配置
+
+将已核实的映射保存为 `request.json`。同一清单可混合两类任务，工作簿和交付路径相对该清单解析。需要指定工作表时，在对应任务中增加 `sourceSheet`。
+
+```json
+{
+  "jobs": [
+    {
+      "template": "templates/FI 应付股利.xlsx", "data": "data/余额表.xlsx",
+      "out": "交付/FI.xlsx", "balance": ["应付股利审定表!6=9001"]
+    },
+    {
+      "template": "templates/HR 研发费用.xlsx", "data": "data/序时账.xlsx",
+      "out": "交付/HR.xlsx", "journal": ["研发费用审定表!6=借:660401"],
+      "periodEnd": "2026-12-31"
+    }
+  ]
+}
+```
+
+```powershell
+python -B quickfill.py draft-batch --manifest "request.json" --out-dir "草稿01" --compact
+if ($LASTEXITCODE -eq 0) {
+    python -B quickfill.py fill-batch --manifest "草稿01/jobs.json" --dry-run --summary
+}
+```
+
+全部任务通过计划检查后，程序在新目录中保存每个科目的 JSON 和 `jobs.json`。已有目录、已存在或重复的交付路径、输入路径冲突、无效映射都会阻止整批生成。清单内的配置路径相对 `jobs.json`，工作簿路径为本机绝对路径，请将整个目录按项目资料保管。
+
+以上两步均不写入 Excel，也不会自动添加 `confirm` 或 `verify`。逐项复核时去掉 `--summary` 查看完整预演，核实主体、期间、目标行和金额，再按下文流程完成签认、填写和填后审核。
+
 ## 0. 总览矩阵：先判断走哪条路线
 
 | 场景 | 规模与依据 | 触发条件 | 标准路线 | 原模板公式 | 既有错误签认 |
@@ -44,9 +100,15 @@ python -B quickfill.py fill --template "templates/EQ 固定资产.xlsx" --data "
 批量（多个模板、同一种或混合 profile，共用一次 Excel 写入与审核）：
 
 ```powershell
-python -B quickfill.py fill-batch --manifest "jobs.json" --dry-run --compact
+python -B quickfill.py fill-batch --manifest "jobs.json" --dry-run --summary
 python -B quickfill.py fill-batch --manifest "jobs.json" --compact
 ```
+
+Agent 可一次提交多个任务，按清单顺序读取 `results`。预演只生成计划。正式执行也可以使用 `--summary`。若需要留存完整报告，正式执行时去掉摘要选项，把完整 JSON 保存在本地，避免为查看详情重复写入。
+
+- `--summary` 输出单行 JSON，保留退出码、从 0 开始的任务序号、写入数量、计划提醒、失败、例外和未核对项。核对 `verification` 原始结果与 `verificationEffective` 应用既有签认后的结果，留意 `planWarnings` 和 `uncertainMappings`。若各项未核对清单和计数相同且清单非空，按 `assessment.detailsRef` 读取顶层 `commonAssessment` 里的 `notEvaluated` 和 `counts`。每项单独保留审核状态和例外。
+- 摘要省略逐项计划、执行命令和详细检查步骤，仍含模板与输出路径。需查看计划用 `--compact`，需逐步排查时去掉两个选项。同时指定两个选项时按摘要输出。
+- 同一批次的 `subject` 任务重复使用同一路径的余额表或序时账时，仅复用文件内容、工作表和读取列数相同且已完整读取的行。每项仍独立核对科目、金额和适用期间。只对不超过 16 MiB 的 xlsx/xlsm 文件启用复用，缓存行的估算预算为 48 MiB。超过预算仍可按原方式读取，计划阶段结束即释放缓存。
 
 `jobs.json` 的每个任务至少包含 `template`、`data`、`out`、`profile`，可选 `verify`、`requireTie`、`cacheDir`、`priorData` 等：
 

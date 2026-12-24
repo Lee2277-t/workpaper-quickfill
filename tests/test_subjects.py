@@ -103,6 +103,47 @@ class SubjectTests(unittest.TestCase):
         del self.entry["balance"]
         self.entry["journal"] = {"codes": ["600101"], "direction": "贷"}
 
+    def test_zero_balance_cells_skipped_but_totals_still_checked(self):
+        self.ws["G3"] = 0
+        self.ws["J3"] = 140
+        plan = self.raw_plan()
+        self.assertEqual(plan["skippedZeroAmounts"], 1)
+        self.assertEqual(plan["cellCount"], 2)
+        self.assertEqual([c["col"] for c in plan["jobs"][0]["plan"][0]["cells"]], [2, 4])
+        self.assertEqual(plan["totals"][0]["cents"], 14000)
+        self.ws["J3"] = 140.01
+        self.assertFalse(self.run_fill()["passed"])
+
+    def test_zero_only_balance_distinct_from_missing_amounts(self):
+        for col in "EFGHIJ":
+            self.ws[col + "3"] = 0
+        result = self.run_fill()
+        self.assertTrue(result["passed"], result["failures"])
+        self.assertEqual(result["fill"]["plannedCells"], 0)
+        self.assertEqual(result["plan"]["skippedZeroAmounts"], 3)
+        self.assertEqual(result["plan"]["totalChecks"], 1)
+        for col in "EFGHIJ":
+            self.ws[col + "3"] = None
+        self.assertFalse(self.run_fill()["passed"])
+
+    def test_zero_journal_net_retains_period_and_check(self):
+        self.prepare_journal()
+        self.ws["K3"] = 20.10
+        self.profile["toc"] = {"periodEnd": "2026/12/31"}
+        plan = self.raw_plan()
+        self.assertEqual([job["sheet"] for job in plan["jobs"]], ["目录"])
+        self.assertEqual(plan["totals"][0]["cents"], 0)
+        self.assertEqual(plan["current"]["periodChecked"], 3)
+
+    def test_zero_field_preserves_identifier(self):
+        del self.entry["balance"]
+        self.entry["fields"] = {"B": "A3", "C": "F3"}
+        self.ws["F3"] = "-0.00"
+        self.ws["A3"] = "000"
+        plan = self.raw_plan()
+        self.assertEqual(plan["cellCount"], 1)
+        self.assertEqual(plan["jobs"][0]["plan"][0]["cells"][0]["value"], "000")
+
     def test_coverage(self):
         result, rc = dispatch(build_parser().parse_args(["subjects"]))
         self.assertEqual(rc, 0)
