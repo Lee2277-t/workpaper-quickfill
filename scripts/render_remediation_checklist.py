@@ -994,8 +994,8 @@ def check() -> int:
             file=sys.stderr,
         )
         return 1
-    current = CHECKLIST_PATH.read_bytes()
-    if current != expected:
+    current = CHECKLIST_PATH.read_bytes().replace(b"\r\n", b"\n")
+    if current != expected.replace(b"\r\n", b"\n"):
         print(
             "[remediation-checklist] FAILED: docs/template-remediation-checklist.md 与当前证据"
             "不一致或已陈旧；请重新运行 "

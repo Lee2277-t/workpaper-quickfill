@@ -1487,7 +1487,7 @@ def check() -> int:
             file=sys.stderr,
         )
         return 1
-    if PACK_PATH.read_bytes() != expected:
+    if PACK_PATH.read_bytes().replace(b"\r\n", b"\n") != expected.replace(b"\r\n", b"\n"):
         print(
             "[maintainer-pack] FAILED: docs/maintainer-defect-pack.md 与当前证据不一致或已陈旧；"
             "请重新运行 python -B scripts/render_maintainer_pack.py build",
