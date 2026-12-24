@@ -17,13 +17,22 @@ jobs:
       PYTHONIOENCODING: utf-8
       PYTHONUTF8: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          path: workpaper-quickfill
+      - uses: actions/checkout@v7
+        with:
+          repository: Lee2277-t/workpaper-verifier
+          path: workpaper-verifier
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: pip
-          cache-dependency-path: requirements-dev.txt
+          cache-dependency-path: workpaper-quickfill/requirements-dev.txt
       - name: install dependencies
-        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+        run: python -m pip install --disable-pip-version-check -r workpaper-quickfill/requirements-dev.txt -r workpaper-verifier/requirements.txt
       - name: quick checks and unit tests
+        working-directory: workpaper-quickfill
+        env:
+          WORKPAPER_VERIFIER_HOME: ${{ github.workspace }}\workpaper-verifier
         run: python -B scripts/ci.py --full

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="Workpaper QuickFill workflow">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <style>
+      .title { font: 700 18px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f8fafc; }
+      .sub { font: 400 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #94a3b8; }
+      .box-title { font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e2e8f0; }
+      .box-body { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #cbd5e1; }
+      .tag { font: 600 10px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #0f172a; }
+    </style>
+  </defs>
+  <rect width="920" height="260" rx="14" fill="url(#bg)"/>
+  <text x="32" y="38" class="title">Workpaper QuickFill v0.2.0 · Offline Template Filling &amp; Verification Pipeline</text>
+  <text x="32" y="58" class="sub">Zero AI table-filling · Originals stay read-only · Zero-amount cells left blank by default · JSON + Exit Code</text>
+
+  <!-- Step 1 -->
+  <rect x="32" y="88" width="185" height="118" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <rect x="44" y="98" width="52" height="18" rx="9" fill="#38bdf8"/>
+  <text x="70" y="110" text-anchor="middle" class="tag">INPUTS</text>
+  <text x="44" y="136" class="box-title">Templates &amp; Data</text>
+  <text x="44" y="156" class="box-body">Excel .xlsx / Word .docx</text>
+  <text x="44" y="173" class="box-body">TB / Journal / Roster</text>
+  <text x="44" y="190" class="box-body">profile.json (read-only)</text>
+
+  <line x1="217" y1="147" x2="253" y2="147" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <rect x="255" y="88" width="185" height="118" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <rect x="267" y="98" width="60" height="18" rx="9" fill="#a78bfa"/>
+  <text x="297" y="110" text-anchor="middle" class="tag">PREFLIGHT</text>
+  <text x="267" y="136" class="box-title">Draft &amp; Dry-Run</text>
+  <text x="267" y="156" class="box-body">draft-subject / batch</text>
+  <text x="267" y="173" class="box-body">fill --dry-run</text>
+  <text x="267" y="190" class="box-body">check-eq / eq-evidence</text>
+
+  <line x1="440" y1="147" x2="476" y2="147" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <rect x="478" y="88" width="185" height="118" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <rect x="490" y="98" width="46" height="18" rx="9" fill="#fbbf24"/>
+  <text x="513" y="110" text-anchor="middle" class="tag">FILL</text>
+  <text x="490" y="136" class="box-title">Preserve &amp; Write Copy</text>
+  <text x="490" y="156" class="box-body">xlsx_fast / Excel COM</text>
+  <text x="490" y="173" class="box-body">Word batch engine</text>
+  <text x="490" y="190" class="box-body">fill-batch --summary</text>
+
+  <line x1="663" y1="147" x2="699" y2="147" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <rect x="701" y="88" width="187" height="118" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="713" y="98" width="54" height="18" rx="9" fill="#34d399"/>
+  <text x="740" y="110" text-anchor="middle" class="tag">VERIFY</text>
+  <text x="713" y="136" class="box-title">workpaper-verifier</text>
+  <text x="713" y="156" class="box-body">Formulas &amp; VBA intact</text>
+  <text x="713" y="173" class="box-body">Errors / SUM / Dates</text>
+  <text x="713" y="190" class="box-body">Readback guard -&gt; JSON</text>
+
+  <text x="32" y="236" class="sub">100% local execution · Clean-runner safe · Companion repos: workpaper-verifier (v1.1.0) &amp; workpaper-filler</text>
+</svg>

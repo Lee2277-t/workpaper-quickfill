@@ -1,5 +1,9 @@
 # Workpaper QuickFill
 
+**中文** · [English](README.en.md) · [Release v0.2.0](https://github.com/Lee2277-t/workpaper-quickfill/releases/tag/v0.2.0)
+
+![Workpaper QuickFill workflow](assets/workflow.svg)
+
 用 Excel 数据快速填写 Word 模板与 Excel 底稿模板，并在填写**之后**自动运行确定性审核，配合 [workpaper-verifier](https://github.com/Lee2277-t/workpaper-verifier) 使用。当前版本 `0.2.0`。
 
 > 本项目首版以“填得对、不破坏模板、错误早拦”为目标，不做 AI 填表，也不拿退出码 0 当成功。
@@ -23,7 +27,7 @@
 |---|---|---|
 | Word `.docx` | Excel 清单 | 按审定 profile / 手动规则批量生成；默认只处理**可见行**；支持一对多合并列、合并打印版、发函控制清单；自动做填后审核 |
 | Excel `.xlsx` | Excel 数据表 | 按 `kind: "cells"` profile 写固定单元格、既有空行；不插行、不删行；公式、样式、合并、VBA 由 `xlsx_fast.py` 保留；自动调用 `audit_verify.py` |
-| Excel `.xlsx`（2024 全科目） | 余额表、序时账、专项资料 | `kind: "subject"` 识别 130 个版本，按指定来源填写登记行；验收分级为 full-passed 16 / blocked 114 / sample-written 0 / registered 0，见[分级验收清单](docs/subject-acceptance.md)与[逐份范围](docs/subject-coverage.md) |
+| Excel `.xlsx`（2024 全科目） | 余额表、序时账、专项资料 | `kind: "subject"` 识别 130 个版本，按指定来源填写登记行；验收分级为 full-passed 23 / blocked 107 / sample-written 0 / registered 0，见[分级验收清单](docs/subject-acceptance.md)与[逐份范围](docs/subject-coverage.md) |
 | Excel `.xlsx`（HC、HD、HE、HF、HI、HJ、HK） | 本期 / 上期序时账 | 按 `kind: "expense"` 生成七类损益科目计划；通过 Excel COM 一次写入并重算；自动调用 `audit_verify.py`；可按 profile 明确接受列明的模板既有错误格 |
 
 首版暂不支持：
