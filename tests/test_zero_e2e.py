@@ -293,10 +293,14 @@ class ZeroE2ETests(unittest.TestCase):
                     stderr = ""
                 return _Proc()
 
+            fake_verifier = root / "fake_verifier"
+            fake_verifier.mkdir()
+            (fake_verifier / "xlsx_fast.py").write_text("", encoding="utf-8")
+            (fake_verifier / "audit_verify.py").write_text("", encoding="utf-8")
             with patch("workpaper_quickfill.excel_fill.run_process", side_effect=_tampered_patch):
                 res = fill_excel(
                     template=template, data=data, profile=profile_path,
-                    out=root / "bad_out.xlsx", verify=False,
+                    out=root / "bad_out.xlsx", verify=False, verifier=fake_verifier,
                 )
             self.assertFalse(res["passed"])
             self.assertEqual(res["failures"][0]["type"], "excel_readback_mismatch")
