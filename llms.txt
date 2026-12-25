@@ -1,0 +1,18 @@
+# workpaper-quickfill
+
+> Deterministic, offline CLI toolkit for filling Excel audit workpapers (`.xlsx`) and Word templates (`.docx`) from trial balances, journals, and rosters — with automatic post-fill verification via `workpaper-verifier`.
+
+## Key Commands
+
+- `python -B quickfill.py subjects [--template <xlsx>] [--compact]` — Inspect registered 2024 template versions (`130` templates: `full-passed: 23`, `blocked: 107`).
+- `python -B quickfill.py draft-subject --template <xlsx> --data <xlsx> --balance|--journal <mapping> --profile-out <json>` — Draft a `kind: "subject"` profile without launching Excel.
+- `python -B quickfill.py draft-batch --manifest <request.json> --out-dir <dir>` — Draft profiles and a `fill-batch` manifest.
+- `python -B quickfill.py fill --template <xlsx|docx> --data <xlsx> --profile <json> --out <out> [--dry-run] [--compact] [--check-hygiene] [--sarif <path>]` — Fill copy and verify.
+- `python -B quickfill.py fill-batch --manifest <jobs.json> [--dry-run] [--summary]` — Batch orchestration with shared read-only ledger caching.
+- `python -B quickfill.py check-eq --workpaper <xlsx> --cards <xls|xlsx> --statement <xls|xlsx> --period-end <YYYY-MM-DD>` — Read-only EQ reconciliation.
+- `python -B scripts/ci.py --full` — Run syntax, JSON, template status, unit tests, and benchmark self-test.
+
+## Companion Repos
+
+- `workpaper-verifier`: https://github.com/Lee2277-t/workpaper-verifier
+- `workpaper-filler`: https://github.com/Lee2277-t/workpaper-filler
