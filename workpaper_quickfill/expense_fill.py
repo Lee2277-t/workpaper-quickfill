@@ -541,6 +541,8 @@ def _prepare_expense_job(
     allow_expense_warnings: bool = False,
     require_tie: bool = False,
     defer_adapter: bool = False,
+    check_hygiene: bool = False,
+    sarif: str | None = None,
 ) -> dict[str, Any]:
     """Validate and plan one expense/subject job without touching ``--out``."""
 
@@ -724,6 +726,8 @@ def _prepare_expense_job(
                     cache_dir=cache_dir,
                     allow_placeholders=allow_placeholders,
                     recalc=recalc,
+                    check_hygiene=check_hygiene,
+                    sarif=sarif,
                 )
 
         registered_snapshot: Path | None = None
@@ -1258,6 +1262,8 @@ def fill_expense(
     allow_expense_warnings: bool = False,
     require_tie: bool = False,
     excel_daemon: bool = False,
+    check_hygiene: bool = False,
+    sarif: str | None = None,
 ) -> dict[str, Any]:
     """Build a registered or expense plan, then run the shared Excel audit pipeline."""
 
@@ -1294,6 +1300,8 @@ def fill_expense(
             node=node,
             allow_expense_warnings=allow_expense_warnings,
             require_tie=require_tie,
+            check_hygiene=check_hygiene,
+            sarif=sarif,
         )
         result = prepared["result"]
         if prepared.get("finished"):

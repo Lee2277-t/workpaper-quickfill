@@ -92,6 +92,8 @@ def build_parser() -> argparse.ArgumentParser:
     excel.add_argument("--cache-dir", help="模板指纹缓存目录（传给 workpaper-verifier）")
     excel.add_argument("--cutoff", help="基准日 YYYY-MM-DD（Excel 填后审核）")
     excel.add_argument("--allow-placeholders", action="store_true", help="Excel 填后审核允许模板占位符")
+    excel.add_argument("--check-hygiene", action="store_true", help="透传给 workpaper-verifier：检查外链、隐藏表、易失性公式、循环引用与硬编码覆盖")
+    excel.add_argument("--sarif", help="透传给 workpaper-verifier：导出 SARIF 2.1.0 报告路径")
     excel.add_argument("--recalc", action="store_true", help="Excel 填后审核前用 Excel 重算")
     excel.add_argument(
         "--excel-daemon",

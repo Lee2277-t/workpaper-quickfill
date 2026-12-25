@@ -782,6 +782,8 @@ def _prepare_cells_job(
     recalc: bool = False,
     verifier: str | Path | None = None,
     require_tie: bool = False,
+    check_hygiene: bool = False,
+    sarif: str | None = None,
 ) -> dict[str, Any]:
     """Validate and plan one cells job without running the write engine."""
 
@@ -877,6 +879,8 @@ def _prepare_cells_job(
             cache_dir=cache_dir,
             allow_placeholders=allow_placeholders,
             recalc=recalc,
+            check_hygiene=check_hygiene,
+            sarif=sarif,
         )
         if recalc and not verify:
             warnings.append(
@@ -1027,6 +1031,8 @@ def fill_excel(
     verifier: str | Path | None = None,
     require_tie: bool = False,
     excel_daemon: bool = False,
+    check_hygiene: bool = False,
+    sarif: str | None = None,
 ) -> dict[str, Any]:
     """Fill an .xlsx template from a cells profile, then verify it."""
 
@@ -1067,6 +1073,8 @@ def fill_excel(
                 recalc=recalc,
                 verifier=verifier,
                 require_tie=require_tie,
+                check_hygiene=check_hygiene,
+                sarif=sarif,
             )
             if prepared.get("finished"):
                 return result

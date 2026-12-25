@@ -16,6 +16,7 @@ Deterministic, offline CLI toolkit for filling **Excel audit workpapers (`.xlsx`
   - Recognizes 130 2024-edition subject template versions (`full-passed: 23`, `blocked: 107` in deterministic checks).
   - Zero-amount cells are left blank by default while totals/tie-outs keep exact arithmetic; readback verification rejects stale values in skipped zero cells.
 - **Config drafting (`draft-subject`, `draft-batch`)**: Generates `kind: "subject"` profiles and `fill-batch` manifests from trial balances or journals without launching Excel or auto-signing exceptions.
+- **Optional hygiene & SARIF pass-through**: Pass `--check-hygiene` and/or `--sarif <path>` (or set `verify.checkHygiene` / `verify.sarif` in a profile) to forward external-link, hidden-sheet, volatile-formula, circular-ref, and hardcoded-override checks plus SARIF 2.1.0 export to `workpaper-verifier`.
 - **Batch orchestration (`fill-batch --summary`)**: Single-line JSON summaries with shared read-only ledger caching across jobs (bounded to 16 MiB files / 48 MiB cache budget).
 - **Fixed-asset helpers (`check-eq`, `draft-eq-evidence`)**: Read-only EQ reconciliation and scan-index drafting compatible with `workpaper-verifier`'s `eq_scans.py`.
 - **Template repair provenance**: Surgical XML formula repair helper (`template_repair.py`) and SHA-256 provenance map (`repaired_template_aliases.json`).

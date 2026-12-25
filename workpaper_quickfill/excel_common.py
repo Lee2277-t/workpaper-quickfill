@@ -425,6 +425,8 @@ def _effective_verify_config(
     cache_dir: str | None,
     allow_placeholders: bool,
     recalc: bool,
+    check_hygiene: bool = False,
+    sarif: str | None = None,
 ) -> dict[str, Any]:
     cfg = profile.get("verify") or {}
     profile_years: list[int] = []
@@ -458,7 +460,14 @@ def _effective_verify_config(
         cache_dir = str(Path(str(cache_dir)).expanduser().resolve())
     allow_placeholders = bool(allow_placeholders or cfg.get("allowPlaceholders", False))
     recalc = bool(recalc or cfg.get("recalc", False))
-    return {
+    check_hygiene = bool(check_hygiene or cfg.get("checkHygiene", cfg.get("check_hygiene", False)))
+    if sarif is None or sarif == "":
+        raw_sarif = cfg.get("sarif")
+        if raw_sarif:
+            sarif = str((profile_dir / str(raw_sarif)).resolve())
+    elif sarif:
+        sarif = str(Path(str(sarif)).expanduser().resolve())
+    out_cfg: dict[str, Any] = {
         "staleYears": profile_years,
         "cutoff": cutoff,
         "tieout": tieout,
@@ -466,6 +475,11 @@ def _effective_verify_config(
         "allowPlaceholders": allow_placeholders,
         "recalc": recalc,
     }
+    if check_hygiene:
+        out_cfg["checkHygiene"] = True
+    if sarif:
+        out_cfg["sarif"] = sarif
+    return out_cfg
 
 
 def _missing_audit_checks(report: dict, config: dict) -> list[str]:
@@ -511,13 +525,17 @@ def _verification_command(audit: Path, delivered: Path, template: Path, config: 
             command.extend([flag, str(config[key])])
     if config["allowPlaceholders"]:
         command.append("--allow-placeholders")
+    if config.get("checkHygiene"):
+        command.append("--check-hygiene")
+    if config.get("sarif"):
+        command.extend(["--sarif", str(config["sarif"])])
     if config["recalc"] and not already_recalculated:
         command.append("--recalc")
     return command
 
 
 def _excel_options(args: Any) -> dict[str, Any]:
-    return dict(
+    opts = dict(
         template=args.template,
         data=args.data,
         out=args.out,
@@ -535,3 +553,8 @@ def _excel_options(args: Any) -> dict[str, Any]:
         verifier=getattr(args, "verifier", None),
         require_tie=bool(getattr(args, "require_tie", False)),
     )
+    if getattr(args, "check_hygiene", False):
+        opts["check_hygiene"] = True
+    if getattr(args, "sarif", None):
+        opts["sarif"] = args.sarif
+    return opts
